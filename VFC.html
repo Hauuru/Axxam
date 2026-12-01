@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VFC v3.8.2 — Observation cardiaque</title>
+<title>VFC v3.8.3 — Observation cardiaque</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -113,7 +113,7 @@
 <body>
 <div class="app">
   <div>
-    <h1>Observation cardiaque <span style="font-size:0.7rem;font-weight:500;color:var(--accent)">v3.8.2</span></h1>
+    <h1>Observation cardiaque <span style="font-size:0.7rem;font-weight:500;color:var(--accent)">v3.8.3</span></h1>
     <div class="subtitle">Placez votre doigt sur l'objectif arrière, sans appuyer trop fort. La mesure s'arrête automatiquement après environ 1 minute de signal exploitable (60 battements).</div>
   </div>
 
@@ -178,7 +178,7 @@
 <!-- Filet de sécurité -->
 <script>
   window.__VFC_LOADED__ = false;
-  window.__VFC_VERSION__ = '3.8.2';
+  window.__VFC_VERSION__ = '3.8.3';
 
   // Journal partagé avec l'export JSON : même en cas d'erreur avant le
   // script principal, les événements restent récupérables.
@@ -1156,9 +1156,10 @@
       else this.lowQualitySince = 0;
 
       // On n'accumule que des intervalles mesurés sur un signal fiable.
-      // La fenêtre glissante revoit plusieurs fois le même battement : on
-      // déduplique à 150 ms et on garde l'ordre chronologique.
-      var canCount = reliable;
+      // Warm-up : on attend 3 fenêtres BPM fiables pour éviter que les
+      // premiers intervalles aberrants ne polluent la VFC (vu en pratique).
+      var warmupReady = this.bpmHistory.length >= 3;
+      var canCount = reliable && warmupReady;
       if (canCount && this.sessionStart) {
         for (i = 1; i < peaks.length; i++) {
           var absMs = probe.t0 + peaks[i].time * 1000;
@@ -1170,9 +1171,10 @@
           if (rrMs < CONFIG.PEAKS.minRR * 1000 || rrMs > CONFIG.PEAKS.maxRR * 1000) continue;
           // On écarte les intervalles qui ne collent pas à la période déjà
           // stabilisée (les premières analyses servent justement à la trouver).
-          if (this.expectedRR && this.bpmHistory.length >= 5 &&
-              (rrMs < this.expectedRR * 0.8 || rrMs > this.expectedRR * 1.2)) continue;
-          var dedupeMs = this.expectedRR ? Math.max(80, Math.min(250, this.expectedRR * 0.15)) : 150;
+          var expected = this.expectedRR || (bpm ? 60000 / bpm : null);
+          var tol = this.bpmHistory.length >= 5 ? 0.2 : 0.25;
+          if (expected && (rrMs < expected * (1 - tol) || rrMs > expected * (1 + tol))) continue;
+          var dedupeMs = expected ? Math.max(80, Math.min(250, expected * 0.15)) : 150;
           if (insertRR(this.rrRecords, { t: absMs, rr: rrMs }, dedupeMs)) this.lastPeakT = absMs;
         }
       }
