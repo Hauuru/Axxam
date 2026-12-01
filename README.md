@@ -17,10 +17,12 @@ Le dépôt est organisé autour d'un **portail central** (à la racine) et de **
 | `boxingclubspdc/` | Boxing Club SPDC | https://axxam.net/boxingclubspdc/ |
 | `chateauambulant/` | Château Ambulant | https://axxam.net/chateauambulant/ |
 
-Trois **outils internes** sont également accessibles depuis la racine :
+Cinq **outils** sont également accessibles depuis la racine :
 - `llm.html` – Chatbot « L'esprit de la rivière » (GLM-4.7 Flash)
 - `lettre-motivation.html` – Générateur de lettres de motivation assisté par IA
 - `projet-animation.html` – Générateur de projets d'animation (7 blocs)
+- `jeu-des-mots.html` – Jeu de mots alterné avec GLM
+- `VFC.html` – Observation de la variabilité de la fréquence cardiaque (v3.8.2)
 
 ---
 
@@ -36,6 +38,7 @@ Trois **outils internes** sont également accessibles depuis la racine :
 | `lettre-motivation.html` | Générateur de lettre de motivation |
 | `projet-animation.html` | Générateur de projet d'animation |
 | `jeu-des-mots.html` | Page de jeu des mots |
+| `VFC.html` | Outil d'observation VFC (version courante : 3.8.2) |
 | `a-propos.html` → redirige vers `animation/` | Redirection legacy |
 | `services.html` → redirige vers `animation/` | Redirection legacy |
 | `tarifs.html` → redirige vers `animation/` | Redirection legacy |
@@ -114,6 +117,12 @@ Grimoire littéraire documentant le système multi-agents « Foyer de Calcifère
 - Explication des objectifs, activités, matériel, évaluation
 - Export : presse-papiers, `.md`, impression
 
+### Observation VFC (`VFC.html`)
+- Outil 100 % navigateur d'observation de la variabilité de la fréquence cardiaque
+- Version courante : 3.8.2 (journal partagé avec l'export JSON)
+- Estimation indicative via la caméra (PPG) : un ECG reste nécessaire pour un suivi médical
+- Aucune donnée envoyée à un serveur : mesure, signaux faibles et export restent locaux
+
 ---
 
 ## 🛠️ Technologies utilisées
@@ -122,13 +131,14 @@ Grimoire littéraire documentant le système multi-agents « Foyer de Calcifère
 |-------------|--------------|
 | Portail Axxam | HTML5, CSS3 (sans framework) |
 | animation/ | HTML5, CSS3, responsive |
-| potery/ | HTML5, CSS3, JS Vanilla, Three.js (CDN), Google Fonts |
+| poterie/ | HTML5, CSS3, JS Vanilla, Three.js (CDN), Google Fonts |
 | vesemt.org | HTML5 sémantique, CSS3 (dossier `vesemt-css/`), sans JavaScript |
 | boxingclubspdc | HTML5 sémantique, CSS3, JS ES6+, PWA (Service Worker v2, manifest relatif) |
 | chateauambulant | HTML5, CSS3, JS Vanilla, Mermaid.js |
 | llm.html | HTML5, CSS3, JS Vanilla, SSE streaming, GLM-4.7 Flash |
 | lettre-motivation.html | HTML5, CSS3, JS Vanilla, pdf.js, GLM-4.7 Flash |
 | projet-animation.html | HTML5, CSS3, JS Vanilla, SSE streaming, GLM-4.7 Flash |
+| VFC.html | HTML5, CSS3, JS Vanilla, canvas + getUserMedia (PPG), export JSON |
 
 ---
 
@@ -143,7 +153,7 @@ Grimoire littéraire documentant le système multi-agents « Foyer de Calcifère
 - Modifier `animation/style.css` pour le style global
 - Les fichiers `a-propos.html`, `contact.html`, `services.html`, `tarifs.html` à la racine redirigent vers `animation/`
 
-### potery/
+### poterie/
 - Éditer `poterie/index.html`, `poterie/pratique.html`, `poterie/galerie.html`
 - Modifier `poterie/style.css` et `poterie/js/galerie.js`
 - Le générateur de gobelets vit dans `poterie/gobelet/`
@@ -215,7 +225,8 @@ Le dossier `vesemt.org/` est une copie HTML+CSS statique du site WordPress `vese
 ## 🔧 Scripts et outils utiles
 
 - `googlead63fcf620184b01.html` – Vérification Google Search Console
-- `robots.txt`, `sitemap.xml` – SEO et indexation
+- `robots.txt` – référence le sitemap racine et les sitemaps des sous-sites (`boxingclubspdc/`, `vesemt.org/`)
+- `sitemap.xml` – pages de la racine, accueils des sous-sites et pages du Château Ambulant
 
 ---
 
@@ -236,5 +247,4 @@ Pour toute question sur le dépôt ou les sites :
 
 ---
 
-**Dernière mise à jour** : 10 septembre 2026  
-**Statut** : ✅ Opérationnel, déployé via GitHub Pages — 6 sites et 3 outils internes en ligne
+**Dernière mise à jour** : 1er décembre 2026 — **Statut** : ✅ Opérationnel, déployé via GitHub Pages — 6 sites et 5 outils en ligne

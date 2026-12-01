@@ -440,6 +440,27 @@ body {
     box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
 }
 
+/* --- Carte Observation VFC : bleu clinique / corail --- */
+.hub-card--vfc {
+    border-top: 4px solid #0ea5e9;
+    background: #f8fcfd;
+}
+
+.hub-card--vfc .hub-card-icon {
+    background: linear-gradient(135deg, #0ea5e9, #f43f5e);
+    color: #ffffff;
+}
+
+.hub-card--vfc h3 { color: #0c4a6e; }
+.hub-card--vfc .hub-card-type { color: #0284c7; }
+.hub-card--vfc p { color: #475569; }
+.hub-card--vfc .hub-card-cta { color: #0c4a6e; }
+
+.hub-card--vfc:hover {
+    border-color: #0ea5e9;
+    box-shadow: 0 10px 30px rgba(14, 165, 233, 0.25);
+}
+
 /* ============ INTRO DE SECTION ============ */
 .hub-section-intro {
     max-width: 720px;
