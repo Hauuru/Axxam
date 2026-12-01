@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VFC v3.8.0 — Observation cardiaque</title>
+<title>VFC v3.8.1 — Observation cardiaque</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -113,7 +113,7 @@
 <body>
 <div class="app">
   <div>
-    <h1>Observation cardiaque <span style="font-size:0.7rem;font-weight:500;color:var(--accent)">v3.8.0</span></h1>
+    <h1>Observation cardiaque <span style="font-size:0.7rem;font-weight:500;color:var(--accent)">v3.8.1</span></h1>
     <div class="subtitle">Placez votre doigt sur l'objectif arrière, sans appuyer trop fort. La mesure s'arrête automatiquement après environ 1 minute de signal exploitable (60 battements).</div>
   </div>
 
@@ -178,7 +178,36 @@
 <!-- Filet de sécurité -->
 <script>
   window.__VFC_LOADED__ = false;
-  window.__VFC_VERSION__ = '3.8.0';
+  window.__VFC_VERSION__ = '3.8.1';
+
+  // Journal partagé avec l'export JSON : même en cas d'erreur avant le
+  // script principal, les événements restent récupérables.
+  window.__VFC_LOGS__ = [];
+  window.__VFC_LOG_LIMIT__ = 500;
+  window.__VFC_LOGS_TRUNCATED__ = false;
+  window.__VFC_LOG__ = function(level, source, message, data) {
+    var entry = {
+      t: Date.now(),
+      perf: (typeof performance !== 'undefined' && performance.now) ? Math.round(performance.now()) : null,
+      level: level || 'info',
+      source: source || 'app',
+      message: String(message == null ? '' : message)
+    };
+    if (data !== undefined && data !== null) {
+      try { entry.data = JSON.parse(JSON.stringify(data)); }
+      catch (e) { entry.data = String(data); }
+    }
+    var buf = window.__VFC_LOGS__;
+    if (buf.length >= window.__VFC_LOG_LIMIT__) {
+      buf.shift();
+      window.__VFC_LOGS_TRUNCATED__ = true;
+    }
+    buf.push(entry);
+    try {
+      var fn = (typeof console !== 'undefined' && console[entry.level]) ? console[entry.level] : console.log;
+      if (typeof fn === 'function') fn.call(console, '[VFC/' + entry.source + '] ' + entry.message, data === undefined ? '' : data);
+    } catch (e) {}
+  };
   
   setTimeout(function() {
     if (!window.__VFC_LOADED__) {
@@ -194,6 +223,11 @@
   }, 2000);
 
   window.addEventListener('error', function(e) {
+    window.__VFC_LOG__('error', 'window', (e.error && e.error.message) || e.message || 'Erreur inconnue', {
+      filename: e.filename || null,
+      lineno: e.lineno || null,
+      stack: e.error && e.error.stack ? String(e.error.stack).slice(0, 2000) : null
+    });
     console.error('[VFC] erreur globale :', e.error || e.message);
     var el = document.getElementById('status-panel');
     if (el) {
@@ -201,6 +235,13 @@
       el.textContent = 'Erreur JavaScript : ' + (e.error && e.error.message || e.message) + '\nConsultez la console.';
       el.style.display = '';
     }
+  });
+
+  window.addEventListener('unhandledrejection', function(e) {
+    var r = e && e.reason;
+    window.__VFC_LOG__('error', 'window', 'Promesse rejetée : ' + ((r && r.message) || String(r)), {
+      stack: r && r.stack ? String(r.stack).slice(0, 2000) : null
+    });
   });
 </script>
 
@@ -210,7 +251,7 @@
   'use strict';
   
   try {
-    console.log('[VFC] script classique chargé, version', window.__VFC_VERSION__);
+    log('info', 'boot', 'Script classique chargé, version ' + window.__VFC_VERSION__);
 
     // ============================================================
     // Configuration
@@ -235,6 +276,16 @@
       VIDEO_READY_TIMEOUT_MS: 10000,
       PERMISSION_TIMEOUT_MS: 3000
     };
+
+    // Journal centralisé : conserve les événements pour l'export JSON et
+    // continue à écrire dans la console comme auparavant.
+    function log(level, source, message, data) {
+      if (typeof window.__VFC_LOG__ === 'function') {
+        window.__VFC_LOG__(level, source, message, data);
+      } else if (typeof console !== 'undefined' && typeof console[level] === 'function') {
+        console[level]('[VFC/' + source + '] ' + message, data === undefined ? '' : data);
+      }
+    }
 
     // ============================================================
     // DSP
@@ -347,8 +398,9 @@
       return peaks;
     }
 
-    function recoverMissedPeaks(signal, fs, peaks, opts) {
+    function recoverMissedPeaks(signal, fs, peaks, opts, expectedRRms) {
       if (peaks.length < 2) return peaks;
+      var expectedSec = expectedRRms ? expectedRRms / 1000 : null;
       var out = [peaks[0]];
       for (var i = 1; i < peaks.length; i++) {
         var prev = peaks[i-1], cur = peaks[i];
@@ -361,7 +413,17 @@
           for (var k = s; k < e; k++) {
             if (signal[k] > bestVal && signal[k] > signal[k-1] && signal[k] >= signal[k+1]) { bestVal = signal[k]; bestPos = k; }
           }
-          if (bestPos > 0) out.push({ pos: bestPos, time: bestPos / fs });
+          if (bestPos > 0) {
+            var rrPrev = bestPos / fs - prev.time;
+            var rrNext = cur.time - bestPos / fs;
+            // On ne récupère un battement que s'il est cohérent avec la
+            // période déjà stabilisée, sinon on fabrique un NN artificiel.
+            var coherent = !expectedSec || (
+              rrPrev >= expectedSec * 0.7 && rrPrev <= expectedSec * 1.3 &&
+              rrNext >= expectedSec * 0.7 && rrNext <= expectedSec * 1.3
+            );
+            if (coherent) out.push({ pos: bestPos, time: bestPos / fs });
+          }
         }
         out.push(cur);
       }
@@ -579,7 +641,7 @@
     // ============================================================
     function CameraController() {
       this.stream = null; this.ctx = null; this.videoEl = null;
-      this.locked = false; this.locking = false;
+      this.locked = false; this.locking = false; this.lockAttempted = false;
       this.lastCurrentTime = -1; this.lastCaptureTime = 0;
       this.useRvfc = false; this.torchOn = false; this.torchSupported = false;
       this.lastRoiStats = null;
@@ -587,7 +649,7 @@
 
     CameraController.prototype.start = function(videoEl, canvasEl, onProgress) {
       var self = this;
-      console.log('[camera] start()');
+      log('info', 'camera', 'start()');
       this.onProgress = onProgress || function() {};
       this.videoEl = videoEl;
       canvasEl.width = CONFIG.ROI_SIZE;
@@ -605,28 +667,28 @@
       }
 
       this.onProgress('info', 'Demande d\'accès à la caméra…');
-      console.log('[camera] appel getUserMedia');
+      log('info', 'camera', 'Appel getUserMedia');
       
       return this._requestStream().then(function(stream) {
-        console.log('[camera] flux obtenu');
+        log('info', 'camera', 'Flux obtenu');
         self.stream = stream;
         self.onProgress('info', 'Caméra obtenue, démarrage du flux…');
         videoEl.srcObject = self.stream;
         
         return videoEl.play().catch(function(e) {
-          console.warn('[camera] play() :', e);
+          log('warn', 'camera', 'play() a échoué', { name: e && e.name || null, message: e && e.message || null });
           return videoEl.play().catch(function() {});
         }).then(function() {
           self.onProgress('info', 'Attente de la première image…');
           return self._waitForVideoReady(videoEl, CONFIG.VIDEO_READY_TIMEOUT_MS);
         }).then(function() {
-          console.log('[camera] première image OK');
+          log('info', 'camera', 'Première image OK');
           self.lastCurrentTime = -1;
           self.lastCaptureTime = 0;
           self.useRvfc = typeof videoEl.requestVideoFrameCallback === 'function';
           var track = self.stream.getVideoTracks()[0];
           self.torchSupported = !!(track && track.getCapabilities && track.getCapabilities().torch);
-          console.log('[camera] rVFC:', self.useRvfc, '· torche:', self.torchSupported);
+          log('info', 'camera', 'Acquisition=' + (self.useRvfc ? 'requestVideoFrameCallback' : 'RAF') + ', torche=' + self.torchSupported);
         });
       });
     };
@@ -651,7 +713,7 @@
           return stream;
         }).catch(function(e) {
           lastErr = e;
-          console.warn('[camera] tentative ' + (i+1) + ' échouée : ' + e.name);
+          log('warn', 'camera', 'Tentative ' + (i+1) + ' échouée', { name: e.name, message: e.message });
           if (definitive.indexOf(e.name) !== -1) throw e;
           return tryAttempt(i + 1);
         });
@@ -675,7 +737,7 @@
     };
 
     CameraController.prototype.lockSettings = function() {
-      if (this.locked || this.locking || !this.stream) return Promise.resolve(false);
+      if (this.locked || this.locking || this.lockAttempted || !this.stream) return Promise.resolve(false);
       var self = this;
       this.locking = true;
       var track = this.stream.getVideoTracks()[0];
@@ -695,16 +757,18 @@
         target = Math.max(caps.exposureCompensation.min, Math.min(target, caps.exposureCompensation.max));
         advanced.push({ exposureCompensation: target });
       }
-      if (!advanced.length) { this.locking = false; return Promise.resolve(false); }
-      console.log('[camera] verrouillage', advanced.map(function(a) { return Object.keys(a)[0]; }).join(', '));
+      if (!advanced.length) { this.locking = false; this.lockAttempted = true; return Promise.resolve(false); }
+      log('info', 'camera', 'Verrouillage: ' + advanced.map(function(a) { return Object.keys(a)[0]; }).join(', '));
 
       return track.applyConstraints({ advanced: advanced }).then(function() {
         self.locked = true;
         self.locking = false;
+        self.lockAttempted = true;
         return true;
       }).catch(function(e) {
-        console.warn('[camera] verrouillage partiel :', e.name);
+        log('warn', 'camera', 'Verrouillage partiel', { name: e.name, message: e.message });
         self.locking = false;
+        self.lockAttempted = true;
         return false;
       });
     };
@@ -717,10 +781,11 @@
         self.torchOn = !!on;
         // La torche change l'exposition : on re-verrouille après stabilisation.
         self.locked = false;
+        self.lockAttempted = false;
         setTimeout(function() { self.lockSettings(); }, 300);
         return true;
       }).catch(function(e) {
-        console.warn('[camera] torche :', e.name);
+        log('warn', 'camera', 'Torche indisponible', { name: e.name, message: e.message });
         return false;
       });
     };
@@ -752,8 +817,11 @@
         var lum = (R + G + B) / 3;
         lumSum += lum; lumSq += lum * lum;
         if (R >= 250 || G >= 250 || B >= 250) clipped++;
-        // Un doigt est rouge et relativement uniforme : on mesure la couverture du ROI.
-        if (R > (G + B) / 2 + 8 && lum > 20) lit++;
+        // Un doigt est rouge et saturé. Un seuil relatif de saturation reste
+        // tolérant avec les peaux foncées et les lumières chaudes.
+        var maxc = Math.max(R, G, B), minc = Math.min(R, G, B);
+        var sat = maxc > 0 ? (maxc - minc) / maxc : 0;
+        if (R >= G && R >= B && sat >= 0.12 && lum > 20) lit++;
       }
       var mr = r / n, mg = g / n, mb = b / n;
       var lumMean = lumSum / n;
@@ -774,7 +842,7 @@
     CameraController.prototype.stop = function() {
       if (this.stream) { this.stream.getTracks().forEach(function(t) { t.stop(); }); this.stream = null; }
       if (this.videoEl) this.videoEl.srcObject = null;
-      this.locked = false; this.locking = false;
+      this.locked = false; this.locking = false; this.lockAttempted = false;
       this.lastCurrentTime = -1; this.lastCaptureTime = 0;
       this.torchOn = false; this.torchSupported = false;
       this.lastRoiStats = null;
@@ -822,6 +890,8 @@
       this.harmonicSince = 0;
       this.lowQualitySince = 0;
       this.lastPeakT = 0;
+      this.sampleStats = [];
+      this.lastSampleStatT = 0;
       this.stats = newIdleStats(this.channel);
       // On NE déclenche PAS onUpdate ici. On le fera manuellement à la fin de l'initialisation de l'app.
     }
@@ -836,6 +906,7 @@
       this.sessionStart = 0; this.sessionStartedAt = 0; this.sessionDone = false; this.stopReason = null;
       this.lockedBpm = null; this.expectedRR = null; this.harmonicSince = 0;
       this.lowQualitySince = 0; this.lastPeakT = 0;
+      this.sampleStats = []; this.lastSampleStatT = 0;
       this.stats = newIdleStats(this.channel);
       if (this.onUpdate) this.onUpdate(this.stats);
     };
@@ -859,9 +930,11 @@
       this.harmonicSince = 0;
       this.lowQualitySince = 0;
       this.lastPeakT = this.sessionStart;
+      this.sampleStats = []; this.lastSampleStatT = 0;
       this.lastAnalysis = 0;
       this.stats.elapsedMs = 0; this.stats.nnCount = 0; this.stats.done = false; this.stats.hrv = null;
       this.setState('measuring');
+      log('info', 'vitals', 'Mesure démarrée', { at: this.sessionStartedAt });
     };
     VitalsController.prototype.addSample = function(sample) {
       // On ne jette plus les images sombres : elles servent à guider l'utilisateur.
@@ -875,6 +948,21 @@
       });
       var cutoff = sample.t - CONFIG.BUFFER_SEC * 1000;
       while (this.rawBuffer.length && this.rawBuffer[0].t < cutoff) this.rawBuffer.shift();
+
+      // Statistiques d'image échantillonnées à 5 Hz pour le rapport JSON.
+      if (!this.lastSampleStatT || sample.t - this.lastSampleStatT >= 200) {
+        this.lastSampleStatT = sample.t;
+        this.sampleStats.push({
+          perf: sample.t,
+          lum: sample.lum,
+          coverage: sample.coverage,
+          uniformity: sample.uniformity,
+          clipped: sample.clipped,
+          channel: this.channel
+        });
+        if (this.sampleStats.length > 600) this.sampleStats.shift();
+      }
+
       if (this.state === 'settling') this._checkSettling();
       else if (this.state === 'measuring' && sample.t - this.lastAnalysis > CONFIG.ANALYSIS_INTERVAL_MS) {
         this.lastAnalysis = sample.t; this._analyze();
@@ -883,6 +971,7 @@
 
     VitalsController.prototype._setHint = function(text) {
       var now = performance.now();
+      if (text !== this.hint) log('debug', 'vitals', 'Conseil: ' + (text || '(aucun)'));
       if (text === this.hint && now - this.lastHintUpdate < 500) return;
       this.hint = text;
       this.lastHintUpdate = now;
@@ -896,7 +985,14 @@
       var cfg = CONFIG.SETTLING;
       var recent = this.rawBuffer.filter(function(s) { return s.t > now - cfg.windowMs; });
       if (recent.length < 6) {
-        if (elapsed > cfg.timeoutMs) this._setHint('Aucune image exploitable — vérifiez la caméra.');
+        if (elapsed > cfg.timeoutMs) {
+          log('warn', 'vitals', 'Timeout de stabilisation sans images suffisantes', { images: recent.length });
+          this.forceReason = 'noisy';
+          this.beginMeasuring();
+          this._setHint('Signal insuffisant — mesure lancée malgré tout, voir la qualité.');
+        } else {
+          this._setHint('Stabilisation… images insuffisantes');
+        }
         return;
       }
       var meanLum = 0, meanCov = 0, meanUni = 0, meanRatio = 0;
@@ -943,7 +1039,9 @@
         var filtered = filtfilt(rs.data, designBandpass(fs, CONFIG.BANDPASS.low, CONFIG.BANDPASS.high));
         var rawMean = 0;
         for (var k = 0; k < rs.data.length; k++) rawMean += rs.data[k];
-        rawMean = Math.max(rawMean / rs.data.length, 1e-6);
+        // Plancher de luminance : sans lui, un canal quasi noir peut gagner
+        // uniquement parce que son AC/DC artefacté est énorme.
+        rawMean = Math.max(rawMean / rs.data.length, 20);
         // Amplitude relative (AC/DC) pour comparer des canaux d'échelles différentes.
         candidates.push({ name: defs[i][1], key: defs[i][0], raw: rs.data, data: filtered, amp: stdOf(filtered) / rawMean });
       }
@@ -984,7 +1082,7 @@
       var sqReason = this.forceReason || sqi.reason;
 
       var peaks = detectPeaks(filteredSignal, fs, CONFIG.PEAKS);
-      peaks = recoverMissedPeaks(filteredSignal, fs, peaks, CONFIG.PEAKS);
+      peaks = recoverMissedPeaks(filteredSignal, fs, peaks, CONFIG.PEAKS, this.expectedRR);
       peaks = validateTemplate(filteredSignal, fs, peaks, CONFIG.PEAKS);
       var rr = [];
       for (i = 1; i < peaks.length; i++) rr.push(peaks[i].time - peaks[i-1].time);
@@ -1017,6 +1115,11 @@
         var ratio = candidate / historyMedian;
         if ((ratio > 1.6 && ratio < 2.4) || (ratio > 0.42 && ratio < 0.625)) {
           harmonicBlocked = true;
+          log('debug', 'vitals', 'Variation harmonique ignorée', {
+            detected: Math.round(candidate),
+            kept: Math.round(historyMedian),
+            ratio: ratio
+          });
           candidate = historyMedian;
         }
       }
@@ -1052,14 +1155,15 @@
           // On ne traite que les pics apparus depuis la dernière analyse :
           // sinon le premier signal correct réinjecterait tout l'historique
           // de la fenêtre glissante de 30 s d'un coup.
-          if (absMs <= this.lastPeakT) continue;
+          if (absMs <= this.lastPeakT || absMs < this.sessionStart) continue;
           var rrMs = (peaks[i].time - peaks[i - 1].time) * 1000;
           if (rrMs < CONFIG.PEAKS.minRR * 1000 || rrMs > CONFIG.PEAKS.maxRR * 1000) continue;
           // On écarte les intervalles qui ne collent pas à la période déjà
           // stabilisée (les premières analyses servent justement à la trouver).
           if (this.expectedRR && this.bpmHistory.length >= 5 &&
               (rrMs < this.expectedRR * 0.8 || rrMs > this.expectedRR * 1.2)) continue;
-          if (insertRR(this.rrRecords, { t: absMs, rr: rrMs }, 150)) this.lastPeakT = absMs;
+          var dedupeMs = this.expectedRR ? Math.max(80, Math.min(250, this.expectedRR * 0.15)) : 150;
+          if (insertRR(this.rrRecords, { t: absMs, rr: rrMs }, dedupeMs)) this.lastPeakT = absMs;
         }
       }
       // Même quand le signal n'est pas fiable, on avance la borne : au
@@ -1082,6 +1186,12 @@
         this.sessionDone = true;
         this.stopReason = unstableStop && !enough ? 'unstable'
           : (elapsedMs >= session.maxMs && nnCount < session.minNN ? 'timeout' : 'auto');
+        log('info', 'vitals', 'Session terminée', {
+          reason: this.stopReason,
+          nnCount: nnCount,
+          elapsedMs: Math.round(elapsedMs),
+          quality: sqi.score
+        });
       }
       if (this.state === 'measuring' && (!this.lastSeriesTime || elapsedMs - this.lastSeriesTime >= 1000)) {
         this.series.push({
@@ -1133,6 +1243,15 @@
       position: 'Mauvais positionnement — couvrez le carré central'
     };
 
+    var STOP_TEXT = {
+      auto: 'Automatique (objectif atteint)',
+      timeout: 'Durée maximale atteinte',
+      unstable: 'Signal devenu instable',
+      manual: 'Arrêt manuel',
+      'camera-error': 'Caméra indisponible',
+      running: 'En cours'
+    };
+
     function VitalsApp(els) {
       var self = this;
       this.els = els;
@@ -1168,24 +1287,28 @@
 
     VitalsApp.prototype.start = function() {
       var self = this;
-      console.log('[app] start()');
+      log('info', 'app', 'start()');
       if (this.running) return;
+      this.lastStartError = null;
+      this.vitals.reset();
       this.els.startBtn.disabled = true;
+      this.els.jsonBtn.disabled = false;
       this.els.video.classList.remove('hidden');
       this.els.placeholder.style.display = 'none';
       this.hideResults();
       this.lastResults = null;
       this.lastExportData = null;
-      this.els.jsonBtn.disabled = true;
       this.els.timer.textContent = 'Stabilisation…';
       this.els.timer.dataset.state = 'mid';
       this.setStatus('info', 'Démarrage de la caméra…');
       
       var roiCanvas = document.createElement('canvas');
       
-      this.camera.start(this.els.video, roiCanvas, function(type, msg) { self.setStatus(type, msg); })
-        .then(function() {
-          console.log('[app] caméra démarrée, settling…');
+      Promise.resolve().then(function() {
+        return self.camera.start(self.els.video, roiCanvas, function(type, msg) { self.setStatus(type, msg); });
+      })
+      .then(function() {
+          log('info', 'app', 'Caméra démarrée, stabilisation');
           self.setStatus(null);
           // Verrouiller exposition / balance des blancs / focus AVANT la stabilisation,
           // sinon l'AGC fait varier la moyenne et le signal reste bruité.
@@ -1206,24 +1329,42 @@
           self.updateTimer();
           self.refreshDiagnostics();
         })
-        .catch(function(e) {
-          console.error('[app] caméra :', e);
-          self.camera.stop();
-          self.els.video.classList.add('hidden');
-          self.els.placeholder.style.display = '';
-          
-          var diag = getDiagnosticsSync();
-          var diagLine = 'HTTPS : ' + (diag.https ? '✓' : '✗') + ' · protocole : ' + diag.protocol + ' · API : ' + (diag.api ? '✓' : '✗') + (diag.iframe ? ' · ⚠ iframe' : '');
-          
-          self.setStatus('error', 'Impossible d\'accéder à la caméra.\n' + describeCameraError(e) + '\n\nDiagnostic : ' + diagLine);
-          self.els.startBtn.disabled = false;
-          self.els.torchBtn.disabled = true;
-          if (self.timerId) clearInterval(self.timerId);
-          self.timerId = null;
-          self.els.timer.textContent = 'Caméra indisponible';
-          self.els.timer.dataset.state = 'idle';
-          self.refreshDiagnostics();
-        });
+        .catch(function(e) { self.handleStartError(e); });
+    };
+
+    VitalsApp.prototype.handleStartError = function(e) {
+      log('error', 'app', 'Échec caméra', {
+        name: e && e.name || null,
+        message: e && e.message || String(e),
+        stack: e && e.stack ? String(e.stack).slice(0, 2000) : null
+      });
+      this.lastStartError = {
+        name: e && e.name || null,
+        message: e && e.message || String(e),
+        diagnostic: getDiagnosticsSync()
+      };
+      this.camera.stop();
+      this.els.video.classList.add('hidden');
+      this.els.placeholder.style.display = '';
+      var diag = getDiagnosticsSync();
+      var diagLine = 'HTTPS : ' + (diag.https ? '✓' : '✗') + ' · protocole : ' + diag.protocol + ' · API : ' + (diag.api ? '✓' : '✗') + (diag.iframe ? ' · ⚠ iframe' : '');
+      this.setStatus('error', 'Impossible d\'accéder à la caméra.\n' + describeCameraError(e) + '\n\nDiagnostic : ' + diagLine);
+      this.els.startBtn.textContent = 'Démarrer';
+      this.els.startBtn.classList.remove('stop');
+      this.els.startBtn.disabled = false;
+      this.els.torchBtn.disabled = true;
+      this.els.torchBtn.textContent = 'Lampe torche : off';
+      this.running = false;
+      this.finishing = false;
+      if (this.timerId) clearInterval(this.timerId);
+      this.timerId = null;
+      this.els.timer.textContent = 'Caméra indisponible';
+      this.els.timer.dataset.state = 'idle';
+      this.lastResults = null;
+      this.lastExportData = null;
+      this.els.jsonBtn.disabled = false;
+      this.render(this.vitals.stats);
+      this.refreshDiagnostics();
     };
 
     VitalsApp.prototype.fmtTime = function(ms) {
@@ -1271,6 +1412,7 @@
       html += row('RR min / max', Math.round(h.minRR) + ' / ' + Math.round(h.maxRR) + ' ms');
       html += row('Qualité', stats.quality != null ? Math.round(stats.quality * 100) + ' %' : '—');
       html += row('Raison', REASON_TEXT[stats.reason] || '—');
+      html += row('Fin de mesure', STOP_TEXT[stats.stopReason] || stats.stopReason || '—');
       body.innerHTML = html;
       if (this.els.resultsTitle) this.els.resultsTitle.textContent = title;
       box.style.display = '';
@@ -1300,6 +1442,7 @@
       this.lastExportData = {
         rrRecords: this.vitals.rrRecords.slice(),
         series: this.vitals.series.slice(),
+        sampleStats: this.vitals.sampleStats.slice(),
         sessionStart: this.vitals.sessionStart,
         startedAt: this.vitals.sessionStartedAt
       };
@@ -1317,7 +1460,7 @@
     };
 
     VitalsApp.prototype.stop = function() {
-      console.log('[app] stop()');
+      log('info', 'app', 'stop()');
       if (!this.running) { this.camera.stop(); return; }
       var hasData = this.vitals.rrRecords.length >= 2;
       var summary = hasData ? this.vitals.stats : null;
@@ -1325,6 +1468,7 @@
       var exportData = hasData ? {
         rrRecords: this.vitals.rrRecords.slice(),
         series: this.vitals.series.slice(),
+        sampleStats: this.vitals.sampleStats.slice(),
         sessionStart: this.vitals.sessionStart,
         startedAt: this.vitals.sessionStartedAt
       } : null;
@@ -1368,16 +1512,47 @@
 
     VitalsApp.prototype.buildJsonPayload = function() {
       var r = this.lastResults, data = this.lastExportData;
-      if (!r || !r.hrv || !data) return null;
-      var h = r.hrv;
       var nowIso = new Date().toISOString();
+      var sessionPerf = data && data.sessionStart ? data.sessionStart : null;
       function round(v, digits) {
         if (v == null || !isFinite(v)) return null;
         var p = Math.pow(10, digits);
         return Math.round(v * p) / p;
       }
-      return {
-        schema: 'axxam-vfc/1.0',
+      function relPerf(entry) {
+        if (!entry || entry.perf == null || sessionPerf == null) return null;
+        return Math.round(entry.perf - sessionPerf);
+      }
+      var rawLogs = window.__VFC_LOGS__ || [];
+      var logs = rawLogs.map(function(x) {
+        return {
+          tMs: relPerf(x),
+          wallTime: x.t ? new Date(x.t).toISOString() : null,
+          level: x.level,
+          source: x.source,
+          message: x.message,
+          data: x.data || null
+        };
+      });
+      var diag = getDiagnosticsSync();
+      var track = this.camera && this.camera.stream ? this.camera.stream.getVideoTracks()[0] : null;
+      var caps = track && track.getCapabilities ? track.getCapabilities() : {};
+      var rawStats = data && data.sampleStats ? data.sampleStats : [];
+      var statBase = sessionPerf != null ? sessionPerf : (rawStats.length ? rawStats[0].perf : null);
+      var sampleStats = rawStats.map(function(x) {
+        return {
+          tMs: statBase != null && x.perf != null ? Math.round(x.perf - statBase) : null,
+          lum: round(x.lum, 1),
+          coverage: round(x.coverage, 3),
+          uniformity: round(x.uniformity, 3),
+          clipped: round(x.clipped, 4),
+          channel: x.channel || null
+        };
+      });
+      var outcome = this.lastStartError ? 'camera-error'
+        : (r && r.stopReason ? r.stopReason : (this.running ? 'running' : 'idle'));
+      var payload = {
+        schema: 'axxam-vfc/1.1',
         version: window.__VFC_VERSION__,
         exportedAt: nowIso,
         source: {
@@ -1386,25 +1561,76 @@
           page: location.href,
           userAgent: navigator.userAgent || null
         },
-        session: {
-          startedAt: data.startedAt ? new Date(data.startedAt).toISOString() : null,
-          endedAt: nowIso,
-          durationMs: r.elapsedMs || 0,
-          stopReason: r.stopReason || 'manual',
-          nnCount: r.nnCount || 0,
-          targetNN: CONFIG.SESSION.minNN,
-          quality: round(r.quality, 3),
-          autoBpm: r.autoBpm != null ? Math.round(r.autoBpm) : null,
-          harmonicBlocked: !!r.harmonicBlocked,
-          reliable: r.reliable === true,
-          reason: r.reason || null,
-          reasonText: REASON_TEXT[r.reason] || null,
-          channel: r.channel || null,
-          coverage: round(r.coverage, 3),
-          uniformity: round(r.uniformity, 3),
-          sourceFps: r.sourceFps || null
+        settings: {
+          video: CONFIG.VIDEO,
+          roiSize: CONFIG.ROI_SIZE,
+          roiFraction: CONFIG.ROI_FRACTION,
+          channel: CONFIG.CHANNEL,
+          resampleHz: CONFIG.RESAMPLE_HZ,
+          bandpass: CONFIG.BANDPASS,
+          peaks: CONFIG.PEAKS,
+          artifact: CONFIG.ARTIFACT,
+          sqi: CONFIG.SQI,
+          settling: CONFIG.SETTLING,
+          rr: CONFIG.RR,
+          session: CONFIG.SESSION,
+          hrv: CONFIG.HRV
         },
-        results: {
+        diagnostics: {
+          protocol: diag.protocol,
+          secureContext: diag.https,
+          cameraApi: diag.api,
+          iframe: diag.iframe,
+          fileProtocol: diag.file,
+          acquisition: this.camera && this.camera.useRvfc ? 'requestVideoFrameCallback' : 'RAF',
+          torchSupported: !!(this.camera && this.camera.torchSupported),
+          exposureManual: !!(caps.exposureMode && caps.exposureMode.indexOf && caps.exposureMode.indexOf('manual') !== -1),
+          settingsLocked: !!(this.camera && this.camera.locked)
+        },
+        session: {
+          startedAt: data && data.startedAt ? new Date(data.startedAt).toISOString() : null,
+          endedAt: nowIso,
+          durationMs: r ? (r.elapsedMs || 0) : null,
+          outcome: outcome,
+          stopReason: r && r.stopReason ? r.stopReason : null,
+          error: this.lastStartError ? {
+            name: this.lastStartError.name,
+            message: this.lastStartError.message,
+            diagnostic: this.lastStartError.diagnostic || null
+          } : null,
+          nnCount: r ? (r.nnCount || 0) : 0,
+          targetNN: CONFIG.SESSION.minNN,
+          quality: r ? round(r.quality, 3) : null,
+          autoBpm: r && r.autoBpm != null ? Math.round(r.autoBpm) : null,
+          harmonicBlocked: !!(r && r.harmonicBlocked),
+          reliable: !!(r && r.reliable),
+          reason: r ? (r.reason || null) : null,
+          reasonText: r ? (REASON_TEXT[r.reason] || null) : null,
+          channel: r ? (r.channel || null) : null,
+          coverage: r ? round(r.coverage, 3) : null,
+          uniformity: r ? round(r.uniformity, 3) : null,
+          sourceFps: r ? (r.sourceFps || null) : null
+        },
+        results: null,
+        rrIntervals: [],
+        series: [],
+        sampleStats: sampleStats,
+        logs: logs,
+        logsMeta: {
+          count: logs.length,
+          truncated: !!window.__VFC_LOGS_TRUNCATED__,
+          limit: window.__VFC_LOG_LIMIT__ || 500
+        },
+        selftest: {
+          enabled: !!window.__VFC_SELFTEST__,
+          passed: window.__VFC_SELFTEST__ ? !!window.__VFC_SELFTEST__.passed : null,
+          checks: window.__VFC_SELFTEST_CHECKS__ || []
+        },
+        note: 'Valeurs indicatives issues d’un signal PPG ; ne remplacent pas un ECG.'
+      };
+      if (r && r.hrv) {
+        var h = r.hrv;
+        payload.results = {
           bpm: round(h.bpm, 1),
           meanRRms: round(h.meanRR, 1),
           medianRRms: round(h.medianRR, 1),
@@ -1413,15 +1639,19 @@
           sdnnMs: round(h.sdnn, 1),
           rmssdMs: round(h.rmssd, 1),
           pnn50Pct: round(h.pnn50, 1)
-        },
-        rrIntervals: data.rrRecords.map(function(x, i) {
+        };
+      }
+      if (data && data.rrRecords) {
+        payload.rrIntervals = data.rrRecords.map(function(x, i) {
           return {
             index: i + 1,
             tMs: Math.round(x.t - data.sessionStart),
             rrMs: Math.round(x.rr)
           };
-        }),
-        series: data.series.map(function(x) {
+        });
+      }
+      if (data && data.series) {
+        payload.series = data.series.map(function(x) {
           return {
             tMs: x.tMs,
             bpm: x.bpm,
@@ -1431,9 +1661,9 @@
             reliable: x.reliable === true,
             harmonicBlocked: !!x.harmonicBlocked
           };
-        }),
-        note: 'Valeurs indicatives issues d’un signal PPG ; ne remplacent pas un ECG.'
-      };
+        });
+      }
+      return payload;
     };
 
     VitalsApp.prototype.exportJson = function() {
@@ -1454,7 +1684,7 @@
         setTimeout(function() { URL.revokeObjectURL(url); }, 1000);
         this.setStatus('success', 'Fichier JSON téléchargé : ' + filename);
       } catch (e) {
-        console.error('[VFC] export JSON :', e);
+        log('error', 'app', 'Export JSON impossible', { name: e && e.name || null, message: e && e.message || String(e) });
         this.setStatus('error', 'Export impossible : ' + (e && e.message ? e.message : String(e)));
       }
     };
@@ -1681,7 +1911,7 @@
     app.refreshDiagnostics();
 
     els.startBtn.addEventListener('click', function() {
-      console.log('[VFC] clic bouton, running =', app.running);
+      log('debug', 'app', 'Clic bouton', { running: app.running });
       if (app.running) app.stop();
       else app.start();
     });
@@ -1705,7 +1935,7 @@
       els.testPermBtn.disabled = true;
       els.testPermBtn.textContent = 'Test en cours…';
       queryPermissionWithTimeout(CONFIG.PERMISSION_TIMEOUT_MS).then(function(r) {
-        console.log('[VFC] résultat test permission :', r);
+        log('info', 'app', 'Test permission', r);
         var prev = els.diagContent.innerHTML;
         var cls = r.state === 'granted' ? 'ok' : r.state === 'denied' ? 'ko' : 'warn';
         var txt = r.state + (r.reason && r.state !== 'ok' ? ' (' + r.reason + ')' : '');
@@ -1715,12 +1945,69 @@
       });
     });
 
+    function runSelfTest() {
+      var checks = [];
+      function check(name, ok, detail) {
+        checks.push({ name: name, passed: !!ok, detail: detail == null ? null : detail });
+        log(ok ? 'info' : 'error', 'selftest', name + ': ' + (ok ? 'OK' : 'ÉCHEC'), detail);
+      }
+      try {
+        var fs = CONFIG.RESAMPLE_HZ;
+        var n = fs * 12;
+        var sig = new Float32Array(n);
+        var meanRRms = 1000;
+        var i, t, phase;
+        for (i = 0; i < n; i++) {
+          t = i / fs;
+          phase = (t / (meanRRms / 1000)) % 1;
+          sig[i] = Math.exp(-Math.pow((phase - 0.12) / 0.035, 2))
+                 - 0.25 * Math.exp(-Math.pow((phase - 0.28) / 0.06, 2))
+                 + 0.01 * Math.sin(2 * Math.PI * 0.3 * t);
+        }
+        sig[Math.floor(n / 2)] += 2;
+        var filtered = filtfilt(sig, designBandpass(fs, CONFIG.BANDPASS.low, CONFIG.BANDPASS.high));
+        var peaks = detectPeaks(filtered, fs, CONFIG.PEAKS);
+        peaks = recoverMissedPeaks(filtered, fs, peaks, CONFIG.PEAKS, meanRRms);
+        peaks = validateTemplate(filtered, fs, peaks, CONFIG.PEAKS);
+        var autoBpm = estimateBpmAutocorr(filtered, fs);
+        var rrs = [];
+        for (i = 1; i < peaks.length; i++) rrs.push((peaks[i].time - peaks[i - 1].time) * 1000);
+        var records = rrs.map(function(rr, idx) { return { t: idx * meanRRms, rr: rr }; });
+        var hrv = computeHRV(records);
+        check('Pics détectés', peaks.length >= 8, { peaks: peaks.length });
+        check('BPM autocorrélation', autoBpm != null && Math.abs(autoBpm - 60) < 8, { bpm: autoBpm });
+        check('Intervalles NN', rrs.length >= 8, {
+          count: rrs.length,
+          meanMs: rrs.length ? rrs.reduce(function(a, b) { return a + b; }, 0) / rrs.length : null
+        });
+        check('HRV calculée', !!hrv && hrv.count >= 8 && isFinite(hrv.rmssd), hrv);
+        var passed = checks.every(function(c) { return c.passed; });
+        window.__VFC_SELFTEST__ = { enabled: true, passed: passed, at: new Date().toISOString() };
+        window.__VFC_SELFTEST_CHECKS__ = checks;
+        log(passed ? 'info' : 'error', 'selftest', passed ? 'Autotest réussi' : 'Autotest échoué', checks);
+        var el = document.getElementById('status-panel');
+        if (el) {
+          el.className = 'status-panel ' + (passed ? 'success' : 'error');
+          el.textContent = (passed ? '✓ Autotest réussi' : '⚠ Autotest échoué') + ' — voir le rapport JSON.';
+          el.style.display = '';
+        }
+      } catch (e) {
+        window.__VFC_SELFTEST__ = { enabled: true, passed: false, error: e && e.message || String(e) };
+        window.__VFC_SELFTEST_CHECKS__ = checks;
+        log('error', 'selftest', 'Exception autotest', {
+          message: e && e.message || String(e),
+          stack: e && e.stack ? String(e.stack).slice(0, 2000) : null
+        });
+      }
+    }
+    if (/[?&]selftest=1(?:&|$)/.test(location.search)) runSelfTest();
+
     // Marqueur final
     window.__VFC_LOADED__ = true;
-    console.log('[VFC] initialisation terminée avec succès');
+    log('info', 'boot', 'Initialisation terminée');
 
   } catch (e) {
-    console.error('[VFC] ERREUR CRITIQUE :', e);
+    log('error', 'boot', 'Erreur critique au chargement', { name: e && e.name || null, message: e && e.message || String(e), stack: e && e.stack ? String(e.stack).slice(0, 2000) : null });
     var el = document.getElementById('status-panel');
     if (el) {
       el.className = 'status-panel error';
