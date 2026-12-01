@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VFC v3.8.1 — Observation cardiaque</title>
+<title>VFC v3.8.2 — Observation cardiaque</title>
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
@@ -113,7 +113,7 @@
 <body>
 <div class="app">
   <div>
-    <h1>Observation cardiaque <span style="font-size:0.7rem;font-weight:500;color:var(--accent)">v3.8.1</span></h1>
+    <h1>Observation cardiaque <span style="font-size:0.7rem;font-weight:500;color:var(--accent)">v3.8.2</span></h1>
     <div class="subtitle">Placez votre doigt sur l'objectif arrière, sans appuyer trop fort. La mesure s'arrête automatiquement après environ 1 minute de signal exploitable (60 battements).</div>
   </div>
 
@@ -178,7 +178,7 @@
 <!-- Filet de sécurité -->
 <script>
   window.__VFC_LOADED__ = false;
-  window.__VFC_VERSION__ = '3.8.1';
+  window.__VFC_VERSION__ = '3.8.2';
 
   // Journal partagé avec l'export JSON : même en cas d'erreur avant le
   // script principal, les événements restent récupérables.
@@ -265,7 +265,7 @@
       BANDPASS: { low: 0.8, high: 3.0 },
       PEAKS: { minRR: 0.33, maxRR: 2.0, templateLen: 5, templateCorr: 0.5, marginSec: 0.3, thresholdFrac: 0.35 },
       ARTIFACT: { sigmaThreshold: 5 },
-      SQI: { clipMax: 0.05, motionMax: 0.15, acDcMin: 0.003, acDcRef: 0.015, coverageMin: 0.4, uniformityMax: 0.4 },
+      SQI: { clipMax: 0.05, motionMax: 0.15, acDcMin: 0.0005, acDcRef: 0.0015, coverageMin: 0.4, uniformityMax: 0.4 },
       SETTLING: { minMs: 1200, windowMs: 1200, minMean: 20, maxMean: 245, cvMax: 0.06, timeoutMs: 10000 },
       RR: { window: 10, madFactor: 3 },
       SESSION: { minMs: 60000, minNN: 60, maxMs: 120000, minQuality: 0.6, unstableMs: 8000 },
@@ -752,8 +752,10 @@
       if (have('whiteBalanceMode', 'manual')) advanced.push({ whiteBalanceMode: 'manual' });
       if (have('focusMode', 'manual')) advanced.push({ focusMode: 'manual' });
       if (caps.exposureCompensation) {
-        // Avec la torche, on part sur une exposition basse pour éviter la saturation.
-        var target = this.torchOn ? -2 : 0;
+        // Avec la torche, on ne baisse l'exposition que si l'image est déjà
+        // lumineuse : sinon on aggrave le manque de signal PPG.
+        var lum = this.lastRoiStats ? this.lastRoiStats.lum : 120;
+        var target = (this.torchOn && lum > 180) ? -2 : 0;
         target = Math.max(caps.exposureCompensation.min, Math.min(target, caps.exposureCompensation.max));
         advanced.push({ exposureCompensation: target });
       }
@@ -1080,6 +1082,14 @@
       var session = CONFIG.SESSION;
       var sqi = computeSQI(filteredSignal, meanDc, clipFraction, artifacts, coverage, uniformity);
       var sqReason = this.forceReason || sqi.reason;
+      if (sqReason === 'weak') {
+        log('debug', 'vitals', 'Signal PPG trop faible', {
+          channel: chosen.name,
+          acDc: sqi.acDc,
+          meanDc: meanDc,
+          lum: this.lastRoiStats ? this.lastRoiStats.lum : null
+        });
+      }
 
       var peaks = detectPeaks(filteredSignal, fs, CONFIG.PEAKS);
       peaks = recoverMissedPeaks(filteredSignal, fs, peaks, CONFIG.PEAKS, this.expectedRR);
@@ -1235,7 +1245,7 @@
       ok: 'Signal stable',
       clip: 'Trop de lumière — désactivez la torche',
       motion: 'Mouvement détecté — restez immobile',
-      weak: 'Signal trop faible — couvrez mieux l’objectif',
+      weak: 'Signal trop faible — couvrez mieux et activez la torche',
       noisy: 'Signal bruité — pression plus douce',
       unstable: 'Signal devenu instable — restez immobile',
       dark: 'Trop sombre — activez la lampe torche',
@@ -1609,7 +1619,9 @@
           channel: r ? (r.channel || null) : null,
           coverage: r ? round(r.coverage, 3) : null,
           uniformity: r ? round(r.uniformity, 3) : null,
-          sourceFps: r ? (r.sourceFps || null) : null
+          sourceFps: r ? (r.sourceFps || null) : null,
+          acDc: r ? round(r.acDc, 5) : null,
+          artifacts: r ? round(r.artifacts, 4) : null
         },
         results: null,
         rrIntervals: [],
