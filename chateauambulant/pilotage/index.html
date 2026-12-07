@@ -3,35 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Château Ambulant — Poste de Pilotage Unique</title>
+  <title>Château Ambulant — Vue du Château</title>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="pilotage.css">
   <link rel="stylesheet" href="chateau.css">
   <!-- Base API publique (tunnel) — DOIT être défini AVANT chateau.js -->
-  <script>window.CHATEAU_API_BASE = window.CHATEAU_API_BASE || "https://proud-lies-knock.loca.lt";</script>
+  <script>window.CHATEAU_API_BASE = window.CHATEAU_API_BASE || "https://tidy-toes-stop.loca.lt";</script>
 </head>
 <body>
   <header class="bandeau parchemin">
     <div>
       <h1>Château Ambulant</h1>
-      <p class="sous-titre">Poste de pilotage unique — pilotage, surveillance, scène</p>
+      <p class="sous-titre">Vue en lecture seule — ce qui se passe dans le Château</p>
     </div>
     <nav class="onglets">
-      <a href="#section-pilotage" aria-current="page">Pilotage</a>
+      <a href="#section-chateau" aria-current="page">Vue du Château</a>
       <a href="#section-surveillance">Surveillance</a>
-      <a href="#section-chateau">Vue du Château</a>
+      <a href="#section-pilotage">État</a>
     </nav>
     <button id="bouton-mode" class="bouton-mode" type="button">Mode nuit</button>
-    <div id="zone-token" style="background:#fff8dc;padding:10px 12px;margin:8px 0;border:1px solid #d2b48c;border-radius:4px;">
-      <span style="display:inline-block;margin-right:10px;">Jeton :</span>
-      <input type="text" id="token-input" style="padding:4px 6px;margin-left:4px;width:250px;"
-             placeholder="Depuis ~/chateau/controle.token">
-      <button id="bouton-token" style="padding:4px 8px;margin-left:6px;">Démarrer</button>
-    </div>
+
   </header>
 
   <main>
-    <section id="section-pilotage" class="section" style="display:block;">
+    <section id="section-pilotage" class="section" style="display:none;">
       <div id="messages" class="banniere cache"></div>
       <div id="erreur-etat" class="banniere cache"></div>
 
@@ -45,21 +40,6 @@
         <section class="grille-cartes" id="cartes" aria-label="Indicateurs"></section>
       </section>
 
-      <section class="section">
-        <div class="section-entete">
-          <div>
-            <h2>Niveaux d'arrêt</h2>
-            <p>Du plus doux au plus complet. Les actions sont tracées dans <span class="mono">~/chateau/controle.jsonl</span>.</p>
-          </div>
-        </div>
-        <div class="niveaux" style="display:grid;gap:0.8rem;">
-          <div class="niveau n1"><div><h3>1 · Pause de la boucle</h3><p>Le Métronome reste vivant mais ne lance plus de nouvelle mission.</p></div><button class="bouton attention" type="button" data-action="arret.pause-boucle" data-danger="0">Mettre en pause</button></div>
-          <div class="niveau n2"><div><h3>2 · Pause immédiate</h3><p>Interrompt la mission en cours (SIGTERM) et empêche tout nouveau lancement.</p></div><button class="bouton danger" type="button" data-action="arret.pause-immediate" data-danger="2">Interrompre</button></div>
-          <div class="niveau n2"><div><h3>3 · Arrêter les agents</h3><p>Pause, arrêt du Métronome, des quatre agents et de Sen. LiteLLM et le tableau de bord restent.</p></div><button class="bouton danger" type="button" data-action="arret.agents" data-danger="2">Arrêter les agents</button></div>
-          <div class="niveau n3"><div><h3>4 · Arrêter le Château</h3><p>Arrêt du tableau de bord aussi. Reprise avec <code>chateau start</code>.</p></div><button class="bouton danger" type="button" data-action="arret.chateau" data-danger="3">Arrêter le Château</button></div>
-          <div class="niveau n3"><div><h3>5 · Tout arrêter</h3><p>Arrêt complet de tout : agents, Métronome, dashboard, LiteLLM.</p></div><button class="bouton danger" type="button" data-action="arret.tout" data-danger="3">Tout arrêter</button></div>
-        </div>
-      </section>
 
       <section class="section">
         <div class="section-entete">
@@ -117,7 +97,7 @@
         <div style="overflow-x:auto">
           <table>
             <thead>
-              <tr><th>État</th><th>Service</th><th>Groupe</th><th>Ports</th><th>PID</th><th>Latence</th><th>Actions</th></tr>
+              <tr><th>État</th><th>Service</th><th>Groupe</th><th>Ports</th><th>PID</th><th>Latence</th></tr>
             </thead>
             <tbody id="corps-services"></tbody>
           </table>
@@ -157,7 +137,7 @@
       </section>
     </section>
 
-    <section id="section-chateau" class="section" style="display:none;">
+    <section id="section-chateau" class="section" style="display:block;">
       <section class="panneau parchemin">
         <h2>État de la scène</h2>
         <div class="grille-resume">
@@ -202,7 +182,7 @@
   </main>
 
   <footer class="pied">
-    <span>Serveur API : Localtunnel (https://proud-lies-knock.loca.lt)</span>
+    <span>Vue lecture seule — source : Localtunnel (https://tidy-toes-stop.loca.lt)</span>
     <span>Historique SQLite : 7 jours</span>
     <span id="etat-connexion">connexion en cours</span>
   </footer>
@@ -229,7 +209,7 @@
   <script src="chateau.js"></script>
   <script>
     /* ===== Château Ambulant — Poste de pilotage unifié ===== */
-    const SERVEUR = window.CHATEAU_API_BASE || 'https://proud-lies-knock.loca.lt';
+    const SERVEUR = window.CHATEAU_API_BASE || 'https://tidy-toes-stop.loca.lt';
     const COOKIE = 'chateau_token';
     let tokenCourant = null;
 
@@ -381,65 +361,6 @@
         notif('Etat actualisé', 'ok');
       } catch (e) { notif('Erreur rafraîchissement: ' + e.message, 'erreur'); }
     }
-    async function executer(action, params) {
-      if (!tokenCourant) { notif('Token requis', 'erreur'); return; }
-      try {
-        const r = await fetch(SERVEUR + '/api/controle', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'bypass-tunnel-reminder': 'true',
-            'X-Chateau-Token': tokenCourant,
-            'X-Chateau-Csrf': '1',
-            'Origin': 'https://hauuru.github.io',
-          },
-          body: JSON.stringify({ action: action, params: params || {} }),
-        });
-        const d = await r.json().catch(() => ({}));
-        if (r.status === 202 && d && d.ok && d.job) {
-          notif('Action ' + action + ' → job ' + d.job.id + ' en cours', 'info');
-          for (let i = 0; i < 40; i++) {
-            await new Promise(res => setTimeout(res, 2000));
-            const j = await api('/api/jobs/' + d.job.id).catch(() => null);
-            if (j && j.job && (j.job.statut === 'ok' || j.job.statut === 'refuse')) {
-              notif('Action ' + action + ' terminée : ' + j.job.statut, j.job.statut === 'ok' ? 'ok' : 'erreur');
-              break;
-            }
-          }
-          rafraichirEtat();
-        } else if (r.ok && d && d.ok) {
-          notif('Action ' + action + ' exécutée', 'ok');
-          rafraichirEtat();
-        } else {
-          notif('Échec: ' + (d.detail || d.erreur || ('HTTP ' + r.status)), 'erreur');
-        }
-      } catch (e) { notif('Erreur réseau: ' + e.message, 'erreur'); }
-    }
-    document.querySelectorAll('#section-pilotage [data-action]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const action = btn.dataset.action;
-        const danger = parseInt(btn.dataset.danger || '0', 10);
-        if (danger > 0) {
-          const conf = confirm('Action dangereuse ' + action + '. Continuer ?');
-          if (!conf) return;
-        }
-        executer(action, {});
-      });
-    });
-    const input = document.getElementById('token-input');
-    const btnT = document.getElementById('bouton-token');
-    const zoneT = document.getElementById('zone-token');
-    btnT.addEventListener('click', async () => {
-      const v = (input.value || '').trim();
-      if (!v) { notif('Saisir un jeton s.v.p.', 'erreur'); input.focus(); return; }
-      tokenCourant = v;
-      setCookie(COOKIE, v, 1);
-      zoneT.style.display = 'none';
-      notif('Token enregistré, actualisation…', 'ok');
-      await rafraichirEtat();
-    });
-    input.addEventListener('keydown', e => { if (e.key === 'Enter') btnT.click(); });
-
     const sections = {
       'section-pilotage': document.getElementById('section-pilotage'),
       'section-surveillance': document.getElementById('section-surveillance'),
@@ -449,7 +370,7 @@
     liens.forEach(a => {
       a.addEventListener('click', e => {
         e.preventDefault();
-        const cle = a.getAttribute('href') || '#section-pilotage';
+        const cle = a.getAttribute('href') || '#section-chateau';
         const cible = cle.substring(1);
         Object.values(sections).forEach(s => s.style.display = 'none');
         sections[cible].style.display = 'block';
@@ -457,13 +378,12 @@
         a.setAttribute('aria-current', 'page');
       });
     });
-    // afficher pilotage par défaut
-    sections['section-pilotage'].style.display = 'block';
+    // afficher vue du château par défaut
+    sections['section-chateau'].style.display = 'block';
 
     (async () => {
-      const c = litCookie(COOKIE);
-      if (c) { tokenCourant = c; document.getElementById('zone-token').style.display = 'none'; }
       await rafraichirEtat();
+      setInterval(rafraichirEtat, 15000);
     })();
   </script>
 
