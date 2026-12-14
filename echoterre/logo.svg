@@ -1,29 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" width="400" height="100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" width="500" height="200">
   <defs>
-    <filter id="clay-texture">
-      <feTurbulence type="fractalNoise" baseFrequency="0.005" numOctaves="4" result="noise"/>
-      <feDiffuseLighting in="noise" lighting-color="#e8dcc5" surfaceScale="2">
+    <!-- Clay texture filter -->
+    <filter id="clayTexture" x="-20%" y="-20%" width="140%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="5" stitchTiles="stitch" result="noise"/>
+      <feDiffuseLighting in="noise" lighting-color="#e8e0d0" surfaceScale="3" result="diffuse">
         <feDistantLight azimuth="45" elevation="60"/>
       </feDiffuseLighting>
+      <feComposite in="SourceGraphic" in2="diffuse" operator="in" result="composite"/>
+      <feBlend in="composite" in2="SourceGraphic" mode="multiply"/>
     </filter>
+
+    <!-- Stamp/ink bleed effect -->
+    <filter id="stampEffect" x="-30%" y="-30%" width="160%" height="160%">
+      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="expanded"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="expanded" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
+      <feComposite in="SourceGraphic" in2="displaced" operator="in"/>
+    </filter>
+
+    <!-- Subtle paper/clay background texture -->
+    <filter id="subtleTexture" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="4" result="noise"/>
+      <feColorMatrix in="noise" type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 0.05"/>
+      </feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="noise" mode="multiply"/>
+    </filter>
+
+    <!-- Arc path for text -->
+    <path id="arcPath" d="M 60,140 Q 250,40 440,140" fill="none" stroke="none"/>
   </defs>
 
-  <!-- Background with clay color -->
-  <rect width="100%" height="100%" fill="#f5f0e8"/>
+  <!-- Subtle background -->
+  <rect width="100%" height="100%" fill="#faf8f5" filter="url(#subtleTexture)"/>
 
-  <!-- Text "Échoterre" with clay texture filter -->
-  <text x="50%" y="65" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="42" font-weight="600" fill="#4a3f35" filter="url(#clay-texture)" letter-spacing="8">
-    Échoterre
+  <!-- Decorative clay arc line -->
+  <use href="#arcPath" stroke="#c9b896" stroke-width="2" fill="none" opacity="0.4"/>
+
+  <!-- "Échoterre" text on arc with clay stamp effect -->
+  <text filter="url(#clayTexture)">
+    <textPath href="#arcPath" startOffset="50%" text-anchor="middle"
+              font-family="'Cormorant Garamond', Georgia, serif"
+              font-size="52"
+              font-weight="600"
+              fill="#4a3f35"
+              letter-spacing="8"
+              dy="-8">
+      Échoterre
+    </textPath>
   </text>
 
-  <!-- Subtitle -->
-  <text x="50%" y="85" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" fill="#6b5a4f" letter-spacing="3">
-    Barbara Rivière — Tourneuse-potière
+  <!-- Subtitle on smaller arc -->
+  <path id="subtitleArc" d="M 100,155 Q 250,130 400,155" fill="none" stroke="none"/>
+  <text>
+    <textPath href="#subtitleArc" startOffset="50%" text-anchor="middle"
+              font-family="'Inter', -apple-system, sans-serif"
+              font-size="14"
+              font-weight="400"
+              fill="#7a6a5a"
+              letter-spacing="4"
+              opacity="0.9">
+      Barbara Rivière  •  Tourneuse-potière
+    </textPath>
   </text>
 
-  <!-- Decorative line - clay arc -->
-  <path d="M 100,30 Q 200,10 300,30" stroke="#8b7355" stroke-width="2" fill="none" opacity="0.5"/>
-
-  <!-- Small pot decoration -->
-  <path d="M 30,70 L 30,48 A 18,18 0 0,1 66,48 L 66,70 Z" fill="#c9a969" opacity="0.8"/>
+  <!-- Small decorative pot marks -->
+  <g fill="#c9b896" opacity="0.3">
+    <ellipse cx="80" cy="138" rx="8" ry="3"/>
+    <ellipse cx="420" cy="138" rx="8" ry="3"/>
+    <ellipse cx="250" cy="55" rx="6" ry="2"/>
+  </g>
 </svg>

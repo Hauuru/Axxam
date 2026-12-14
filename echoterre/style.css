@@ -75,6 +75,18 @@ body {
     animation: fadeIn 0.5s ease;
 }
 
+.logo-link {
+    text-decoration: none;
+    display: block;
+}
+
+.logo-svg {
+    width: 220px;
+    height: auto;
+    max-width: 100%;
+    filter: drop-shadow(0 2px 4px rgba(74, 63, 53, 0.15));
+}
+
 .main-nav {
     display: flex;
     gap: 24px;
@@ -100,6 +112,11 @@ body {
     background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-bg) 100%);
     padding: 80px 20px;
     text-align: center;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
 }
 
 .hero-title {
@@ -387,9 +404,8 @@ body {
     max-width: 1200px;
     margin: 0 auto;
     display: grid;
-    overflow: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 32px;
-    justify-items: start;
 }
 
 .footer-section {
