@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Échoterre — Local</title>
+    <meta name="description" content="Test local du site Échoterre avant le déploiement sur GitHub Pages">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="test-mode">
+    <div class="test-header">
+        <h1>📸 Mode local de test — Échoterre</h1>
+        <p>Cette page aide à vérifier que le site se charge bien dans votre navigateur avant le déploiement.</p>
+    </div>
+
+    <div class="test-content">
+        <h2>✅ Checkpoints de test</h2>
+        <ul>
+            <li><strong>Structure des fichiers :</strong> Tous les fichiers HTML/CSS sont présents</li>
+            <li><strong>Personnalisation :</strong> Les liens sur les pages pointent vers les bons fichiers</li>
+            <li><strong>Design :</strong> Les couleurs et polices sont chargées</li>
+            <li><strong>Responsive :</strong> Testez sur les tailles d'écran différentes</li>
+            <li><strong>Navigation :</strong> Essayez les navigations entre les pages</li>
+        </ul>
+
+        <h2>🗑️ Instructions de nettoyage</h2>
+        <p>Pour tester dans un environnement local de votre navigateur :</p>
+        <ol>
+            <li>Ouvrez le fichier <code>index.html</code> dans votre navigateur</li>
+            <li>Testez la navigation entre les pages par le menu</li>
+            <li>Essayez de charger les CSS (la police Couleur et les animations)</li>
+        </ol>
+
+        <h2>🚀 Déploiement GitHub</h2>
+        <p>Une fois satisfait :</p>
+        <ol>
+            <li>Copiez le dossier <code>echoterre/</code> dans votre dépôt <code>hauuru/Axxam</code></li>
+            <li>Envoyez un commit et pushez sur GitHub</li>
+            <li>Attendez que GitHub Pages génère le site (généralement 1 à 2 minutes)</li>
+            <li>Vérifiez le déploiement à <a href="https://axxam.net/echoterre/">axxam.net/echoterre/</a></li>
+        </ol>
+
+        <h2>⚠️ Problèmes possibles</h2>
+        <ul>
+            <li><strong>Pas de styles :</strong> Le fichier <code>style.css</code> n'est pas chargé correctement</li>
+            <li><strong>Erreur 404 :</strong> Les images ne se chargent pas car elles sont des placeholders</li>
+            <li><strong>Déploiement en attente :</strong> GitHub Pages peut prendre 1-2 minutes pour générer le site</li>
+        </ul>
+
+        <div class="test-footer">
+            <p>Si vous rencontrez un problème : Ouvrez les F12, regardez la console et appelez-moi. ✨</p>
+        </div>
+    </div>
+
+    <style>
+        .test-header {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8e0d0 100%);
+            border-bottom: 1px solid #dcd8d0;
+        }
+        .test-header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: #4a3f35;
+            margin-bottom: 16px;
+        }
+        .test-header p {
+            font-family: 'Inter', sans-serif;
+            color: #6b5a4f;
+            font-size: 1.1rem;
+        }
+        .test-content {
+            max-width: 800px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+        .test-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: #4a3f35;
+            margin-top: 48px;
+            margin-bottom: 24px;
+        }
+        .test-content ul, .test-content ol {
+            padding-left: 24px;
+        }
+        .test-content li {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: #5a5045;
+            margin-bottom: 12px;
+        }
+        .test-code {
+            background-color: #f5f0e8;
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #2a2a2a;
+        }
+        .test-footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 32px;
+            background-color: #f5f0e8;
+            border-radius: 8px;
+        }
+        .test-footer p {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+            color: #4a3f35;
+        }
+    </style>
+</body>
+</html>

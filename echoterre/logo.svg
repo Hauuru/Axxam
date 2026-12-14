@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" width="400" height="100">
+  <defs>
+    <filter id="clay-texture">
+      <feTurbulence type="fractalNoise" baseFrequency="0.005" numOctaves="4" result="noise"/>
+      <feDiffuseLighting in="noise" lighting-color="#e8dcc5" surfaceScale="2">
+        <feDistantLight azimuth="45" elevation="60"/>
+      </feDiffuseLighting>
+    </filter>
+  </defs>
+
+  <!-- Background with clay color -->
+  <rect width="100%" height="100%" fill="#f5f0e8"/>
+
+  <!-- Text "Échoterre" with clay texture filter -->
+  <text x="50%" y="65" text-anchor="middle" font-family="'Cormorant Garamond', serif" font-size="42" font-weight="600" fill="#4a3f35" filter="url(#clay-texture)" letter-spacing="8">
+    Échoterre
+  </text>
+
+  <!-- Subtitle -->
+  <text x="50%" y="85" text-anchor="middle" font-family="'Inter', sans-serif" font-size="12" fill="#6b5a4f" letter-spacing="3">
+    Barbara Rivière — Tourneuse-potière
+  </text>
+
+  <!-- Decorative line - clay arc -->
+  <path d="M 100,30 Q 200,10 300,30" stroke="#8b7355" stroke-width="2" fill="none" opacity="0.5"/>
+
+  <!-- Small pot decoration -->
+  <path d="M 30,70 L 30,48 A 18,18 0 0,1 66,48 L 66,70 Z" fill="#c9a969" opacity="0.8"/>
+</svg>
