@@ -1,0 +1,57 @@
+/* ============ BILINGUISME FR / EN ============ */
+/* Chaque texte traduit est entouré de deux spans.
+   Le HTML est en français par défaut (sans JS). */
+
+.lang-en { display: none; }
+html[lang="en"] .lang-fr { display: none; }
+html[lang="en"] .lang-en { display: inline; }
+
+/* Les blocs (paragraphes, div) doivent rester en block */
+html[lang="en"] p.lang-en,
+html[lang="en"] div.lang-en,
+html[lang="en"] h1.lang-en,
+html[lang="en"] h2.lang-en,
+html[lang="en"] h3.lang-en,
+html[lang="en"] h4.lang-en,
+html[lang="en"] li.lang-en {
+    display: block;
+}
+
+/* Bouton de bascule de langue */
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: 12px;
+}
+
+.lang-btn {
+    background: transparent;
+    border: 1px solid var(--color-line);
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    line-height: 1.4;
+    transition: all 0.2s ease;
+}
+
+.lang-btn:hover,
+.lang-btn[aria-pressed="true"] {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #ffffff;
+}
+
+.lang-btn:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+    .lang-switch { margin-left: 0; }
+    .lang-btn { font-size: 0.72rem; padding: 3px 7px; }
+}

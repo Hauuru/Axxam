@@ -3,25 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact — Échoterre — Barbara Rivière</title>
-    <meta name="description" content="Contactez Barbara Rivière pour commander des poteries artisanales. Prix sur demande, devis personnalisé. Atelier Tours Nord et boutique Echolab.">
+    <title data-en-title="Contact — Échoterre — Barbara Rivière">Contact — Échoterre — Barbara Rivière</title>
+    <meta name="description" data-en-content="Contact Barbara Rivière to order handmade pottery. Pricing on request, personalized quote. Tours North workshop and Projet EcoLab shop." content="Contactez Barbara Rivière pour commander des poteries artisanales. Prix sur demande, devis personnalisé. Atelier Tours Nord et boutique Projet EcoLab.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="i18n.css">
+    <script src="i18n.js" defer></script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../favicon.png" type="image/png">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Contact — Échoterre — Barbara Rivière">
-    <meta property="og:description" content="Contactez-moi pour commander des poteries artisanales. Prix sur demande.">
+    <meta property="og:description" data-en-content="Contact me to order handmade pottery. Pricing on request." content="Contactez-moi pour commander des poteries artisanales. Prix sur demande.">
     <meta property="og:image" content="https://axxam.net/echoterre/img/pot-1.jpg">
     <meta property="og:url" content="https://axxam.net/echoterre/contact.html">
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <a href="#main-content" class="skip-link"><span class="lang-fr">Aller au contenu principal</span><span class="lang-en">Skip to main content</span></a>
     <header class="site-header">
         <div class="header-inner">
             <div class="logo-area">
@@ -30,28 +32,34 @@
                 </a>
             </div>
             <nav class="main-nav" aria-label="Navigation principale">
-                <a href="index.html" class="nav-link">Accueil</a>
-                <a href="galerie.html" class="nav-link">Galerie</a>
-                <a href="a-propos.html" class="nav-link">À propos</a>
-                <a href="tarif.html" class="nav-link">Tarifs</a>
-                <a href="contact.html" class="nav-link active" aria-current="page">Contact</a>
+                <a href="index.html" class="nav-link"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
+                <a href="galerie.html" class="nav-link"><span class="lang-fr">Galerie</span><span class="lang-en">Gallery</span></a>
+                <a href="a-propos.html" class="nav-link"><span class="lang-fr">À propos</span><span class="lang-en">About</span></a>
+                <a href="tarif.html" class="nav-link"><span class="lang-fr"><span class="lang-fr">Tarifs</span><span class="lang-en">Pricing</span></span><span class="lang-en">Pricing</span></a>
+                <a href="contact.html" class="nav-link active" aria-current="page"><span class="lang-fr">Contact</span><span class="lang-en">Contact</span></a>
             </nav>
+            <div class="lang-switch" role="group" aria-label="Langue / Language">
+                <button type="button" class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
         </div>
     </header>
 
     <main id="main-content" class="main-content">
         <section class="section">
-            <h1 class="section-title">Contactez-moi</h1>
+            <h1 class="section-title"><span class="lang-fr">Contactez-moi</span><span class="lang-en">Contact me</span></h1>
             <div class="contact-layout">
                 <div class="contact-info">
-                    <h2 class="contact-subtitle">Instructions de commande</h2>
+                    <h2 class="contact-subtitle"><span class="lang-fr">Instructions de commande</span><span class="lang-en">How to order</span></h2>
                     <p class="contact-text">
-                        Chaque pièce est unique. Pour obtenir un devis précis, contactez-moi
+<span class="lang-fr">                        Chaque pièce est unique. Pour obtenir un devis précis, contactez-moi
                         en précisant la pièce qui vous intéresse (référence ou photo de la galerie).
-                        Le prix dépend de la taille, de la forme, du grès utilisé et de l'émaillage.
+                        Le prix dépend de la taille, de la forme, du grès utilisé et de l'émaillage.</span><span class="lang-en">                        Each piece is unique. To receive an accurate quote, contact me
+                        specifying the piece you are interested in (reference or photo from the gallery).
+                        The price depends on size, shape, the stoneware used and the glaze.</span>
                     </p>
 
-                    <h2 class="contact-subtitle">Coordonnées</h2>
+                    <h2 class="contact-subtitle"><span class="lang-fr">Coordonnées</span><span class="lang-en">Contact details</span></h2>
 
                     <div class="contact-item">
                         <div class="contact-label">Email</div>
@@ -75,10 +83,10 @@
                     </div>
 
                     <div class="contact-item">
-                        <div class="contact-label">Boutique Echolab</div>
+                        <div class="contact-label"><span class="lang-fr">Boutique Echolab</span><span class="lang-en">Projet EcoLab shop</span></div>
                         <div class="contact-value">
-                            <p class="contact-address">Région Parisienne — Echolab</p>
-                            <a href="https://instagram.com/echoterre3" target="_blank" rel="noopener" class="contact-link">Voir sur Instagram</a>
+                            <span class="lang-fr"><p class="contact-address">Région Parisienne — Echolab</p></span><span class="lang-en"><p class="contact-address"><span class="lang-fr">Les Saisons de Meaux — 3 av. Roland Moreno, 77124 Chauconin-Neufmontiers</span><span class="lang-en">Les Saisons de Meaux — 3 av. Roland Moreno, 77124 Chauconin-Neufmontiers</span></p></span>
+                            <a href="https://projetecolab.meaux.com/nos-artisans/" target="_blank" rel="noopener" class="contact-link"><span class="lang-fr">Voir les artisans</span><span class="lang-en">View the artisans</span></a>
                         </div>
                     </div>
 
@@ -86,35 +94,35 @@
                         <div class="contact-label">Tarifs</div>
                         <div class="contact-value">
                             <p class="contact-price bold">Prix sur demande</p>
-                            <p class="contact-price-sub">Un devis personnalisé vous sera envoyé par email.</p>
+                            <p class="contact-price-sub"><span class="lang-fr">Un devis personnalisé vous sera envoyé par email.</span><span class="lang-en">A personalized quote will be sent to you by email.</span></p>
                         </div>
                     </div>
                 </div>
 
                 <div class="contact-form">
-                    <h2 class="contact-subtitle">Envoyez-moi un message</h2>
+                    <h2 class="contact-subtitle"><span class="lang-fr">Envoyez-moi un message</span><span class="lang-en">Send me a message</span></h2>
                     <form class="contact-form-inner" onsubmit="handleEmail(event)">
                         <div class="form-group">
-                            <label class="form-label" for="field-name">Nom</label>
-                            <input type="text" id="field-name" name="name" class="form-input" placeholder="Votre nom" required autocomplete="name">
+                            <label class="form-label" for="field-name"><span class="lang-fr">Nom</span><span class="lang-en">Name</span></label>
+                            <input type="text" id="field-name" name="name" class="form-input" placeholder="Your name" required autocomplete="name">
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="field-email">Email</label>
                             <input type="email" id="field-email" name="email" class="form-input" placeholder="votre@email.com" required autocomplete="email">
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="field-phone">Téléphone (facultatif)</label>
+                            <label class="form-label" for="field-phone"><span class="lang-fr">Téléphone (facultatif)</span><span class="lang-en">Phone (optional)</span></label>
                             <input type="tel" id="field-phone" name="phone" class="form-input" placeholder="+33 6 XX XX XX XX" autocomplete="tel">
                         </div>
                         <div class="form-group">
-                            <label class="form-label" for="field-message">Votre demande</label>
-                            <textarea id="field-message" name="message" class="form-textarea" placeholder="Décrivez la pièce qui vous intéresse…" rows="5" required></textarea>
+                            <label class="form-label" for="field-message"><span class="lang-fr">Votre demande</span><span class="lang-en">Your request</span></label>
+                            <textarea id="field-message" name="message" class="form-textarea" placeholder="Describe the piece you are interested in…" rows="5" required></textarea>
                         </div>
-                        <button type="submit" class="form-submit">Envoyer ma demande de devis</button>
+                        <button type="submit" class="form-submit"><span class="lang-fr">Envoyer ma demande de devis</span><span class="lang-en">Send my quote request</span></button>
                     </form>
 
                     <p class="form-note">
-                        Vous pouvez aussi me contacter directement sur <a href="https://instagram.com/echoterre3" target="_blank" rel="noopener">Instagram @echoterre3</a>.
+                        <span class="lang-fr">Vous pouvez aussi me contacter directement sur</span><span class="lang-en">You can also contact me directly on</span> <a href="https://instagram.com/echoterre3" target="_blank" rel="noopener">Instagram @echoterre3</a>.
                     </p>
                 </div>
             </div>
@@ -125,7 +133,7 @@
         <div class="footer-content">
             <div class="footer-section">
                 <h2 class="f-title">Échoterre</h2>
-                <p class="f-text">Barbara Rivière — Tourneuse-potière & Artiste</p>
+                <p class="f-text"><span class="lang-fr">Barbara Rivière — Tourneuse-potière & Artiste</span><span class="lang-en">Barbara Rivière — Potter & Artist</span></p>
             </div>
             <div class="footer-section">
                 <h2 class="f-title">Contact</h2>
@@ -134,8 +142,8 @@
             </div>
             <div class="footer-section">
                 <h2 class="f-title">Explorer</h2>
-                <a href="tarif.html" class="f-link">Tarifs (sur demande)</a>
-                <a href="galerie.html" class="f-link">Voir la galerie</a>
+                <a href="tarif.html" class="f-link"><span class="lang-fr">Tarifs (sur demande)</span><span class="lang-en">Pricing (on request)</span></a>
+                <a href="galerie.html" class="f-link"><span class="lang-fr">Voir la galerie</span><span class="lang-en">View the gallery</span></a>
             </div>
         </div>
         <div class="footer-bottom">
@@ -152,7 +160,7 @@
             const phone = form.querySelector('#field-phone').value.trim();
             const message = form.querySelector('#field-message').value.trim();
 
-            const subject = encodeURIComponent(`Demande de devis Échoterre — ${name}`);
+            const subject = encodeURIComponent((document.documentElement.lang === 'en' ? 'Quote request Échoterre — ' : 'Demande de devis Échoterre — ') + name);
             const body = encodeURIComponent(
                 `Nom: ${name}\n` +
                 `Email: ${email}\n` +

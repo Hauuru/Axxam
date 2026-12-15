@@ -3,25 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Galerie — Échoterre — Barbara Rivière</title>
-    <meta name="description" content="Galerie de poteries d'Échoterre : pichets et cruches rouges, gobelets verts, tasses et bols émaillés à l'atelier Barbara Rivière.">
+    <title data-en-title="Gallery — Échoterre — Barbara Rivière">Galerie — Échoterre — Barbara Rivière</title>
+    <meta name="description" data-en-content="Pottery gallery by Échoterre: red pitchers, green cups, handled mugs and glazed bowls from Barbara Rivière's studio." content="Galerie de poteries d'Échoterre : pichets et cruches rouges, gobelets verts, tasses et bols émaillés à l'atelier Barbara Rivière.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="i18n.css">
+    <script src="i18n.js" defer></script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../favicon.png" type="image/png">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Galerie — Échoterre — Barbara Rivière">
-    <meta property="og:description" content="Pichets, gobelets, tasses et bols — émaux au fer et cuivre, cuisson haute température.">
+    <meta property="og:description" data-en-content="Pitchers, cups, mugs and bowls — iron and copper glazes, high-fired." content="Pichets, gobelets, tasses et bols — émaux au fer et cuivre, cuisson haute température.">
     <meta property="og:image" content="https://axxam.net/echoterre/img/pot-1.webp">
     <meta property="og:url" content="https://axxam.net/echoterre/galerie.html">
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <a href="#main-content" class="skip-link"><span class="lang-fr">Aller au contenu principal</span><span class="lang-en">Skip to main content</span></a>
     <header class="site-header">
         <div class="header-inner">
             <div class="logo-area">
@@ -30,175 +32,179 @@
                 </a>
             </div>
             <nav class="main-nav" aria-label="Navigation principale">
-                <a href="index.html" class="nav-link">Accueil</a>
-                <a href="galerie.html" class="nav-link active" aria-current="page">Galerie</a>
-                <a href="a-propos.html" class="nav-link">À propos</a>
-                <a href="tarif.html" class="nav-link">Tarifs</a>
-                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="index.html" class="nav-link"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
+                <a href="galerie.html" class="nav-link active" aria-current="page"><span class="lang-fr">Galerie</span><span class="lang-en">Gallery</span></a>
+                <a href="a-propos.html" class="nav-link"><span class="lang-fr">À propos</span><span class="lang-en">About</span></a>
+                <a href="tarif.html" class="nav-link"><span class="lang-fr">Tarifs</span><span class="lang-en">Pricing</span></a>
+                <a href="contact.html" class="nav-link"><span class="lang-fr">Contact</span><span class="lang-en">Contact</span></a>
             </nav>
+            <div class="lang-switch" role="group" aria-label="Langue / Language">
+                <button type="button" class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
         </div>
     </header>
 
     <main id="main-content" class="main-content">
         <section class="section">
-            <h1 class="section-title">Galerie des pièces</h1>
-            <p class="section-intro">Chaque pièce est unique, tournée à la main et émaillée à l'atelier. Cliquez sur une photo pour l'agrandir.</p>
+            <h1 class="section-title"><span class="lang-fr">Galerie des pièces</span><span class="lang-en">Gallery of pieces</span></h1>
+            <p class="section-intro"><span class="lang-fr">Chaque pièce est unique, tournée à la main et émaillée à l'atelier. Cliquez sur une photo pour l'agrandir.</span><span class="lang-en">Each piece is unique, hand-thrown and glazed in the studio. Click a photo to enlarge it.</span></p>
             <div class="gallery-grid">
 
                 <div class="gallery-item">
                     <div class="gallery-image">
-                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Pichet rouge" data-full="img/pot-1.webp" data-caption="Pichet rouge — émail rouge, taches sombres">
-                            <picture><source srcset="img/pot-1.webp" type="image/webp"><img src="img/pot-1.jpg" alt="Pichet en grès émaillé rouge avec anse, taches sombres" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Pichet rouge" data-en-aria="Enlarge: Red pitcher" data-full="img/pot-1.webp" data-caption="Pichet rouge — émail rouge, taches sombres" data-en-caption="Red pitcher — red glaze, dark speckles">
+                            <picture><source srcset="img/pot-1.webp" type="image/webp"><img src="img/pot-1.jpg" data-en-alt="Red glazed pitcher with handle, dark speckles" alt="Pichet en grès émaillé rouge avec anse, taches sombres" width="1050" height="1400" loading="lazy" decoding="async"></picture>
                         </button>
                     </div>
-                    <div class="gallery-caption">Pichet rouge</div>
-                    <div class="gallery-info">Émail rouge, taches sombres · Anse coulée</div>
+                    <div class="gallery-caption"><span class="lang-fr">Pichet rouge</span><span class="lang-en">Red pitcher</span></div>
+                    <div class="gallery-info"><span class="lang-fr">Émail rouge, taches sombres · Anse coulée</span><span class="lang-en">Red glaze, dark speckles · Cast handle</span></div>
                 </div>
 
                 <div class="gallery-item">
                     <div class="gallery-image">
-                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Ensemble vert" data-full="img/pot-2.webp" data-caption="Ensemble vert — gobelets et bols">
-                            <picture><source srcset="img/pot-2.webp" type="image/webp"><img src="img/pot-2.jpg" alt="Deux gobelets et deux bols verts sur une table en bois" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Ensemble vert" data-en-aria="Enlarge: Green set" data-full="img/pot-2.webp" data-caption="Ensemble vert — gobelets et bols" data-en-caption="Green set — cups and bowls">
+                            <picture><source srcset="img/pot-2.webp" type="image/webp"><img src="img/pot-2.jpg" data-en-alt="Two cups and two bowls in green glaze on a wooden table" alt="Deux gobelets et deux bols verts sur une table en bois" width="1050" height="1400" loading="lazy" decoding="async"></picture>
                         </button>
                     </div>
-                    <div class="gallery-caption">Ensemble vert</div>
-                    <div class="gallery-info">Gobelets et bols · Émail vert</div>
+                    <div class="gallery-caption"><span class="lang-fr">Ensemble vert</span><span class="lang-en">Green set</span></div>
+                    <div class="gallery-info"><span class="lang-fr">Gobelets et bols · Émail vert</span><span class="lang-en">Cups and bowls · Green glaze</span></div>
                 </div>
 
                 <div class="gallery-item">
                     <div class="gallery-image">
-                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Gobelets verts" data-full="img/pot-3.webp" data-caption="Gobelets verts — pied terre apparent">
-                            <picture><source srcset="img/pot-3.webp" type="image/webp"><img src="img/pot-3.jpg" alt="Deux gobelets verts à base de terre apparente" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Gobelets verts" data-en-aria="Enlarge: Green cups" data-full="img/pot-3.webp" data-caption="Gobelets verts — pied terre apparent" data-en-caption="Green cups — visible clay foot">
+                            <picture><source srcset="img/pot-3.webp" type="image/webp"><img src="img/pot-3.jpg" data-en-alt="Two green cups with visible clay base" alt="Deux gobelets verts à base de terre apparente" width="1050" height="1400" loading="lazy" decoding="async"></picture>
                         </button>
                     </div>
-                    <div class="gallery-caption">Gobelets verts</div>
-                    <div class="gallery-info">Émail vert, pied terre apparent</div>
+                    <div class="gallery-caption"><span class="lang-fr">Gobelets verts</span><span class="lang-en">Green cups</span></div>
+                    <div class="gallery-info"><span class="lang-fr">Émail vert, pied terre apparent</span><span class="lang-en">Green glaze, visible clay foot</span></div>
                 </div>
 
                 <div class="gallery-item">
                     <div class="gallery-image">
-                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Service rouge et blanc" data-full="img/pot-4.webp" data-caption="Service rouge et blanc — gobelets et pichet">
-                            <picture><source srcset="img/pot-4.webp" type="image/webp"><img src="img/pot-4.jpg" alt="Deux gobelets bicolores rouge et blanc et un pichet rouge" width="1400" height="1050" loading="lazy" decoding="async"></picture>
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Service rouge et blanc" data-en-aria="Enlarge: Red & white set" data-full="img/pot-4.webp" data-caption="Service rouge et blanc — gobelets et pichet" data-en-caption="Red & white set — cups and pitcher">
+                            <picture><source srcset="img/pot-4.webp" type="image/webp"><img src="img/pot-4.jpg" data-en-alt="Two-tone red and white cups and a red pitcher" alt="Deux gobelets bicolores rouge et blanc et un pichet rouge" width="1400" height="1050" loading="lazy" decoding="async"></picture>
                         </button>
                     </div>
-                    <div class="gallery-caption">Service rouge et blanc</div>
-                    <div class="gallery-info">Gobelets bicolores et pichet · Émail rouge</div>
+                    <div class="gallery-caption"><span class="lang-fr">Service rouge et blanc</span><span class="lang-en">Red & white set</span></div>
+                    <div class="gallery-info"><span class="lang-fr">Gobelets bicolores et pichet · Émail rouge</span><span class="lang-en">Two-tone cups and pitcher · Red glaze</span></div>
                 </div>
 
                 <div class="gallery-item">
                     <div class="gallery-image">
-                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Bol verseur" data-full="img/pot-5.webp" data-caption="Bol verseur — grand bol à bec, gris-bleu">
-                            <picture><source srcset="img/pot-5.webp" type="image/webp"><img src="img/pot-5.jpg" alt="Grand bol avec bec verseur, émail gris-bleu" width="1400" height="1050" loading="lazy" decoding="async"></picture>
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Bol verseur" data-en-aria="Enlarge: Pouring bowl" data-full="img/pot-5.webp" data-caption="Bol verseur — grand bol à bec, gris-bleu" data-en-caption="Pouring bowl — large bowl with spout, grey-blue">
+                            <picture><source srcset="img/pot-5.webp" type="image/webp"><img src="img/pot-5.jpg" data-en-alt="Large bowl with pouring spout, grey-blue glaze" alt="Grand bol avec bec verseur, émail gris-bleu" width="1400" height="1050" loading="lazy" decoding="async"></picture>
                         </button>
                     </div>
-                    <div class="gallery-caption">Bol verseur</div>
-                    <div class="gallery-info">Grand bol à bec · Émail gris-bleu</div>
+                    <div class="gallery-caption"><span class="lang-fr">Bol verseur</span><span class="lang-en">Pouring bowl</span></div>
+                    <div class="gallery-info"><span class="lang-fr">Grand bol à bec · Émail gris-bleu</span><span class="lang-en">Large bowl with spout · Grey-blue glaze</span></div>
                 </div>
 
                 <div class="gallery-item">
                     <div class="gallery-image">
-                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Bol bleu décoré" data-full="img/pot-6.webp" data-caption="Bol bleu décoré — motifs crème">
-                            <picture><source srcset="img/pot-6.webp" type="image/webp"><img src="img/pot-6.jpg" alt="Bol à émail bleu profond orné de motifs crème" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Bol bleu décoré" data-en-aria="Enlarge: Decorated blue bowl" data-full="img/pot-6.webp" data-caption="Bol bleu décoré — motifs crème" data-en-caption="Decorated blue bowl — cream motifs">
+                            <picture><source srcset="img/pot-6.webp" type="image/webp"><img src="img/pot-6.jpg" data-en-alt="Deep blue bowl with cream motifs" alt="Bol à émail bleu profond orné de motifs crème" width="1050" height="1400" loading="lazy" decoding="async"></picture>
                         </button>
                     </div>
-                    <div class="gallery-caption">Bol bleu décoré</div>
-                    <div class="gallery-info">Émail bleu profond, motifs crème</div>
+                    <div class="gallery-caption"><span class="lang-fr">Bol bleu décoré</span><span class="lang-en">Decorated blue bowl</span></div>
+                    <div class="gallery-info"><span class="lang-fr">Émail bleu profond, motifs crème</span><span class="lang-en">Deep blue glaze, cream motifs</span></div>
                 </div>
 
                 <div class="gallery-item">
                     <div class="gallery-image">
-                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Pichet orangé" data-full="img/pot-7.webp" data-caption="Pichet orangé — émail tacheté">
-                            <picture><source srcset="img/pot-7.webp" type="image/webp"><img src="img/pot-7.jpg" alt="Pichet à émail orangé tacheté de sombre, avec anse" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Pichet orangé" data-en-aria="Enlarge: Orange pitcher" data-full="img/pot-7.webp" data-caption="Pichet orangé — émail tacheté" data-en-caption="Orange pitcher — speckled glaze">
+                            <picture><source srcset="img/pot-7.webp" type="image/webp"><img src="img/pot-7.jpg" data-en-alt="Speckled orange-glazed pitcher with handle" alt="Pichet à émail orangé tacheté de sombre, avec anse" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
+                    <div class="gallery-caption"><span class="lang-fr">Pichet orangé</span><span class="lang-en">Orange pitcher</span></div>
+                    <div class="gallery-info"><span class="lang-fr">Émail orangé tacheté · Anse</span><span class="lang-en">Speckled orange glaze · Handle</span></div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Cruche orangée" data-en-aria="Enlarge: Orange jug" data-full="img/pot-8.webp" data-caption="Cruche orangée — marbrures brunes" data-en-caption="Orange jug — brown marbling">
+                            <picture><source srcset="img/pot-8.webp" type="image/webp"><img src="img/pot-8.jpg" data-en-alt="Orange and brown glazed jug with marbling" alt="Cruche à émail orangé et brun aux marbrures" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
+                    <div class="gallery-caption"><span class="lang-fr">Cruche orangée</span><span class="lang-en">Orange jug</span></div>
+                    <div class="gallery-info"><span class="lang-fr">Émail orangé et brun, marbrures</span><span class="lang-en">Orange and brown glaze, marbling</span></div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Gobelet vert orné" data-en-aria="Enlarge: Decorated green cup" data-full="img/pot-9.webp" data-caption="Gobelet vert orné — décor de feuilles" data-en-caption="Decorated green cup — leaf motif">
+                            <picture><source srcset="img/pot-9.webp" type="image/webp"><img src="img/pot-9.jpg" data-en-alt="Green cup with raised leaf decoration, light interior" alt="Gobelet vert à décor de feuilles en relief, intérieur clair" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
+                    <div class="gallery-caption"><span class="lang-fr">Gobelet vert orné</span><span class="lang-en">Decorated green cup</span></div>
+                    <div class="gallery-info"><span class="lang-fr">Émail vert, décor de feuilles en relief</span><span class="lang-en">Green glaze, raised leaf decoration</span></div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Bol blanc fleuri" data-en-aria="Enlarge: White floral bowl" data-full="img/pot-10.webp" data-caption="Bol blanc fleuri — motif floral pointillé" data-en-caption="White floral bowl — dotted floral motif">
+                            <picture><source srcset="img/pot-10.webp" type="image/webp"><img src="img/pot-10.jpg" data-en-alt="Light-glazed bowl with dotted floral motif" alt="Bol à émail clair orné d'un motif floral pointillé" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
+                    <div class="gallery-caption"><span class="lang-fr">Bol blanc fleuri</span><span class="lang-en">White floral bowl</span></div>
+                    <div class="gallery-info"><span class="lang-fr">Émail clair, motif floral pointillé</span><span class="lang-en">Light glaze, dotted floral motif</span></div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Tasses à anse" data-en-aria="Enlarge: Handled cups" data-full="img/pot-11.webp" data-caption="Tasses à anse — lot de trois" data-en-caption="Handled cups — set of three">
+                            <picture><source srcset="img/pot-11.webp" type="image/webp"><img src="img/pot-11.jpg" data-en-alt="Three handled cups, cream glaze with clay gradient" alt="Trois tasses à anse, émail crème avec dégradé terre" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
+                    <div class="gallery-caption"><span class="lang-fr">Tasses à anse</span><span class="lang-en">Handled cups</span></div>
+                    <div class="gallery-info"><span class="lang-fr">Émail crème, dégradé terre · Lot de trois</span><span class="lang-en">Cream glaze, clay gradient · Set of three</span></div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Bols clairs" data-en-aria="Enlarge: Light bowls" data-full="img/pot-12.webp" data-caption="Bols clairs — lot de deux" data-en-caption="Light bowls — set of two">
+                            <picture><source srcset="img/pot-12.webp" type="image/webp"><img src="img/pot-12.jpg" data-en-alt="Two bowls with light interior and nuanced exterior" alt="Deux bols à intérieur clair et extérieur nuancé" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
+                    <div class="gallery-caption"><span class="lang-fr">Bols clairs</span><span class="lang-en">Light bowls</span></div>
+                    <div class="gallery-info"><span class="lang-fr">Intérieur clair, extérieur nuancé · Lot de deux</span><span class="lang-en">Light interior, nuanced exterior · Set of two</span></div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Gobelet gris-brun" data-en-aria="Enlarge: Grey-brown cup" data-full="img/pot-13.webp" data-caption="Gobelet gris-brun — extérieur fumé, intérieur clair" data-en-caption="Grey-brown cup — smoky exterior, light interior">
+                            <picture><source srcset="img/pot-13.webp" type="image/webp"><img src="img/pot-13.jpg" data-en-alt="Smoky grey-brown cup with light interior" alt="Gobelet à extérieur gris-brun fumé et intérieur clair" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
+                    <div class="gallery-caption"><span class="lang-fr">Gobelet gris-brun</span><span class="lang-en">Grey-brown cup</span></div>
+                    <div class="gallery-info"><span class="lang-fr">Extérieur fumé, intérieur clair</span><span class="lang-en">Smoky exterior, light interior</span></div>
+                </div>
+
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Pichet orangé profil élancé" data-en-aria="Enlarge: Orange pitcher, slender" data-full="img/pot-14.webp" data-caption="Pichet orangé — profil élancé" data-en-caption="Orange pitcher — slender profile">
+                            <picture><source srcset="img/pot-14.webp" type="image/webp"><img src="img/pot-14.jpg" data-en-alt="Slender speckled orange pitcher with handle" alt="Pichet orangé tacheté au profil élancé, avec anse" width="1050" height="1400" loading="lazy" decoding="async"></picture>
                         </button>
                     </div>
                     <div class="gallery-caption">Pichet orangé</div>
-                    <div class="gallery-info">Émail orangé tacheté · Anse</div>
+                    <div class="gallery-info"><span class="lang-fr">Émail orangé tacheté · Profil élancé</span><span class="lang-en">Speckled orange glaze · Slender profile</span></div>
                 </div>
 
                 <div class="gallery-item">
                     <div class="gallery-image">
-                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Cruche orangée" data-full="img/pot-8.webp" data-caption="Cruche orangée — marbrures brunes">
-                            <picture><source srcset="img/pot-8.webp" type="image/webp"><img src="img/pot-8.jpg" alt="Cruche à émail orangé et brun aux marbrures" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Gobelet sombre" data-en-aria="Enlarge: Dark cup" data-full="img/pot-15.webp" data-caption="Gobelet sombre — émail brun-noir, intérieur clair" data-en-caption="Dark cup — brown-black glaze, light interior">
+                            <picture><source srcset="img/pot-15.webp" type="image/webp"><img src="img/pot-15.jpg" data-en-alt="Dark brown-black cup with light interior" alt="Gobelet à émail brun-noir et intérieur clair" width="1050" height="1400" loading="lazy" decoding="async"></picture>
                         </button>
                     </div>
-                    <div class="gallery-caption">Cruche orangée</div>
-                    <div class="gallery-info">Émail orangé et brun, marbrures</div>
-                </div>
-
-                <div class="gallery-item">
-                    <div class="gallery-image">
-                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Gobelet vert orné" data-full="img/pot-9.webp" data-caption="Gobelet vert orné — décor de feuilles">
-                            <picture><source srcset="img/pot-9.webp" type="image/webp"><img src="img/pot-9.jpg" alt="Gobelet vert à décor de feuilles en relief, intérieur clair" width="1050" height="1400" loading="lazy" decoding="async"></picture>
-                        </button>
-                    </div>
-                    <div class="gallery-caption">Gobelet vert orné</div>
-                    <div class="gallery-info">Émail vert, décor de feuilles en relief</div>
-                </div>
-
-                <div class="gallery-item">
-                    <div class="gallery-image">
-                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Bol blanc fleuri" data-full="img/pot-10.webp" data-caption="Bol blanc fleuri — motif floral pointillé">
-                            <picture><source srcset="img/pot-10.webp" type="image/webp"><img src="img/pot-10.jpg" alt="Bol à émail clair orné d'un motif floral pointillé" width="1050" height="1400" loading="lazy" decoding="async"></picture>
-                        </button>
-                    </div>
-                    <div class="gallery-caption">Bol blanc fleuri</div>
-                    <div class="gallery-info">Émail clair, motif floral pointillé</div>
-                </div>
-
-                <div class="gallery-item">
-                    <div class="gallery-image">
-                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Tasses à anse" data-full="img/pot-11.webp" data-caption="Tasses à anse — lot de trois">
-                            <picture><source srcset="img/pot-11.webp" type="image/webp"><img src="img/pot-11.jpg" alt="Trois tasses à anse, émail crème avec dégradé terre" width="1050" height="1400" loading="lazy" decoding="async"></picture>
-                        </button>
-                    </div>
-                    <div class="gallery-caption">Tasses à anse</div>
-                    <div class="gallery-info">Émail crème, dégradé terre · Lot de trois</div>
-                </div>
-
-                <div class="gallery-item">
-                    <div class="gallery-image">
-                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Bols clairs" data-full="img/pot-12.webp" data-caption="Bols clairs — lot de deux">
-                            <picture><source srcset="img/pot-12.webp" type="image/webp"><img src="img/pot-12.jpg" alt="Deux bols à intérieur clair et extérieur nuancé" width="1050" height="1400" loading="lazy" decoding="async"></picture>
-                        </button>
-                    </div>
-                    <div class="gallery-caption">Bols clairs</div>
-                    <div class="gallery-info">Intérieur clair, extérieur nuancé · Lot de deux</div>
-                </div>
-
-                <div class="gallery-item">
-                    <div class="gallery-image">
-                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Gobelet gris-brun" data-full="img/pot-13.webp" data-caption="Gobelet gris-brun — extérieur fumé, intérieur clair">
-                            <picture><source srcset="img/pot-13.webp" type="image/webp"><img src="img/pot-13.jpg" alt="Gobelet à extérieur gris-brun fumé et intérieur clair" width="1050" height="1400" loading="lazy" decoding="async"></picture>
-                        </button>
-                    </div>
-                    <div class="gallery-caption">Gobelet gris-brun</div>
-                    <div class="gallery-info">Extérieur fumé, intérieur clair</div>
-                </div>
-
-                <div class="gallery-item">
-                    <div class="gallery-image">
-                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Pichet orangé profil élancé" data-full="img/pot-14.webp" data-caption="Pichet orangé — profil élancé">
-                            <picture><source srcset="img/pot-14.webp" type="image/webp"><img src="img/pot-14.jpg" alt="Pichet orangé tacheté au profil élancé, avec anse" width="1050" height="1400" loading="lazy" decoding="async"></picture>
-                        </button>
-                    </div>
-                    <div class="gallery-caption">Pichet orangé</div>
-                    <div class="gallery-info">Émail orangé tacheté · Profil élancé</div>
-                </div>
-
-                <div class="gallery-item">
-                    <div class="gallery-image">
-                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Gobelet sombre" data-full="img/pot-15.webp" data-caption="Gobelet sombre — émail brun-noir, intérieur clair">
-                            <picture><source srcset="img/pot-15.webp" type="image/webp"><img src="img/pot-15.jpg" alt="Gobelet à émail brun-noir et intérieur clair" width="1050" height="1400" loading="lazy" decoding="async"></picture>
-                        </button>
-                    </div>
-                    <div class="gallery-caption">Gobelet sombre</div>
-                    <div class="gallery-info">Émail brun-noir, intérieur clair</div>
+                    <div class="gallery-caption"><span class="lang-fr">Gobelet sombre</span><span class="lang-en">Dark cup</span></div>
+                    <div class="gallery-info"><span class="lang-fr">Émail brun-noir, intérieur clair</span><span class="lang-en">Brown-black glaze, light interior</span></div>
                 </div>
 
             </div>
             <div class="gallery-info-section">
-                <p class="gallery-hint">Prix sur demande. Chaque pièce est unique.</p>
-                <a href="contact.html" class="gallery-contact">Demander un devis →</a>
+                <p class="gallery-hint"><span class="lang-fr">Prix sur demande. Chaque pièce est unique.</span><span class="lang-en">Pricing on request. Each piece is unique.</span></p>
+                <a href="contact.html" class="gallery-contact"><span class="lang-fr">Demander un devis →</span><span class="lang-en">Request a quote →</span></a>
             </div>
         </section>
     </main>
@@ -207,16 +213,16 @@
         <div class="footer-content">
             <div class="footer-section">
                 <h2 class="f-title">Échoterre</h2>
-                <p class="f-text">Barbara Rivière — Tourneuse-potière & Artiste</p>
+                <p class="f-text"><span class="lang-fr">Barbara Rivière — Tourneuse-potière & Artiste</span><span class="lang-en">Barbara Rivière — Potter & Artist</span></p>
             </div>
             <div class="footer-section">
-                <h2 class="f-title">Galerie</h2>
-                <p class="f-text">Sélection de poteries créées aux ateliers Tours Nord & New York</p>
+                <h2 class="f-title"><span class="lang-fr">Galerie</span><span class="lang-en">Gallery</span></h2>
+                <p class="f-text"><span class="lang-fr">Sélection de poteries créées aux ateliers Tours Nord & New York</span><span class="lang-en">Selection of pottery created in the Tours North & New York workshops</span></p>
             </div>
             <div class="footer-section">
-                <h2 class="f-title">Vente</h2>
-                <a href="tarif.html" class="f-link">Tarifs (sur demande)</a>
-                <a href="contact.html" class="f-link">Me contacter</a>
+                <h2 class="f-title"><span class="lang-fr">Vente</span><span class="lang-en">Sales</span></h2>
+                <a href="tarif.html" class="f-link"><span class="lang-fr">Tarifs (sur demande)</span><span class="lang-en">Pricing (on request)</span></a>
+                <a href="contact.html" class="f-link"><span class="lang-fr">Me contacter</span><span class="lang-en">Contact me</span></a>
             </div>
         </div>
         <div class="footer-bottom">
@@ -224,8 +230,8 @@
         </div>
     </footer>
 
-    <dialog id="lightbox" class="lightbox" aria-label="Photo agrandie">
-        <button type="button" class="lightbox-close" aria-label="Fermer la photo agrandie">×</button>
+    <dialog id="lightbox" class="lightbox" aria-label="Photo agrandie" data-en-aria="Enlarged photo">
+        <button type="button" class="lightbox-close" aria-label="Fermer la photo agrandie" data-en-aria="Close enlarged photo">×</button>
         <img id="lightbox-img" src="" alt="">
         <p id="lightbox-caption" class="lightbox-caption"></p>
     </dialog>
@@ -239,7 +245,7 @@
             btn.addEventListener('click', () => {
                 lbImg.src = btn.dataset.full;
                 lbImg.alt = btn.getAttribute('aria-label').replace('Agrandir : ', '') + ' — vue agrandie';
-                lbCaption.textContent = btn.dataset.caption;
+                lbCaption.textContent = document.documentElement.lang === 'en' && btn.dataset.enCaption ? btn.dataset.enCaption : btn.dataset.caption;
                 dialog.showModal();
             });
         });

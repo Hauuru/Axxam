@@ -3,25 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tarifs — Échoterre — Barbara Rivière</title>
-    <meta name="description" content="Tarifs sur demande pour les poteries d'Échoterre. Chaque pièce est unique, tournée à la main en grès de Saint-Amand et Trigny, émaillée aux oxydes non polluants.">
+    <title data-en-title="Pricing — Échoterre — Barbara Rivière">Tarifs — Échoterre — Barbara Rivière</title>
+    <meta name="description" data-en-content="Pricing on request for Échoterre pottery. Each piece is unique, hand-thrown in Saint-Amand and Trigny stoneware, glazed with non-polluting oxides." content="Tarifs sur demande pour les poteries d'Échoterre. Chaque pièce est unique, tournée à la main en grès de Saint-Amand et Trigny, émaillée aux oxydes non polluants.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="i18n.css">
+    <script src="i18n.js" defer></script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../favicon.png" type="image/png">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Tarifs — Échoterre — Barbara Rivière">
-    <meta property="og:description" content="Prix sur demande. Chaque pièce est unique. Contactez-moi pour un devis.">
+    <meta property="og:description" data-en-content="Pricing on request. Each piece is unique. Contact me for a quote." content="Prix sur demande. Chaque pièce est unique. Contactez-moi pour un devis.">
     <meta property="og:image" content="https://axxam.net/echoterre/img/pot-1.jpg">
     <meta property="og:url" content="https://axxam.net/echoterre/tarif.html">
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <a href="#main-content" class="skip-link"><span class="lang-fr">Aller au contenu principal</span><span class="lang-en">Skip to main content</span></a>
     <header class="site-header">
         <div class="header-inner">
             <div class="logo-area">
@@ -30,68 +32,76 @@
                 </a>
             </div>
             <nav class="main-nav">
-                <a href="index.html" class="nav-link">Accueil</a>
-                <a href="galerie.html" class="nav-link">Galerie</a>
-                <a href="a-propos.html" class="nav-link">À propos</a>
+                <a href="index.html" class="nav-link"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
+                <a href="galerie.html" class="nav-link"><span class="lang-fr">Galerie</span><span class="lang-en">Gallery</span></a>
+                <a href="a-propos.html" class="nav-link"><span class="lang-fr">À propos</span><span class="lang-en">About</span></a>
                 <a href="tarif.html" class="nav-link active">Tarifs</a>
-                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="contact.html" class="nav-link"><span class="lang-fr">Contact</span><span class="lang-en">Contact</span></a>
             </nav>
+            <div class="lang-switch" role="group" aria-label="Langue / Language">
+                <button type="button" class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
         </div>
     </header>
 
     <main id="main-content" class="main-content">
         <section class="section">
-            <h1 class="section-title">Tarifs — Prix sur demande</h1>
+            <h1 class="section-title"><span class="lang-fr">Tarifs — Prix sur demande</span><span class="lang-en">Pricing — On request</span></h1>
             <div class="prix-intro">
                 <p>
-                    Le prix de chaque poterie est calculé individuellement selon la taille, la forme,
+<span class="lang-fr">                    Le prix de chaque poterie est calculé individuellement selon la taille, la forme,
                     le type de grès utilisé (Saint-Amand ou Trigny), la complexité de l'émaillage
-                    et le temps de cuisson.
+                    et le temps de cuisson.</span><span class="lang-en">                    The price of each piece is calculated individually based on size, shape,
+                    the type of stoneware used (Saint-Amand or Trigny), glazing complexity
+                    and firing time.</span>
                 </p>
                 <p>
-                    Pour recevoir un devis précis, merci de me contacter via le formulaire
+<span class="lang-fr">                    Pour recevoir un devis précis, merci de me contacter via le formulaire
                     ou par email en indiquant la ou les pièces qui vous intéressent
-                    (référence ou photo de la galerie).
+                    (référence ou photo de la galerie).</span><span class="lang-en">                    To receive an accurate quote, please contact me via the form
+                    or by email, indicating the piece(s) you are interested in
+                    (reference or photo from the gallery).</span>
                 </p>
             </div>
 
             <div class="prix-grid">
                 <div class="prix-card">
                     <div class="prix-icon"><img src="img/icons/measure.svg" alt="" class="icon-svg"></div>
-                    <h2 class="prix-title">Taille & Forme</h2>
-                    <p class="prix-desc">Gobelets & tasses : 12–18 cm hauteur</p>
-                    <p class="prix-desc">Bols & coupelles : 15–25 cm diamètre</p>
-                    <p class="prix-desc">Vases & pièces hautes : 20–40 cm</p>
-                    <p class="prix-desc">Pièces sur mesure : sur devis</p>
+                    <h2 class="prix-title"><span class="lang-fr">Taille & Forme</span><span class="lang-en">Size & Shape</span></h2>
+                    <p class="prix-desc"><span class="lang-fr">Gobelets & tasses : 12–18 cm hauteur</span><span class="lang-en">Cups & mugs: 12–18 cm tall</span></p>
+                    <p class="prix-desc"><span class="lang-fr">Bols & coupelles : 15–25 cm diamètre</span><span class="lang-en">Bowls & dishes: 15–25 cm diameter</span></p>
+                    <p class="prix-desc"><span class="lang-fr">Vases & pièces hautes : 20–40 cm</span><span class="lang-en">Vases & tall pieces: 20–40 cm</span></p>
+                    <p class="prix-desc"><span class="lang-fr">Pièces sur mesure : sur devis</span><span class="lang-en">Custom pieces: on request</span></p>
                 </div>
                 <div class="prix-card">
                     <div class="prix-icon"><img src="img/icons/palette.svg" alt="" class="icon-svg"></div>
-                    <h2 class="prix-title">Terre & Émail</h2>
-                    <p class="prix-desc">Grès Saint-Amand + émail fer : base</p>
-                    <p class="prix-desc">Grès Trigny + émail cuivre : +15%</p>
-                    <p class="prix-desc">Mélange des deux terres : +20%</p>
-                    <p class="prix-desc">Émail complexe (superpositions) : +25%</p>
+                    <h2 class="prix-title"><span class="lang-fr">Terre & Émail</span><span class="lang-en">Clay & Glaze</span></h2>
+                    <p class="prix-desc"><span class="lang-fr">Grès Saint-Amand + émail fer : base</span><span class="lang-en">Saint-Amand stoneware + iron glaze: base</span></p>
+                    <p class="prix-desc"><span class="lang-fr">Grès Trigny + émail cuivre : +15%</span><span class="lang-en">Trigny stoneware + copper glaze: +15%</span></p>
+                    <p class="prix-desc"><span class="lang-fr">Mélange des deux terres : +20%</span><span class="lang-en">Blend of both clays: +20%</span></p>
+                    <p class="prix-desc"><span class="lang-fr">Émail complexe (superpositions) : +25%</span><span class="lang-en">Complex glaze (layering): +25%</span></p>
                 </div>
                 <div class="prix-card">
                     <div class="prix-icon"><img src="img/icons/fire.svg" alt="" class="icon-svg"></div>
-                    <h2 class="prix-title">Cuisson & Finition</h2>
-                    <p class="prix-desc">Cuisson haute température : 1235°C</p>
-                    <p class="prix-desc">Cuisson réduction (effets spéciaux) : +10%</p>
-                    <p class="prix-desc">Ponçage main & finition soignée : inclus</p>
-                    <p class="prix-desc">Emballage protégé expédition : inclus</p>
+                    <h2 class="prix-title"><span class="lang-fr">Cuisson & Finition</span><span class="lang-en">Firing & Finish</span></h2>
+                    <p class="prix-desc"><span class="lang-fr">Cuisson haute température : 1235°C</span><span class="lang-en">High-temperature firing: 1235°C</span></p>
+                    <p class="prix-desc"><span class="lang-fr">Cuisson réduction (effets spéciaux) : +10%</span><span class="lang-en">Reduction firing (special effects): +10%</span></p>
+                    <p class="prix-desc"><span class="lang-fr">Ponçage main & finition soignée : inclus</span><span class="lang-en">Hand sanding & careful finishing: included</span></p>
+                    <p class="prix-desc"><span class="lang-fr">Emballage protégé expédition : inclus</span><span class="lang-en">Protective shipping packaging: included</span></p>
                 </div>
             </div>
 
             <div class="prix-contact-section">
-                <p class="prix-hint">Besoin d'un devis personnalisé ?</p>
-                <a href="contact.html" class="prix-button">Demander un devis →</a>
+                <p class="prix-hint"><span class="lang-fr">Besoin d'un devis personnalisé ?</span><span class="lang-en">Need a personalized quote?</span></p>
+                <a href="contact.html" class="prix-button"><span class="lang-fr">Demander un devis →</span><span class="lang-en">Request a quote →</span></a>
             </div>
 
             <div class="prix-note">
-                <p>💰 <strong>Prix sur demande</strong> — Chaque pièce est unique, le prix s'adapte à votre projet.</p>
-                <p>🚚 <strong>Expédition</strong> — France métropolitaine & international, emballage soigné inclus.</p>
-                <p>⏱️ <strong>Délais</strong> — 2 à 6 semaines selon production en cours (à confirmer au devis).</p>
-                <p>💳 <strong>Paiement</strong> — Virement bancaire, espèces (sur place), PayPal.</p>
+                <p><span class="lang-fr">💰 <strong>Prix sur demande</strong> — Chaque pièce est unique, le prix s'adapte à votre projet.</span><span class="lang-en">💰 <strong>Pricing on request</strong> — Each piece is unique, the price adapts to your project.</span></p>
+                <p><span class="lang-fr">🚚 <strong>Expédition</strong> — France métropolitaine & international, emballage soigné inclus.</span><span class="lang-en">🚚 <strong>Shipping</strong> — Metropolitan France & international, careful packaging included.</span></p>
+                <p><span class="lang-fr">⏱️ <strong>Délais</strong> — 2 à 6 semaines selon production en cours (à confirmer au devis).</span><span class="lang-en">⏱️ <strong>Lead time</strong> — 2 to 6 weeks depending on current production (confirmed in the quote).</span></p>
+                <p><span class="lang-fr">💳 <strong>Paiement</strong> — Virement bancaire, espèces (sur place), PayPal.</span><span class="lang-en">💳 <strong>Payment</strong> — Bank transfer, cash (on site), PayPal.</span></p>
             </div>
         </section>
     </main>
@@ -100,15 +110,15 @@
         <div class="footer-content">
             <div class="footer-section">
                 <h2 class="f-title">Échoterre</h2>
-                <p class="f-text">Barbara Rivière — Tourneuse-potière & Artiste</p>
+                <p class="f-text"><span class="lang-fr">Barbara Rivière — Tourneuse-potière & Artiste</span><span class="lang-en">Barbara Rivière — Potter & Artist</span></p>
             </div>
             <div class="footer-section">
                 <h2 class="f-title">Tarifs</h2>
-                <p class="f-text">Prix sur demande. Chaque pièce est unique.</p>
+                <p class="f-text"><span class="lang-fr">Prix sur demande. Chaque pièce est unique.</span><span class="lang-en">Pricing on request. Each piece is unique.</span></p>
             </div>
             <div class="footer-section">
                 <h2 class="f-title">Contact</h2>
-                <a href="contact.html" class="f-link">Demander un devis</a>
+                <a href="contact.html" class="f-link"><span class="lang-fr">Demander un devis</span><span class="lang-en">Request a quote</span></a>
                 <a href="https://instagram.com/echoterre3" target="_blank" rel="noopener" class="f-link">Instagram @echoterre3</a>
             </div>
         </div>

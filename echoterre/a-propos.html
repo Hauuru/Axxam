@@ -3,25 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>À propos — Échoterre — Barbara Rivière</title>
-    <meta name="description" content="À propos de Barbara Rivière : tourneuse-potière, formation Saint-Amand, matériaux (grès Saint-Amand et Trigny), émaux non polluants (fer, cuivre), ateliers Tours Nord & New York.">
+    <title data-en-title="About — Échoterre — Barbara Rivière">À propos — Échoterre — Barbara Rivière</title>
+    <meta name="description" data-en-content="About Barbara Rivière: potter, trained at Saint-Amand, materials (Saint-Amand and Trigny stoneware), non-polluting glazes (iron, copper), workshops in Tours North & New York." content="À propos de Barbara Rivière : tourneuse-potière, formation Saint-Amand, matériaux (grès Saint-Amand et Trigny), émaux non polluants (fer, cuivre), ateliers Tours Nord & New York.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="i18n.css">
+    <script src="i18n.js" defer></script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="icon" href="../favicon.png" type="image/png">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="À propos — Échoterre — Barbara Rivière">
-    <meta property="og:description" content="Parcours, matériaux, émaux, ateliers de Barbara Rivière.">
+    <meta property="og:description" data-en-content="Background, materials, glazes and workshops of Barbara Rivière." content="Parcours, matériaux, émaux, ateliers de Barbara Rivière.">
     <meta property="og:image" content="https://axxam.net/echoterre/img/pot-1.jpg">
     <meta property="og:url" content="https://axxam.net/echoterre/a-propos.html">
 </head>
 <body>
-    <a href="#main-content" class="skip-link">Aller au contenu principal</a>
+    <a href="#main-content" class="skip-link"><span class="lang-fr">Aller au contenu principal</span><span class="lang-en">Skip to main content</span></a>
     <header class="site-header">
         <div class="header-inner">
             <div class="logo-area">
@@ -30,66 +32,76 @@
                 </a>
             </div>
             <nav class="main-nav">
-                <a href="index.html" class="nav-link">Accueil</a>
-                <a href="galerie.html" class="nav-link">Galerie</a>
+                <a href="index.html" class="nav-link"><span class="lang-fr">Accueil</span><span class="lang-en">Home</span></a>
+                <a href="galerie.html" class="nav-link"><span class="lang-fr">Galerie</span><span class="lang-en">Gallery</span></a>
                 <a href="a-propos.html" class="nav-link active">À propos</a>
-                <a href="tarif.html" class="nav-link">Tarifs</a>
-                <a href="contact.html" class="nav-link">Contact</a>
+                <a href="tarif.html" class="nav-link"><span class="lang-fr">Tarifs</span><span class="lang-en">Pricing</span></a>
+                <a href="contact.html" class="nav-link"><span class="lang-fr">Contact</span><span class="lang-en">Contact</span></a>
             </nav>
+            <div class="lang-switch" role="group" aria-label="Langue / Language">
+                <button type="button" class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
+                <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+            </div>
         </div>
     </header>
 
     <main id="main-content" class="main-content">
         <section class="section">
-            <h1 class="section-title">À propos / Démarche</h1>
+            <h1 class="section-title"><span class="lang-fr">À propos / Démarche</span><span class="lang-en">About / Approach</span></h1>
             <div class="about-body">
                 <p class="about-intro">
-                    Bonjour, je suis <strong>Barbara Rivière</strong>, tourneuse-potière et artiste.
+<span class="lang-fr">                    Bonjour, je suis <strong>Barbara Rivière</strong>, tourneuse-potière et artiste.
                     Je crée des poteries artisanales en utilisant la spécificité de grés français :
                     les grès de <strong>Saint-Amand</strong> et <strong>Trigny</strong>,
-                    associés à des émaux faits main à base d'oxydes naturels (<strong>fer</strong>, <strong>cuivre</strong>).
+                    associés à des émaux faits main à base d'oxydes naturels (<strong>fer</strong>, <strong>cuivre</strong>).</span><span class="lang-en">                    Hello, I am <strong>Barbara Rivière</strong>, a potter and artist.
+                    I create handmade pottery using the specific qualities of French stoneware:
+                    <strong>Saint-Amand</strong> and <strong>Trigny</strong> clays,
+                    combined with handmade glazes based on natural oxides (<strong>iron</strong>, <strong>copper</strong>).</span>
                 </p>
 
-                <h2 class="subsection-title">Parcours & Formation</h2>
+                <h2 class="subsection-title"><span class="lang-fr">Parcours & <span class="lang-fr">Formation</span><span class="lang-en">Training</span></span><span class="lang-en">Background & Training</span></h2>
                 <div class="timeline-item">
                     <span class="timeline-year">Formation</span>
-                    <p class="timeline-content">Formation au tournage potier à <strong>Saint-Amand-les-Eaux</strong> — un apprentissage rigoureux des techniques traditionnelles du grès, de la préparation des terres à la cuisson haute température. Cette formation a posé les bases de ma démarche : respect du matériau, exigence du geste, liberté de l'émail.</p>
+                    <p class="timeline-content"><span class="lang-fr">Formation au tournage potier à <strong>Saint-Amand-les-Eaux</strong> — un apprentissage rigoureux des techniques traditionnelles du grès, de la préparation des terres à la cuisson haute température. Cette formation a posé les bases de ma démarche : respect du matériau, exigence du geste, liberté de l'émail.</span><span class="lang-en">Trained in wheel-throwing at <strong>Saint-Amand-les-Eaux</strong> — a rigorous apprenticeship in traditional stoneware techniques, from clay preparation to high-temperature firing. This training laid the foundations of my approach: respect for the material, precision of gesture, freedom of glaze.</span></p>
                 </div>
 
-                <h2 class="subsection-title">Travail des matériaux</h2>
+                <h2 class="subsection-title"><span class="lang-fr">Travail des matériaux</span><span class="lang-en">Working with materials</span></h2>
                 <div class="materials-grid">
                     <div class="material-card">
-                        <h3 class="material-title">Grés de Saint-Amand</h3>
-                        <p class="material-desc">Terres riches en fer, cuites à 1235°C. Elles offrent une belle plasticité au tournage et révèlent après cuisson des tons chauds, sable, brun-orangé. C'est la signature terreuse de l'atelier.</p>
+                        <h3 class="material-title"><span class="lang-fr">Grés de Saint-Amand</span><span class="lang-en">Saint-Amand stoneware</span></h3>
+                        <p class="material-desc"><span class="lang-fr">Terres riches en fer, cuites à 1235°C. Elles offrent une belle plasticité au tournage et révèlent après cuisson des tons chauds, sable, brun-orangé. C'est la signature terreuse de l'atelier.</span><span class="lang-en">Iron-rich clays fired at 1235°C. They offer beautiful plasticity on the wheel and reveal warm, sandy, orange-brown tones after firing. This is the earthy signature of the studio.</span></p>
                     </div>
                     <div class="material-card">
-                        <h3 class="material-title">Grés de Trigny</h3>
-                        <p class="material-desc">Grès plus fin, plus blanc, permettant des parois plus délicates et des formes plus aériennes. Il s'associe parfaitement au grès de Saint-Amand pour enrichir la palette des possibles.</p>
+                        <h3 class="material-title"><span class="lang-fr">Grés de Trigny</span><span class="lang-en">Trigny stoneware</span></h3>
+                        <p class="material-desc"><span class="lang-fr">Grès plus fin, plus blanc, permettant des parois plus délicates et des formes plus aériennes. Il s'associe parfaitement au grès de Saint-Amand pour enrichir la palette des possibles.</span><span class="lang-en">A finer, whiter stoneware allowing more delicate walls and airier forms. It pairs perfectly with Saint-Amand stoneware to enrich the range of possibilities.</span></p>
                     </div>
                     <div class="material-card">
-                        <h3 class="material-title">Émaux artisanaux non polluants</h3>
-                        <p class="material-desc">Formulés à l'atelier à base d'oxydes naturels : <strong>fer</strong> (bruns, rouille, olive, noir) et <strong>cuivre</strong> (verts, turquoises, bleus). Sans plomb, sans baryum, sans toxiques. Cuits en réduction ou oxydation selon les effets recherchés.</p>
+                        <h3 class="material-title"><span class="lang-fr">Émaux artisanaux non polluants</span><span class="lang-en">Handmade non-polluting glazes</span></h3>
+                        <p class="material-desc"><span class="lang-fr">Formulés à l'atelier à base d'oxydes naturels : <strong>fer</strong> (bruns, rouille, olive, noir) et <strong>cuivre</strong> (verts, turquoises, bleus). Sans plomb, sans baryum, sans toxiques. Cuits en réduction ou oxydation selon les effets recherchés.</span><span class="lang-en">Formulated in the studio from natural oxides: <strong>iron</strong> (brown, rust, olive, black) and <strong>copper</strong> (greens, turquoises, blues). Lead-free, barium-free, non-toxic. Fired in reduction or oxidation depending on the desired effects.</span></p>
                     </div>
                 </div>
 
-                <h2 class="subsection-title">Ateliers de création</h2>
+                <h2 class="subsection-title"><span class="lang-fr">Ateliers de création</span><span class="lang-en">Workshops</span></h2>
                 <div class="atelier-grid">
                     <div class="atelier-card">
-                        <h3 class="atelier-title"><img src="img/icons/france.svg" alt="" class="flag-svg"> Atelier Tours Nord</h3>
-                        <p class="atelier-desc">Mon atelier principal — tournage, façonnage, émaillage, cuisson. C'est ici que naissent la majorité des collections, dans le rythme des saisons et des cuissons.</p>
+                        <h3 class="atelier-title"><img src="img/icons/france.svg" alt="" class="flag-svg"> <span class="lang-fr">Atelier Tours Nord</span><span class="lang-en">Tours North workshop</span></h3>
+                        <p class="atelier-desc"><span class="lang-fr">Mon atelier principal — tournage, façonnage, émaillage, cuisson. C'est ici que naissent la majorité des collections, dans le rythme des saisons et des cuissons.</span><span class="lang-en">My main studio — throwing, shaping, glazing, firing. Most collections are created here, following the rhythm of seasons and firings.</span></p>
                     </div>
                     <div class="atelier-card">
-                        <h3 class="atelier-title"><img src="img/icons/usa.svg" alt="" class="flag-svg"> Atelier New York</h3>
-                        <p class="atelier-desc">Un second espace de production pour développer de nouvelles pièces, explorer d'autres terres locales, et répondre à la demande outre-Atlantique.</p>
+                        <h3 class="atelier-title"><img src="img/icons/usa.svg" alt="" class="flag-svg"> <span class="lang-fr">Atelier New York</span><span class="lang-en">New York workshop</span></h3>
+                        <p class="atelier-desc"><span class="lang-fr">Un second espace de production pour développer de nouvelles pièces, explorer d'autres terres locales, et répondre à la demande outre-Atlantique.</span><span class="lang-en">A second production space to develop new pieces, explore other local clays, and meet demand across the Atlantic.</span></p>
                     </div>
                 </div>
 
-                <h2 class="subsection-title">Philosophie</h2>
+                <h2 class="subsection-title"><span class="lang-fr">Philosophie</span><span class="lang-en">Philosophy</span></h2>
                 <p class="philosophy">
-                    Mon travail puise dans l'immédiateté du geste : la main qui tourne, l'eau qui lisse, le feu qui révèle.
+<span class="lang-fr">                    Mon travail puise dans l'immédiateté du geste : la main qui tourne, l'eau qui lisse, le feu qui révèle.
                     Chaque pièce porte la trace de ce dialogue entre la terre et l'intention —
                     une recherche d'équilibre entre fonction et poésie, entre rigueur technique et liberté de l'émail.
-                    J'espère que vous ressentirez cette présence à travers mes créations.
+                    J'espère que vous ressentirez cette présence à travers mes créations.</span><span class="lang-en">                    My work draws on the immediacy of the gesture: the hand that throws, the water that smooths, the fire that reveals.
+                    Each piece bears the trace of this dialogue between clay and intention —
+                    a search for balance between function and poetry, technical rigour and freedom of glaze.
+                    I hope you will feel this presence through my creations.</span>
                 </p>
             </div>
         </section>
@@ -99,16 +111,16 @@
         <div class="footer-content">
             <div class="footer-section">
                 <h2 class="f-title">Échoterre</h2>
-                <p class="f-text">Barbara Rivière — Tourneuse-potière & Artiste</p>
+                <p class="f-text"><span class="lang-fr">Barbara Rivière — Tourneuse-potière & Artiste</span><span class="lang-en">Barbara Rivière — Potter & Artist</span></p>
             </div>
             <div class="footer-section">
                 <h2 class="f-title">Contact</h2>
                 <p class="f-text">Email : briviere3@gmail.com</p>
-                <a href="contact.html" class="f-link">Me contacter</a>
+                <a href="contact.html" class="f-link"><span class="lang-fr">Me contacter</span><span class="lang-en">Contact me</span></a>
             </div>
             <div class="footer-section">
                 <h2 class="f-title">Explorer</h2>
-                <a href="galerie.html" class="f-link">Voir la galerie</a>
+                <a href="galerie.html" class="f-link"><span class="lang-fr">Voir la galerie</span><span class="lang-en">View the gallery</span></a>
                 <a href="https://instagram.com/echoterre3" target="_blank" rel="noopener" class="f-link">Instagram @echoterre3</a>
             </div>
         </div>
