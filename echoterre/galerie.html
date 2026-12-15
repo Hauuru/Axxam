@@ -17,7 +17,7 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Galerie — Échoterre — Barbara Rivière">
     <meta property="og:description" content="Pichets, gobelets, tasses et bols — émaux au fer et cuivre, cuisson haute température.">
-    <meta property="og:image" content="https://axxam.net/echoterre/img/pot-1.jpg">
+    <meta property="og:image" content="https://axxam.net/echoterre/img/pot-1.webp">
     <meta property="og:url" content="https://axxam.net/echoterre/galerie.html">
 </head>
 <body>
@@ -26,12 +26,12 @@
         <div class="header-inner">
             <div class="logo-area">
                 <a href="index.html" class="logo-link">
-                    <img src="logo.svg" alt="Échoterre" class="logo-svg">
+                    <img src="logo.svg" alt="Échoterre — Barbara Rivière" class="logo-svg">
                 </a>
             </div>
-            <nav class="main-nav">
+            <nav class="main-nav" aria-label="Navigation principale">
                 <a href="index.html" class="nav-link">Accueil</a>
-                <a href="galerie.html" class="nav-link active">Galerie</a>
+                <a href="galerie.html" class="nav-link active" aria-current="page">Galerie</a>
                 <a href="a-propos.html" class="nav-link">À propos</a>
                 <a href="tarif.html" class="nav-link">Tarifs</a>
                 <a href="contact.html" class="nav-link">Contact</a>
@@ -42,83 +42,159 @@
     <main id="main-content" class="main-content">
         <section class="section">
             <h1 class="section-title">Galerie des pièces</h1>
-            <p class="section-intro">Chaque pièce est unique, tournée à la main et émaillée à l'atelier. Un aperçu des formes et des émaux travaillés :</p>
+            <p class="section-intro">Chaque pièce est unique, tournée à la main et émaillée à l'atelier. Cliquez sur une photo pour l'agrandir.</p>
             <div class="gallery-grid">
+
                 <div class="gallery-item">
-                    <div class="gallery-image photo-pot-1"></div>
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Pichet rouge" data-full="img/pot-1.webp" data-caption="Pichet rouge — émail rouge, taches sombres">
+                            <picture><source srcset="img/pot-1.webp" type="image/webp"><img src="img/pot-1.jpg" alt="Pichet en grès émaillé rouge avec anse, taches sombres" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
                     <div class="gallery-caption">Pichet rouge</div>
                     <div class="gallery-info">Émail rouge, taches sombres · Anse coulée</div>
                 </div>
+
                 <div class="gallery-item">
-                    <div class="gallery-image photo-pot-2"></div>
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Ensemble vert" data-full="img/pot-2.webp" data-caption="Ensemble vert — gobelets et bols">
+                            <picture><source srcset="img/pot-2.webp" type="image/webp"><img src="img/pot-2.jpg" alt="Deux gobelets et deux bols verts sur une table en bois" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
                     <div class="gallery-caption">Ensemble vert</div>
                     <div class="gallery-info">Gobelets et bols · Émail vert</div>
                 </div>
+
                 <div class="gallery-item">
-                    <div class="gallery-image photo-pot-3"></div>
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Gobelets verts" data-full="img/pot-3.webp" data-caption="Gobelets verts — pied terre apparent">
+                            <picture><source srcset="img/pot-3.webp" type="image/webp"><img src="img/pot-3.jpg" alt="Deux gobelets verts à base de terre apparente" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
                     <div class="gallery-caption">Gobelets verts</div>
                     <div class="gallery-info">Émail vert, pied terre apparent</div>
                 </div>
+
                 <div class="gallery-item">
-                    <div class="gallery-image photo-pot-4"></div>
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Service rouge et blanc" data-full="img/pot-4.webp" data-caption="Service rouge et blanc — gobelets et pichet">
+                            <picture><source srcset="img/pot-4.webp" type="image/webp"><img src="img/pot-4.jpg" alt="Deux gobelets bicolores rouge et blanc et un pichet rouge" width="1400" height="1050" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
                     <div class="gallery-caption">Service rouge et blanc</div>
                     <div class="gallery-info">Gobelets bicolores et pichet · Émail rouge</div>
                 </div>
+
                 <div class="gallery-item">
-                    <div class="gallery-image photo-pot-5"></div>
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Bol verseur" data-full="img/pot-5.webp" data-caption="Bol verseur — grand bol à bec, gris-bleu">
+                            <picture><source srcset="img/pot-5.webp" type="image/webp"><img src="img/pot-5.jpg" alt="Grand bol avec bec verseur, émail gris-bleu" width="1400" height="1050" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
                     <div class="gallery-caption">Bol verseur</div>
                     <div class="gallery-info">Grand bol à bec · Émail gris-bleu</div>
                 </div>
+
                 <div class="gallery-item">
-                    <div class="gallery-image photo-pot-6"></div>
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Bol bleu décoré" data-full="img/pot-6.webp" data-caption="Bol bleu décoré — motifs crème">
+                            <picture><source srcset="img/pot-6.webp" type="image/webp"><img src="img/pot-6.jpg" alt="Bol à émail bleu profond orné de motifs crème" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
                     <div class="gallery-caption">Bol bleu décoré</div>
                     <div class="gallery-info">Émail bleu profond, motifs crème</div>
                 </div>
+
                 <div class="gallery-item">
-                    <div class="gallery-image photo-pot-7"></div>
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Pichet orangé" data-full="img/pot-7.webp" data-caption="Pichet orangé — émail tacheté">
+                            <picture><source srcset="img/pot-7.webp" type="image/webp"><img src="img/pot-7.jpg" alt="Pichet à émail orangé tacheté de sombre, avec anse" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
                     <div class="gallery-caption">Pichet orangé</div>
                     <div class="gallery-info">Émail orangé tacheté · Anse</div>
                 </div>
+
                 <div class="gallery-item">
-                    <div class="gallery-image photo-pot-8"></div>
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Cruche orangée" data-full="img/pot-8.webp" data-caption="Cruche orangée — marbrures brunes">
+                            <picture><source srcset="img/pot-8.webp" type="image/webp"><img src="img/pot-8.jpg" alt="Cruche à émail orangé et brun aux marbrures" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
                     <div class="gallery-caption">Cruche orangée</div>
                     <div class="gallery-info">Émail orangé et brun, marbrures</div>
                 </div>
+
                 <div class="gallery-item">
-                    <div class="gallery-image photo-pot-9"></div>
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Gobelet vert orné" data-full="img/pot-9.webp" data-caption="Gobelet vert orné — décor de feuilles">
+                            <picture><source srcset="img/pot-9.webp" type="image/webp"><img src="img/pot-9.jpg" alt="Gobelet vert à décor de feuilles en relief, intérieur clair" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
                     <div class="gallery-caption">Gobelet vert orné</div>
                     <div class="gallery-info">Émail vert, décor de feuilles en relief</div>
                 </div>
+
                 <div class="gallery-item">
-                    <div class="gallery-image photo-pot-10"></div>
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Bol blanc fleuri" data-full="img/pot-10.webp" data-caption="Bol blanc fleuri — motif floral pointillé">
+                            <picture><source srcset="img/pot-10.webp" type="image/webp"><img src="img/pot-10.jpg" alt="Bol à émail clair orné d'un motif floral pointillé" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
                     <div class="gallery-caption">Bol blanc fleuri</div>
                     <div class="gallery-info">Émail clair, motif floral pointillé</div>
                 </div>
+
                 <div class="gallery-item">
-                    <div class="gallery-image photo-pot-11"></div>
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Tasses à anse" data-full="img/pot-11.webp" data-caption="Tasses à anse — lot de trois">
+                            <picture><source srcset="img/pot-11.webp" type="image/webp"><img src="img/pot-11.jpg" alt="Trois tasses à anse, émail crème avec dégradé terre" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
                     <div class="gallery-caption">Tasses à anse</div>
                     <div class="gallery-info">Émail crème, dégradé terre · Lot de trois</div>
                 </div>
+
                 <div class="gallery-item">
-                    <div class="gallery-image photo-pot-12"></div>
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Bols clairs" data-full="img/pot-12.webp" data-caption="Bols clairs — lot de deux">
+                            <picture><source srcset="img/pot-12.webp" type="image/webp"><img src="img/pot-12.jpg" alt="Deux bols à intérieur clair et extérieur nuancé" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
                     <div class="gallery-caption">Bols clairs</div>
                     <div class="gallery-info">Intérieur clair, extérieur nuancé · Lot de deux</div>
                 </div>
+
                 <div class="gallery-item">
-                    <div class="gallery-image photo-pot-13"></div>
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Gobelet gris-brun" data-full="img/pot-13.webp" data-caption="Gobelet gris-brun — extérieur fumé, intérieur clair">
+                            <picture><source srcset="img/pot-13.webp" type="image/webp"><img src="img/pot-13.jpg" alt="Gobelet à extérieur gris-brun fumé et intérieur clair" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
                     <div class="gallery-caption">Gobelet gris-brun</div>
                     <div class="gallery-info">Extérieur fumé, intérieur clair</div>
                 </div>
+
                 <div class="gallery-item">
-                    <div class="gallery-image photo-pot-14"></div>
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Pichet orangé profil élancé" data-full="img/pot-14.webp" data-caption="Pichet orangé — profil élancé">
+                            <picture><source srcset="img/pot-14.webp" type="image/webp"><img src="img/pot-14.jpg" alt="Pichet orangé tacheté au profil élancé, avec anse" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
                     <div class="gallery-caption">Pichet orangé</div>
                     <div class="gallery-info">Émail orangé tacheté · Profil élancé</div>
                 </div>
+
                 <div class="gallery-item">
-                    <div class="gallery-image photo-pot-15"></div>
+                    <div class="gallery-image">
+                        <button type="button" class="gallery-zoom" aria-label="Agrandir : Gobelet sombre" data-full="img/pot-15.webp" data-caption="Gobelet sombre — émail brun-noir, intérieur clair">
+                            <picture><source srcset="img/pot-15.webp" type="image/webp"><img src="img/pot-15.jpg" alt="Gobelet à émail brun-noir et intérieur clair" width="1050" height="1400" loading="lazy" decoding="async"></picture>
+                        </button>
+                    </div>
                     <div class="gallery-caption">Gobelet sombre</div>
                     <div class="gallery-info">Émail brun-noir, intérieur clair</div>
                 </div>
+
             </div>
             <div class="gallery-info-section">
                 <p class="gallery-hint">Prix sur demande. Chaque pièce est unique.</p>
@@ -147,5 +223,29 @@
             <p>© 2026 Échoterre — Barbara Rivière. Tous droits réservés.</p>
         </div>
     </footer>
+
+    <dialog id="lightbox" class="lightbox" aria-label="Photo agrandie">
+        <button type="button" class="lightbox-close" aria-label="Fermer la photo agrandie">×</button>
+        <img id="lightbox-img" src="" alt="">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+    </dialog>
+
+    <script>
+        const dialog = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lightbox-img');
+        const lbCaption = document.getElementById('lightbox-caption');
+
+        document.querySelectorAll('.gallery-zoom').forEach(btn => {
+            btn.addEventListener('click', () => {
+                lbImg.src = btn.dataset.full;
+                lbImg.alt = btn.getAttribute('aria-label').replace('Agrandir : ', '') + ' — vue agrandie';
+                lbCaption.textContent = btn.dataset.caption;
+                dialog.showModal();
+            });
+        });
+
+        dialog.querySelector('.lightbox-close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+    </script>
 </body>
 </html>
