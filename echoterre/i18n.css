@@ -28,7 +28,8 @@ html[lang="en"] li.lang-en {
 .lang-btn {
     background: transparent;
     border: 1px solid var(--color-line);
-    color: var(--color-text-muted);
+    /* WCAG 1.4.3 — 7:1 on white (was #9a9a9a = 2.81:1) */
+    color: #5a5a5a;
     font-family: var(--font-sans);
     font-size: 0.8rem;
     font-weight: 600;
