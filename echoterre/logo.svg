@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200" width="500" height="200">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 160" width="500" height="160">
   <defs>
     <!-- Clay texture filter -->
     <filter id="clayTexture" x="-20%" y="-20%" width="140%" height="140%">
@@ -8,14 +8,6 @@
       </feDiffuseLighting>
       <feComposite in="SourceGraphic" in2="diffuse" operator="in" result="composite"/>
       <feBlend in="composite" in2="SourceGraphic" mode="multiply"/>
-    </filter>
-
-    <!-- Stamp/ink bleed effect -->
-    <filter id="stampEffect" x="-30%" y="-30%" width="160%" height="160%">
-      <feMorphology in="SourceAlpha" operator="dilate" radius="1" result="expanded"/>
-      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
-      <feDisplacementMap in="expanded" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G" result="displaced"/>
-      <feComposite in="SourceGraphic" in2="displaced" operator="in"/>
     </filter>
 
     <!-- Subtle paper/clay background texture -->
@@ -28,47 +20,49 @@
       <feBlend in="SourceGraphic" in2="noise" mode="multiply"/>
     </filter>
 
-    <!-- Arc path for text -->
-    <path id="arcPath" d="M 60,140 Q 250,40 440,140" fill="none" stroke="none"/>
+    <!-- Arc path for main text - tighter arc -->
+    <path id="arcPath" d="M 70,110 Q 250,35 430,110" fill="none" stroke="none"/>
+    
+    <!-- Subtitle arc - shorter, higher -->
+    <path id="subtitleArc" d="M 110,125 Q 250,105 390,125" fill="none" stroke="none"/>
   </defs>
 
   <!-- Subtle background -->
   <rect width="100%" height="100%" fill="#faf8f5" filter="url(#subtleTexture)"/>
 
   <!-- Decorative clay arc line -->
-  <use href="#arcPath" stroke="#c9b896" stroke-width="2" fill="none" opacity="0.4"/>
+  <use href="#arcPath" stroke="#c9b896" stroke-width="1.5" fill="none" opacity="0.3"/>
 
   <!-- "Échoterre" text on arc with clay stamp effect -->
   <text filter="url(#clayTexture)">
     <textPath href="#arcPath" startOffset="50%" text-anchor="middle"
               font-family="'Cormorant Garamond', Georgia, serif"
-              font-size="52"
+              font-size="46"
               font-weight="600"
               fill="#4a3f35"
-              letter-spacing="8"
-              dy="-8">
+              letter-spacing="6"
+              dy="-6">
       Échoterre
     </textPath>
   </text>
 
-  <!-- Subtitle on smaller arc -->
-  <path id="subtitleArc" d="M 100,155 Q 250,130 400,155" fill="none" stroke="none"/>
+  <!-- Subtitle on smaller arc - shorter text for mobile -->
   <text>
     <textPath href="#subtitleArc" startOffset="50%" text-anchor="middle"
               font-family="'Inter', -apple-system, sans-serif"
-              font-size="14"
+              font-size="12"
               font-weight="400"
               fill="#7a6a5a"
-              letter-spacing="4"
-              opacity="0.9">
-      Barbara Rivière  •  Tourneuse-potière
+              letter-spacing="2"
+              opacity="0.85">
+      Barbara Rivière · Tourneuse-potière
     </textPath>
   </text>
 
   <!-- Small decorative pot marks -->
-  <g fill="#c9b896" opacity="0.3">
-    <ellipse cx="80" cy="138" rx="8" ry="3"/>
-    <ellipse cx="420" cy="138" rx="8" ry="3"/>
-    <ellipse cx="250" cy="55" rx="6" ry="2"/>
+  <g fill="#c9b896" opacity="0.25">
+    <ellipse cx="85" cy="108" rx="6" ry="2"/>
+    <ellipse cx="415" cy="108" rx="6" ry="2"/>
+    <ellipse cx="250" cy="48" rx="5" ry="2"/>
   </g>
 </svg>

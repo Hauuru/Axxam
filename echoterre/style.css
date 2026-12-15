@@ -81,7 +81,7 @@ body {
 }
 
 .logo-svg {
-    width: 220px;
+    width: 200px;
     height: auto;
     max-width: 100%;
     filter: drop-shadow(0 2px 4px rgba(74, 63, 53, 0.15));
@@ -719,7 +719,12 @@ body {
 @media (max-width: 768px) {
     .header-inner {
         flex-direction: column;
-        gap: 20px;
+        gap: 12px;
+        padding: 10px 16px;
+    }
+
+    .logo-svg {
+        width: 180px;
     }
 
     .hero-title {
@@ -727,7 +732,7 @@ body {
     }
 
     .main-nav {
-        gap: 16px;
+        gap: 12px;
         font-size: 0.85rem;
     }
 
@@ -772,6 +777,51 @@ body {
     .note-section,
     .prix-section {
         padding: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-inner {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+
+    .logo-svg {
+        width: 160px;
+    }
+
+    .main-nav {
+        gap: 8px;
+        font-size: 0.8rem;
+    }
+
+    .nav-link {
+        padding: 4px 8px;
+    }
+
+    .logo-area .logo {
+        font-size: 1.8rem;
+    }
+
+    .logo-subtitle {
+        font-size: 0.8rem;
+    }
+
+    .section-title {
+        font-size: 1.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .gallery-item {
+        box-shadow: none;
+    }
+
+    .location-card,
+    .prix-card {
+        padding: 24px 20px;
     }
 }
 
