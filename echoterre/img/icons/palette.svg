@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" stroke="#8b5a2b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Palette with paint spots -->
+  <path d="M32 10 Q52 10 54 28 Q56 42 44 48 Q38 51 34 46 Q31 42 35 38 Q39 34 34 30 Q30 27 26 31 Q22 35 18 32 Q10 26 16 17 Q21 10 32 10 Z" fill="#e8d5a8" stroke="none" opacity="0.35"/>
+  <path d="M32 10 Q52 10 54 28 Q56 42 44 48 Q38 51 34 46 Q31 42 35 38 Q39 34 34 30 Q30 27 26 31 Q22 35 18 32 Q10 26 16 17 Q21 10 32 10 Z"/>
+  <circle cx="24" cy="22" r="3" fill="#b0452f" stroke="none"/>
+  <circle cx="36" cy="20" r="3" fill="#4caf50" stroke="none"/>
+  <circle cx="44" cy="28" r="3" fill="#2c4a8c" stroke="none"/>
+</svg>
