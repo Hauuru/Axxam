@@ -418,7 +418,8 @@ body {
     font-size: 1.4rem;
     font-weight: 600;
     margin-bottom: 20px;
-    color: var(--color-accent-light);
+    /* WCAG 1.4.3 — 6.13:1 on #4a4a4a (was #c9a969 = 3.95:1) */
+    color: #e8d5a8;
 }
 
 .f-text {
@@ -446,7 +447,8 @@ body {
     padding-top: 24px;
     border-top: 1px solid var(--color-accent);
     font-size: 0.9rem;
-    color: var(--color-text-muted);
+    /* WCAG 1.4.3 — 5.75:1 on #4a4a4a (was #9a9a9a = 3.15:1) */
+    color: #d0d0d0;
 }
 
 /* Contact Section */
