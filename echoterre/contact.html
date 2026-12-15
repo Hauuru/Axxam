@@ -4,13 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact — Échoterre — Barbara Rivière</title>
-    <meta name="description" content="Contactez Barbara Rivière pour commander des poteries. Instructions de commande : sur demande,价钱 sur demande. Vente Echolab.">
+    <meta name="description" content="Contactez Barbara Rivière pour commander des poteries artisanales. Prix sur demande, devis personnalisé. Atelier Tours Nord et boutique Echolab.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="../favicon.png">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="../favicon.png" type="image/png">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
@@ -23,30 +24,33 @@
     <header class="site-header">
         <div class="header-inner">
             <div class="logo-area">
-                <h1 class="logo">Échoterre</h1>
-                <span class="logo-subtitle">Barbara Rivière — Tourneuse-potière & Artist</span>
+                <a href="index.html" class="logo-link">
+                    <img src="logo.svg" alt="Échoterre — Barbara Rivière" class="logo-svg">
+                </a>
             </div>
-            <nav class="main-nav">
-                <a href="index.html" class="nav-link">Acceuil</a>
-                <a href="a-propos.html" class="nav-link">À propos</a>
+            <nav class="main-nav" aria-label="Navigation principale">
+                <a href="index.html" class="nav-link">Accueil</a>
                 <a href="galerie.html" class="nav-link">Galerie</a>
-                <a href="tarif.html" class="nav-link">Prix</a>
-                <a href="#" class="nav-link active">Contact</a>
+                <a href="a-propos.html" class="nav-link">À propos</a>
+                <a href="tarif.html" class="nav-link">Tarifs</a>
+                <a href="contact.html" class="nav-link active" aria-current="page">Contact</a>
             </nav>
         </div>
     </header>
 
     <main class="main-content">
         <section class="section">
-            <h2 class="section-title">Contactez-moi</h2>
+            <h1 class="section-title">Contactez-moi</h1>
             <div class="contact-layout">
                 <div class="contact-info">
-                    <h3 class="contact-subtitle">Instructonn de commande</h3>
+                    <h2 class="contact-subtitle">Instructions de commande</h2>
                     <p class="contact-text">
-                        Veuillez me contacter pour obtenir un devis précis. Le prix des pièces est calculé à la pièce, rational de la forme et le type de materiale.
+                        Chaque pièce est unique. Pour obtenir un devis précis, contactez-moi
+                        en précisant la pièce qui vous intéresse (référence ou photo de la galerie).
+                        Le prix dépend de la taille, de la forme, du grès utilisé et de l'émaillage.
                     </p>
 
-                    <h3 class="contact-subtitle">Coordonnées</h3>
+                    <h2 class="contact-subtitle">Coordonnées</h2>
 
                     <div class="contact-item">
                         <div class="contact-label">Email</div>
@@ -56,9 +60,9 @@
                     </div>
 
                     <div class="contact-item">
-                        <div class="contact-label">Sélection</div>
+                        <div class="contact-label">Instagram</div>
                         <div class="contact-value">
-                            <a href="https://instagram.com/echoterre3" target="_blank" rel="noopener" class="contact-link">echoterre3</a>
+                            <a href="https://instagram.com/echoterre3" target="_blank" rel="noopener" class="contact-link">@echoterre3</a>
                         </div>
                     </div>
 
@@ -78,38 +82,38 @@
                     </div>
 
                     <div class="contact-item">
-                        <div class="contact-label">Modèle</div>
+                        <div class="contact-label">Tarifs</div>
                         <div class="contact-value">
                             <p class="contact-price bold">Prix sur demande</p>
-                            <p class="contact-price-sub">Contacter pour un devis personnalisé</p>
+                            <p class="contact-price-sub">Un devis personnalisé vous sera envoyé par email.</p>
                         </div>
                     </div>
                 </div>
 
                 <div class="contact-form">
-                    <h3 class="contact-subtitle">Envoyez-moi un message</h3>
+                    <h2 class="contact-subtitle">Envoyez-moi un message</h2>
                     <form class="contact-form-inner" onsubmit="handleEmail(event)">
                         <div class="form-group">
-                            <label class="form-label">Nom / Sélection</label>
-                            <input type="text" class="form-input" placeholder="Votre nom">
+                            <label class="form-label" for="field-name">Nom</label>
+                            <input type="text" id="field-name" name="name" class="form-input" placeholder="Votre nom" required autocomplete="name">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Email</label>
-                            <input type="email" class="form-input" placeholder="votre@email.com">
+                            <label class="form-label" for="field-email">Email</label>
+                            <input type="email" id="field-email" name="email" class="form-input" placeholder="votre@email.com" required autocomplete="email">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Téléphone (optional)</label>
-                            <input type="tel" class="form-input" placeholder="+33 6 XX XX XX XX">
+                            <label class="form-label" for="field-phone">Téléphone (facultatif)</label>
+                            <input type="tel" id="field-phone" name="phone" class="form-input" placeholder="+33 6 XX XX XX XX" autocomplete="tel">
                         </div>
                         <div class="form-group">
-                            <label class="form-label">Sélection</label>
-                            <textarea class="form-textarea" placeholder="Détails de votre commande obligeant..." rows="5"></textarea>
+                            <label class="form-label" for="field-message">Votre demande</label>
+                            <textarea id="field-message" name="message" class="form-textarea" placeholder="Décrivez la pièce qui vous intéresse…" rows="5" required></textarea>
                         </div>
-                        <button type="submit" class="form-submit">Envoyez-moi un devis</button>
+                        <button type="submit" class="form-submit">Envoyer ma demande de devis</button>
                     </form>
 
                     <p class="form-note">
-                        Vous pouvez aussi me contacter directement par Instagram 📱
+                        Vous pouvez aussi me contacter directement sur <a href="https://instagram.com/echoterre3" target="_blank" rel="noopener">Instagram @echoterre3</a>.
                     </p>
                 </div>
             </div>
@@ -119,39 +123,40 @@
     <footer class="site-footer">
         <div class="footer-content">
             <div class="footer-section">
-                <h3 class="f-title">Échoterre</h3>
-                <p class="f-text">Barbara Rivière — Tout sur votre poterie artisanal</p>
+                <h2 class="f-title">Échoterre</h2>
+                <p class="f-text">Barbara Rivière — Tourneuse-potière & Artiste</p>
             </div>
             <div class="footer-section">
-                <h3 class="f-title">Contact</h3>
-                <p class="f-text">Email : briviere3@gmail.com</p>
-                <a href="https://instagram.com/echoterre3" class="f-link">Instagram</a>
+                <h2 class="f-title">Contact</h2>
+                <p class="f-text">Email : <a href="mailto:briviere3@gmail.com" class="f-link">briviere3@gmail.com</a></p>
+                <a href="https://instagram.com/echoterre3" target="_blank" rel="noopener" class="f-link">Instagram @echoterre3</a>
             </div>
             <div class="footer-section">
-                <h3 class="f-title">Vente</h3>
-                <a href="tarif.html" class="f-link">Prix sur demande</a>
+                <h2 class="f-title">Explorer</h2>
+                <a href="tarif.html" class="f-link">Tarifs (sur demande)</a>
                 <a href="galerie.html" class="f-link">Voir la galerie</a>
             </div>
         </div>
         <div class="footer-bottom">
-            <p>© 2024 Échoterre — Barbara Rivière. Tous droits réservés.</p>
+            <p>© 2026 Échoterre — Barbara Rivière. Tous droits réservés.</p>
         </div>
     </footer>
 
     <script>
         function handleEmail(event) {
             event.preventDefault();
-            const name = event.target.querySelector('input[type="text"]').value;
-            const email = event.target.querySelector('input[type="email"]').value;
-            const phone = event.target.querySelector('input[type="tel"]').value;
-            const message = event.target.querySelector('textarea').value;
+            const form = event.target;
+            const name = form.querySelector('#field-name').value.trim();
+            const email = form.querySelector('#field-email').value.trim();
+            const phone = form.querySelector('#field-phone').value.trim();
+            const message = form.querySelector('#field-message').value.trim();
 
-            const subject = encodeURIComponent(`Demande de devis Échoterre - ${name}`);
+            const subject = encodeURIComponent(`Demande de devis Échoterre — ${name}`);
             const body = encodeURIComponent(
                 `Nom: ${name}\n` +
                 `Email: ${email}\n` +
                 `Téléphone: ${phone || 'Non fourni'}\n\n` +
-                `Message:\n${message}`
+                `${message}`
             );
 
             window.location.href = `mailto:briviere3@gmail.com?subject=${subject}&body=${body}`;
