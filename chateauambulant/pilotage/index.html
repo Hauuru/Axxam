@@ -3,17 +3,18 @@
 <head><script src="./snapshot.js"></script>
 <script>
   if (window.SNAPSHOT_DATA) {
-    window.CHATEAU_API_BASE = '';
+    window.CHATEAU_API_BASE = "";
     window.USE_STATIC_SNAPSHOT = true;
   }
 </script>
 <script>
   (function() {
-    const originalFetch = window.fetch;
+    var originalFetch = window.fetch;
     window.fetch = async function(url, opts) {
-      if (window.USE_STATIC_SNAPSHOT && (url.includes('/api/') || url.includes('127.0.0.1'))) {
+      var u = String(url);
+      if (window.USE_STATIC_SNAPSHOT && (u.indexOf("/api/") !== -1 || u.indexOf("127.0.0.1") !== -1)) {
         return new Response(JSON.stringify(window.SNAPSHOT_DATA), {
-          status: 200, headers: {'Content-Type': 'application/json'}
+          status: 200, headers: {"Content-Type": "application/json"}
         });
       }
       return originalFetch(url, opts);
