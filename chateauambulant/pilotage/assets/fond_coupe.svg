@@ -1,0 +1,627 @@
+<?xml version='1.0' encoding='utf-8'?>
+<ns0:svg xmlns:ns0="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+
+<ns0:rect width="800" height="500" fill="#86b3c4" />
+<ns0:rect y="0" width="800" height="18" fill="#d6e2dc" />
+
+
+<ns0:polygon points="8,66 8,56 20,56 20,46 34,46 34,38 54,38 54,30 78,30 78,38 96,38 96,46 114,46 114,56 132,56 132,66" fill="#d6e2dc" />
+<ns0:polygon points="8,60 20,60 20,56 34,56 34,50 54,50 54,44 78,44 78,50 96,50 96,56 114,56 114,62 132,62 132,66 8,66" fill="#4a7896" />
+<ns0:rect x="8" y="66" width="124" height="3" fill="#2c5066" />
+<ns0:rect x="54" y="30" width="24" height="2" fill="#d6e2dc" />
+
+
+<ns0:polygon points="150,54 150,46 162,46 162,38 178,38 178,30 200,30 200,22 226,22 226,30 246,30 246,38 262,38 262,48 280,48 280,54" fill="#d6e2dc" />
+<ns0:polygon points="150,48 162,48 162,46 178,46 178,42 200,42 200,36 226,36 226,42 246,42 246,48 262,48 262,52 280,52 280,54 150,54" fill="#4a7896" />
+<ns0:rect x="150" y="54" width="130" height="2" fill="#2c5066" />
+<ns0:rect x="200" y="22" width="26" height="2" fill="#d6e2dc" />
+
+
+<ns0:polygon points="300,58 300,50 312,50 312,42 328,42 328,34 350,34 350,28 378,28 378,34 398,34 398,42 414,42 414,50 430,50 430,58" fill="#d6e2dc" />
+<ns0:polygon points="300,52 312,52 312,50 328,50 328,46 350,46 350,42 378,42 378,46 398,46 398,50 414,50 414,54 430,54 430,58 300,58" fill="#4a7896" />
+<ns0:rect x="300" y="58" width="130" height="3" fill="#2c5066" />
+<ns0:rect x="350" y="28" width="28" height="2" fill="#d6e2dc" />
+
+
+<ns0:polygon points="540,66 540,56 554,56 554,48 570,48 570,40 592,40 592,32 618,32 618,40 638,40 638,50 652,50 652,66" fill="#d6e2dc" />
+<ns0:polygon points="540,60 554,60 554,56 570,56 570,52 592,52 592,46 618,46 618,52 638,52 638,58 652,58 652,66 540,66" fill="#4a7896" />
+<ns0:rect x="540" y="66" width="112" height="3" fill="#2c5066" />
+<ns0:rect x="592" y="32" width="26" height="2" fill="#d6e2dc" />
+
+
+<ns0:polygon points="742,78 742,68 754,68 754,60 768,60 768,54 786,54 786,60 800,60 800,78" fill="#d6e2dc" />
+<ns0:polygon points="742,72 754,72 754,68 768,68 768,64 786,64 786,68 800,68 800,78 742,78" fill="#4a7896" />
+<ns0:rect x="742" y="78" width="58" height="2" fill="#2c5066" />
+
+
+<ns0:polygon points="560,112 560,108 572,108 572,104 590,104 590,108 604,108 604,112 640,112 640,116 560,116" fill="#4a7896" />
+<ns0:rect x="572" y="104" width="18" height="2" fill="#86b3c4" />
+<ns0:polygon points="690,138 690,134 702,134 702,130 720,130 720,134 736,134 736,138 770,138 770,142 690,142" fill="#4a7896" />
+<ns0:rect x="702" y="130" width="18" height="2" fill="#86b3c4" />
+
+
+<ns0:polygon points="292,16 296,14 299,16 296,15 293,17" fill="#2c5066" />
+<ns0:polygon points="312,12 316,10 319,12 316,11 313,13" fill="#2c5066" />
+<ns0:polygon points="676,154 680,152 683,154 680,153 677,155" fill="#2c5066" />
+
+
+<ns0:polygon points="536,296 560,286 584,276 612,268 640,272 668,262 700,266 728,256 760,262 800,254 800,444 536,444" fill="#2c4a40" />
+<ns0:polygon points="536,336 568,322 600,314 636,318 672,306 712,312 752,302 800,308 800,448 536,448" fill="#1b2b28" />
+<ns0:polygon points="548,320 548,306 554,306 554,298 562,298 562,306 570,306 570,320" fill="#3d5a42" />
+<ns0:polygon points="636,304 636,290 642,290 642,282 650,282 650,290 658,290 658,304" fill="#496b56" />
+<ns0:polygon points="776,296 776,282 782,282 782,274 790,274 790,282 798,282 798,296" fill="#3d5a42" />
+
+
+<ns0:polygon points="0,436 60,430 120,432 180,426 240,432 300,428 360,434 420,428 480,432 540,426 600,432 660,428 720,434 800,430 800,500 0,500" fill="#26372f" />
+<ns0:polygon points="0,462 80,456 160,460 240,454 320,462 400,456 480,462 560,456 640,462 720,458 800,464 800,500 0,500" fill="#1b2b28" />
+<ns0:polygon points="0,486 90,480 180,486 270,480 360,486 450,480 540,486 630,480 720,486 800,482 800,500 0,500" fill="#12100e" />
+
+
+<ns0:polygon points="536,420 564,412 592,418 620,410 648,416 676,408 704,414 732,408 760,414 800,410 800,500 536,500" fill="#26372f" />
+<ns0:polygon points="536,444 568,438 600,444 632,436 664,442 696,436 728,442 760,436 800,442 800,500 536,500" fill="#1b2b28" />
+
+
+<ns0:rect x="562" y="292" width="12" height="140" fill="#7a4830" />
+<ns0:rect x="562" y="292" width="3" height="140" fill="#b07948" />
+<ns0:rect x="569" y="292" width="5" height="140" fill="#4a2b1f" />
+<ns0:polygon points="556,426 562,416 574,416 580,426" fill="#4a2b1f" />
+<ns0:polygon points="552,296 546,284 552,276 548,268 558,264 558,256 568,252 568,244 578,244 578,252 588,256 588,264 596,268 592,276 596,284 588,296" fill="#1b2b28" />
+<ns0:polygon points="556,292 552,282 558,276 558,270 566,266 566,260 574,258 574,266 582,270 582,278 588,284 580,292" fill="#3d5a42" />
+<ns0:polygon points="560,286 560,278 568,272 568,268 576,268 576,276 582,282 576,286" fill="#708e6c" />
+<ns0:rect x="568" y="268" width="12" height="3" fill="#9ab27d" />
+<ns0:rect x="562" y="264" width="8" height="2" fill="#c8d2a4" />
+
+
+<ns0:polygon points="676,430 684,372 682,330 690,300 710,300 716,334 712,374 722,430" fill="#7a4830" />
+<ns0:polygon points="690,430 696,372 694,332 698,304 708,304 710,336 706,374 714,430" fill="#b07948" />
+<ns0:rect x="710" y="300" width="6" height="130" fill="#4a2b1f" />
+<ns0:polygon points="690,310 660,286 664,280 694,300" fill="#7a4830" />
+<ns0:polygon points="710,306 740,282 744,288 714,314" fill="#7a4830" />
+<ns0:polygon points="660,430 668,422 684,422 692,430 706,422 718,422 726,430" fill="#4a2b1f" />
+<ns0:polygon points="602,278 600,264 612,258 612,248 628,242 628,232 648,226 648,218 672,214 696,216 712,222 728,222 736,232 748,236 748,248 758,254 756,268 744,274 744,282 720,286 696,282 670,286 646,282 622,286" fill="#1b2b28" />
+<ns0:polygon points="612,272 612,262 624,256 624,248 640,242 640,236 660,230 684,228 704,232 720,236 728,244 738,250 738,262 726,270 700,274 672,276 644,276" fill="#3d5a42" />
+<ns0:polygon points="628,264 628,256 644,250 644,244 664,238 686,236 704,240 716,246 722,254 716,262 692,266 664,268" fill="#708e6c" />
+<ns0:polygon points="648,254 648,248 666,242 688,240 704,244 712,250 700,256 676,258" fill="#9ab27d" />
+<ns0:rect x="666" y="240" width="24" height="3" fill="#c8d2a4" />
+<ns0:rect x="644" y="248" width="16" height="2" fill="#c8d2a4" />
+<ns0:rect x="722" y="250" width="12" height="2" fill="#9ab27d" />
+<ns0:rect x="686" y="388" width="2" height="40" fill="#d6a86a" />
+<ns0:rect x="706" y="386" width="2" height="42" fill="#4a2b1f" />
+
+
+<ns0:rect x="718" y="232" width="10" height="106" fill="#4a2b1f" />
+<ns0:rect x="718" y="232" width="2" height="106" fill="#b07948" />
+<ns0:polygon points="710,240 704,228 710,222 706,214 716,210 716,202 726,198 726,206 736,210 736,218 742,226 738,236" fill="#1b2b28" />
+<ns0:polygon points="714,234 710,226 716,220 716,214 724,210 724,218 730,224 730,230" fill="#2c4a40" />
+<ns0:polygon points="718,226 718,220 724,216 728,222 728,228" fill="#8ba06d" />
+<ns0:rect x="720" y="216" width="8" height="2" fill="#c8d2a4" />
+
+
+<ns0:rect x="772" y="282" width="12" height="146" fill="#7a4830" />
+<ns0:rect x="772" y="282" width="3" height="146" fill="#b07948" />
+<ns0:rect x="779" y="282" width="5" height="146" fill="#4a2b1f" />
+<ns0:polygon points="766,426 772,416 784,416 790,426" fill="#4a2b1f" />
+<ns0:polygon points="744,290 740,278 746,272 744,264 752,260 752,250 762,244 762,236 774,232 786,236 792,244 800,244 800,266 792,274 792,284 780,290" fill="#1b2b28" />
+<ns0:polygon points="750,284 748,274 756,268 756,260 764,256 774,254 782,258 788,264 788,274 780,282 766,284" fill="#3d5a42" />
+<ns0:polygon points="758,276 758,268 766,262 776,260 782,266 780,274 768,278" fill="#708e6c" />
+<ns0:rect x="766" y="260" width="14" height="3" fill="#c8d2a4" />
+
+
+<ns0:polygon points="540,418 546,400 552,408 556,394 562,412 570,402 572,418" fill="#3d5a42" />
+<ns0:polygon points="586,428 590,414 596,424 600,410 606,426 614,416 616,428" fill="#496b56" />
+<ns0:rect x="590" y="412" width="2" height="12" fill="#8ba06d" />
+<ns0:polygon points="680,428 686,410 692,422 698,406 704,424 712,414 714,428" fill="#3d5a42" />
+<ns0:polygon points="778,424 784,408 790,420 794,404 800,418 800,428" fill="#496b56" />
+<ns0:rect x="786" y="406" width="2" height="14" fill="#8ba06d" />
+<ns0:rect x="601" y="414" width="9" height="3" fill="#b07948" />
+<ns0:rect x="697" y="408" width="9" height="3" fill="#b07948" />
+<ns0:rect x="540" y="442" width="14" height="5" fill="#8b8172" />
+<ns0:rect x="790" y="448" width="12" height="5" fill="#8b8172" />
+<ns0:polygon points="528,382 540,374 556,376 572,388 584,400 576,406 558,396 540,390 528,388" fill="#8b8172" />
+<ns0:polygon points="532,380 542,376 556,378 568,388 574,396 566,398 552,388 536,384" fill="#b39c80" />
+
+
+<ns0:polygon points="556,466 570,456 592,452 616,454 640,450 668,452 692,450 720,454 744,452 758,458 766,468 760,478 736,484 700,486 656,484 612,486 578,480 562,474" fill="#4a2b1f" />
+<ns0:polygon points="562,466 576,458 598,456 620,458 644,454 670,456 696,454 722,458 748,456 758,464 752,474 724,480 684,482 640,480 600,482 572,476" fill="#7a4830" />
+<ns0:polygon points="568,466 582,460 604,460 628,458 652,460 678,458 704,460 728,460 746,464 744,472 720,476 688,478 652,476 616,478 584,474 570,470" fill="#2c5066" />
+<ns0:polygon points="574,464 590,462 610,462 634,460 658,462 682,460 706,462 730,462 738,464 718,468 686,470 650,468 616,470 588,468" fill="#4a7896" />
+<ns0:rect x="590" y="466" width="26" height="2" fill="#86b3c4" />
+<ns0:rect x="624" y="464" width="18" height="2" fill="#d6e2dc" />
+<ns0:rect x="660" y="466" width="30" height="2" fill="#86b3c4" />
+<ns0:rect x="700" y="468" width="22" height="2" fill="#d6e2dc" />
+<ns0:rect x="600" y="472" width="14" height="1" fill="#d6e2dc" />
+<ns0:rect x="650" y="472" width="20" height="1" fill="#86b3c4" />
+<ns0:rect x="716" y="472" width="12" height="1" fill="#86b3c4" />
+<ns0:rect x="558" y="448" width="2" height="16" fill="#3d5a42" />
+<ns0:rect x="564" y="444" width="2" height="19" fill="#708e6c" />
+<ns0:rect x="562" y="442" width="4" height="5" fill="#b07948" />
+<ns0:rect x="572" y="452" width="2" height="12" fill="#3d5a42" />
+<ns0:rect x="748" y="448" width="2" height="16" fill="#3d5a42" />
+<ns0:rect x="754" y="444" width="2" height="19" fill="#708e6c" />
+<ns0:rect x="752" y="442" width="4" height="5" fill="#b07948" />
+<ns0:rect x="744" y="452" width="2" height="12" fill="#3d5a42" />
+
+
+<ns0:rect x="46" y="80" width="488" height="10" fill="#12100e" />
+<ns0:polygon points="46,84 46,72 58,72 58,58 70,58 70,50 90,50 90,58 102,58 102,68 132,68 132,84" fill="#52463a" />
+<ns0:rect x="70" y="50" width="20" height="2" fill="#b39c80" />
+<ns0:rect x="62" y="58" width="8" height="2" fill="#8f7b64" />
+<ns0:rect x="96" y="68" width="36" height="2" fill="#8f7b64" />
+<ns0:polygon points="132,84 132,68 172,68 172,56 206,56 206,64 246,64 246,72 286,72 286,84" fill="#6e5e4d" />
+<ns0:rect x="172" y="56" width="34" height="2" fill="#d9c7a8" />
+<ns0:rect x="246" y="72" width="40" height="2" fill="#b39c80" />
+<ns0:polygon points="286,84 286,72 330,72 330,62 372,62 372,54 420,54 420,66 466,66 466,74 500,74 500,62 534,62 534,84" fill="#52463a" />
+<ns0:rect x="372" y="54" width="48" height="2" fill="#b39c80" />
+<ns0:rect x="500" y="62" width="34" height="2" fill="#b39c80" />
+<ns0:rect x="466" y="74" width="34" height="2" fill="#8f7b64" />
+<ns0:rect x="132" y="68" width="2" height="16" fill="#24201c" />
+<ns0:rect x="206" y="64" width="2" height="20" fill="#24201c" />
+<ns0:rect x="330" y="62" width="2" height="22" fill="#24201c" />
+<ns0:rect x="420" y="66" width="2" height="18" fill="#24201c" />
+<ns0:rect x="46" y="88" width="488" height="2" fill="#8f7b64" />
+
+
+<ns0:polygon points="146,88 146,66 154,66 154,56 168,46 182,56 182,66 190,66 190,88" fill="#52463a" />
+<ns0:rect x="166" y="46" width="4" height="8" fill="#b39c80" />
+<ns0:rect x="154" y="58" width="28" height="2" fill="#8f7b64" />
+<ns0:rect x="150" y="68" width="36" height="2" fill="#6e5e4d" />
+<ns0:rect x="160" y="72" width="16" height="10" fill="#24201c" />
+<ns0:rect x="163" y="74" width="10" height="6" fill="#e8c85a" />
+<ns0:rect x="167" y="74" width="2" height="6" fill="#24201c" />
+
+
+<ns0:rect x="470" y="28" width="24" height="46" fill="#4a2b1f" />
+<ns0:rect x="470" y="28" width="3" height="46" fill="#b07948" />
+<ns0:rect x="490" y="28" width="4" height="46" fill="#24201c" />
+<ns0:rect x="470" y="40" width="24" height="3" fill="#8b8172" />
+<ns0:rect x="470" y="56" width="24" height="3" fill="#8b8172" />
+<ns0:rect x="466" y="24" width="32" height="5" fill="#8f7b64" />
+<ns0:rect x="470" y="22" width="24" height="2" fill="#d9c7a8" />
+<ns0:polygon points="468,18 468,12 474,12 474,8 486,8 486,14 494,14 494,18" fill="#d6e2dc" />
+<ns0:rect x="96" y="44" width="12" height="26" fill="#7a4830" />
+<ns0:rect x="96" y="44" width="2" height="26" fill="#d6a86a" />
+<ns0:rect x="94" y="42" width="16" height="3" fill="#b39c80" />
+<ns0:rect x="320" y="36" width="3" height="22" fill="#8b8172" />
+<ns0:polygon points="323,38 348,44 323,50" fill="#a94e2b" />
+<ns0:rect x="325" y="41" width="16" height="2" fill="#e07b3e" />
+<ns0:rect x="432" y="60" width="16" height="4" fill="#d4af37" />
+<ns0:rect x="438" y="54" width="4" height="16" fill="#d4af37" />
+<ns0:rect x="436" y="58" width="8" height="8" fill="#3a3129" />
+<ns0:rect x="438" y="60" width="4" height="4" fill="#e8c85a" />
+
+
+<ns0:rect x="52" y="88" width="476" height="117" fill="#24201c" />
+<ns0:rect x="56" y="100" width="140" height="105" fill="#6e5e4d" />
+<ns0:rect x="56" y="100" width="140" height="3" fill="#b39c80" />
+<ns0:rect x="200" y="88" width="148" height="117" fill="#52463a" />
+<ns0:rect x="200" y="88" width="148" height="3" fill="#8f7b64" />
+<ns0:rect x="352" y="104" width="148" height="101" fill="#6e5e4d" />
+<ns0:rect x="352" y="104" width="148" height="3" fill="#b39c80" />
+<ns0:rect x="506" y="98" width="16" height="24" fill="#4a2b1f" />
+<ns0:rect x="506" y="98" width="2" height="24" fill="#b07948" />
+<ns0:rect x="504" y="96" width="20" height="3" fill="#8f7b64" />
+<ns0:rect x="500" y="120" width="28" height="85" fill="#443c35" />
+<ns0:rect x="500" y="120" width="28" height="2" fill="#8f7b64" />
+<ns0:rect x="528" y="136" width="18" height="6" fill="#7a4830" />
+<ns0:rect x="528" y="136" width="18" height="2" fill="#d6a86a" />
+<ns0:rect x="542" y="142" width="4" height="12" fill="#4a2b1f" />
+
+
+<ns0:polygon points="36,160 58,156 58,164 36,168" fill="#3a3129" />
+<ns0:rect x="36" y="158" width="22" height="2" fill="#b39c80" />
+<ns0:rect x="38" y="148" width="2" height="10" fill="#4a2b1f" />
+<ns0:rect x="50" y="146" width="2" height="12" fill="#4a2b1f" />
+<ns0:rect x="36" y="146" width="18" height="2" fill="#b07948" />
+
+<ns0:rect x="196" y="88" width="4" height="117" fill="#12100e" />
+<ns0:rect x="348" y="88" width="4" height="117" fill="#12100e" />
+<ns0:rect x="56" y="126" width="140" height="1" fill="#8f7b64" />
+<ns0:rect x="200" y="126" width="148" height="1" fill="#6e5e4d" />
+<ns0:rect x="352" y="132" width="148" height="1" fill="#8f7b64" />
+<ns0:rect x="56" y="158" width="140" height="1" fill="#52463a" />
+<ns0:rect x="200" y="158" width="148" height="1" fill="#3a3129" />
+<ns0:rect x="352" y="164" width="148" height="1" fill="#52463a" />
+<ns0:polygon points="242,100 268,100 242,124 242,116 256,102" fill="#3a3129" />
+
+
+<ns0:rect x="142" y="130" width="54" height="68" fill="#52463a" />
+<ns0:rect x="142" y="130" width="54" height="2" fill="#3a3129" />
+<ns0:rect x="296" y="130" width="48" height="68" fill="#3a3129" />
+<ns0:rect x="296" y="130" width="48" height="2" fill="#24201c" />
+<ns0:rect x="442" y="130" width="54" height="68" fill="#52463a" />
+<ns0:rect x="442" y="130" width="54" height="2" fill="#3a3129" />
+
+
+<ns0:rect x="72" y="110" width="34" height="24" fill="#24201c" />
+<ns0:rect x="76" y="114" width="26" height="16" fill="#d4af37" />
+<ns0:rect x="80" y="117" width="18" height="10" fill="#e8c85a" />
+<ns0:rect x="87" y="114" width="2" height="16" fill="#24201c" />
+<ns0:rect x="76" y="121" width="26" height="2" fill="#24201c" />
+<ns0:rect x="222" y="106" width="30" height="22" fill="#24201c" />
+<ns0:rect x="226" y="110" width="22" height="14" fill="#b07948" />
+<ns0:rect x="230" y="113" width="14" height="8" fill="#e8c85a" />
+<ns0:rect x="235" y="110" width="2" height="14" fill="#24201c" />
+<ns0:rect x="366" y="110" width="34" height="24" fill="#24201c" />
+<ns0:rect x="370" y="114" width="26" height="16" fill="#d4af37" />
+<ns0:rect x="374" y="117" width="18" height="10" fill="#e07b3e" />
+<ns0:rect x="381" y="114" width="2" height="16" fill="#24201c" />
+<ns0:rect x="370" y="121" width="26" height="2" fill="#24201c" />
+<ns0:rect x="506" y="150" width="16" height="12" fill="#24201c" />
+<ns0:rect x="509" y="153" width="10" height="6" fill="#e07b3e" />
+<ns0:rect x="514" y="153" width="2" height="6" fill="#e8c85a" />
+
+
+<ns0:rect x="60" y="140" width="30" height="52" fill="#4a2b1f" />
+<ns0:rect x="62" y="142" width="26" height="48" fill="#3a3129" />
+<ns0:rect x="62" y="154" width="26" height="2" fill="#b07948" />
+<ns0:rect x="62" y="168" width="26" height="2" fill="#b07948" />
+<ns0:rect x="64" y="144" width="5" height="8" fill="#d4af37" />
+<ns0:rect x="71" y="144" width="5" height="8" fill="#8ba06d" />
+<ns0:rect x="78" y="144" width="5" height="8" fill="#a94e2b" />
+<ns0:rect x="64" y="158" width="5" height="8" fill="#8f7b64" />
+<ns0:rect x="71" y="158" width="5" height="8" fill="#e8c85a" />
+<ns0:rect x="78" y="158" width="5" height="8" fill="#708e6c" />
+<ns0:rect x="114" y="132" width="4" height="8" fill="#8f7b64" />
+<ns0:polygon points="108,158 116,152 128,154 132,164 124,172 112,170" fill="#86b3c4" />
+<ns0:rect x="116" y="156" width="3" height="14" fill="#4a7896" />
+<ns0:rect x="112" y="162" width="16" height="2" fill="#3d5a42" />
+<ns0:rect x="120" y="170" width="3" height="7" fill="#b07948" />
+<ns0:rect x="116" y="178" width="16" height="2" fill="#8f7b64" />
+<ns0:polygon points="100,176 104,148 108,150 104,176" fill="#d4af37" />
+
+
+<ns0:polygon points="206,176 278,160 286,178 214,194" fill="#3a3129" />
+<ns0:polygon points="210,176 276,162 282,176 216,190" fill="#d9c7a8" />
+<ns0:rect x="220" y="172" width="34" height="2" fill="#708e6c" />
+<ns0:rect x="230" y="180" width="30" height="2" fill="#a94e2b" />
+<ns0:rect x="216" y="192" width="4" height="10" fill="#7a4830" />
+<ns0:rect x="278" y="182" width="4" height="12" fill="#7a4830" />
+<ns0:polygon points="248,164 252,150 256,164" fill="#d4af37" />
+<ns0:polygon points="248,164 244,150 240,164" fill="#d4af37" />
+<ns0:rect x="246" y="162" width="6" height="4" fill="#24201c" />
+<ns0:rect x="210" y="174" width="34" height="1" fill="#b39c80" />
+
+
+<ns0:rect x="356" y="116" width="76" height="4" fill="#8f7b64" />
+<ns0:rect x="364" y="120" width="3" height="12" fill="#24201c" />
+<ns0:rect x="388" y="120" width="3" height="10" fill="#24201c" />
+<ns0:rect x="412" y="120" width="3" height="14" fill="#24201c" />
+<ns0:rect x="360" y="164" width="34" height="28" fill="#4a2b1f" />
+<ns0:rect x="362" y="166" width="30" height="22" fill="#7a4830" />
+<ns0:rect x="362" y="176" width="30" height="2" fill="#4a2b1f" />
+<ns0:rect x="364" y="169" width="24" height="1" fill="#d9c7a8" />
+<ns0:rect x="400" y="170" width="30" height="22" fill="#4a2b1f" />
+<ns0:rect x="402" y="172" width="26" height="18" fill="#7a4830" />
+<ns0:rect x="402" y="180" width="26" height="2" fill="#4a2b1f" />
+<ns0:rect x="406" y="175" width="20" height="1" fill="#b39c80" />
+<ns0:polygon points="406,204 412,196 424,196 430,204 424,208 412,208" fill="#8b8172" />
+<ns0:rect x="410" y="200" width="16" height="2" fill="#d4af37" />
+
+
+<ns0:rect x="502" y="132" width="22" height="60" fill="#443c35" />
+<ns0:rect x="504" y="136" width="18" height="2" fill="#b07948" />
+<ns0:rect x="504" y="168" width="18" height="2" fill="#b07948" />
+<ns0:rect x="520" y="138" width="4" height="54" fill="#24201c" />
+<ns0:rect x="500" y="190" width="28" height="4" fill="#7a4830" />
+
+
+<ns0:rect x="48" y="205" width="486" height="4" fill="#12100e" />
+<ns0:rect x="52" y="205" width="480" height="8" fill="#3a3129" />
+<ns0:rect x="52" y="205" width="480" height="2" fill="#b39c80" />
+<ns0:rect x="56" y="213" width="472" height="3" fill="#24201c" />
+<ns0:rect x="60" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="84" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="108" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="132" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="156" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="180" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="204" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="228" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="252" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="276" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="300" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="348" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="372" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="396" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="420" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="444" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="468" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="492" y="207" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="516" y="207" width="2" height="2" fill="#d9c7a8" />
+
+
+<ns0:rect x="314" y="205" width="32" height="8" fill="#12100e" />
+<ns0:rect x="316" y="212" width="8" height="4" fill="#8f7b64" />
+<ns0:rect x="324" y="212" width="8" height="4" fill="#24201c" />
+<ns0:rect x="324" y="216" width="8" height="4" fill="#6e5e4d" />
+<ns0:rect x="332" y="216" width="8" height="4" fill="#24201c" />
+<ns0:rect x="332" y="220" width="8" height="4" fill="#52463a" />
+<ns0:rect x="316" y="210" width="24" height="2" fill="#d9c7a8" />
+
+
+<ns0:rect x="52" y="214" width="476" height="106" fill="#24201c" />
+<ns0:rect x="56" y="218" width="468" height="98" fill="#52463a" />
+<ns0:rect x="56" y="218" width="468" height="2" fill="#8f7b64" />
+<ns0:rect x="56" y="250" width="468" height="1" fill="#6e5e4d" />
+<ns0:rect x="56" y="284" width="468" height="1" fill="#3a3129" />
+<ns0:rect x="200" y="218" width="2" height="98" fill="#24201c" />
+<ns0:rect x="360" y="218" width="2" height="98" fill="#24201c" />
+<ns0:rect x="204" y="248" width="56" height="70" fill="#3a3129" />
+<ns0:rect x="204" y="248" width="56" height="2" fill="#24201c" />
+
+
+<ns0:rect x="78" y="232" width="32" height="22" fill="#24201c" />
+<ns0:rect x="82" y="236" width="24" height="14" fill="#d4af37" />
+<ns0:rect x="86" y="239" width="16" height="8" fill="#e8c85a" />
+<ns0:rect x="92" y="236" width="2" height="14" fill="#24201c" />
+<ns0:rect x="420" y="232" width="32" height="22" fill="#24201c" />
+<ns0:rect x="424" y="236" width="24" height="14" fill="#b07948" />
+<ns0:rect x="428" y="239" width="16" height="8" fill="#e8c85a" />
+<ns0:rect x="434" y="236" width="2" height="14" fill="#24201c" />
+
+
+<ns0:rect x="264" y="274" width="40" height="30" fill="#24201c" />
+<ns0:rect x="270" y="280" width="28" height="18" fill="#a94e2b" />
+<ns0:rect x="274" y="283" width="20" height="12" fill="#e07b3e" />
+<ns0:rect x="280" y="286" width="10" height="6" fill="#e8c85a" />
+<ns0:rect x="274" y="297" width="2" height="4" fill="#12100e" />
+<ns0:rect x="282" y="297" width="2" height="4" fill="#12100e" />
+<ns0:rect x="290" y="297" width="2" height="4" fill="#12100e" />
+<ns0:rect x="262" y="304" width="44" height="4" fill="#7a4830" />
+<ns0:rect x="266" y="308" width="36" height="2" fill="#8f7b64" />
+
+
+<ns0:rect x="106" y="266" width="28" height="28" fill="#24201c" />
+<ns0:rect x="112" y="266" width="16" height="28" fill="#d4af37" />
+<ns0:rect x="106" y="272" width="28" height="16" fill="#d4af37" />
+<ns0:rect x="114" y="268" width="8" height="24" fill="#e8c85a" />
+<ns0:rect x="108" y="274" width="24" height="8" fill="#e8c85a" />
+<ns0:rect x="116" y="276" width="8" height="8" fill="#24201c" />
+<ns0:rect x="118" y="278" width="4" height="4" fill="#d4af37" />
+<ns0:rect x="440" y="272" width="22" height="22" fill="#24201c" />
+<ns0:rect x="445" y="272" width="12" height="22" fill="#b07948" />
+<ns0:rect x="440" y="277" width="22" height="12" fill="#b07948" />
+<ns0:rect x="447" y="279" width="8" height="8" fill="#3a3129" />
+<ns0:rect x="449" y="281" width="4" height="4" fill="#d4af37" />
+
+
+<ns0:rect x="196" y="218" width="4" height="100" fill="#7a4830" />
+<ns0:rect x="196" y="218" width="1" height="100" fill="#d6a86a" />
+<ns0:rect x="194" y="240" width="8" height="3" fill="#b07948" />
+<ns0:rect x="194" y="290" width="8" height="3" fill="#b07948" />
+<ns0:rect x="358" y="218" width="4" height="100" fill="#7a4830" />
+<ns0:rect x="358" y="218" width="1" height="100" fill="#d6a86a" />
+<ns0:rect x="356" y="256" width="8" height="3" fill="#b07948" />
+<ns0:rect x="464" y="250" width="34" height="62" fill="#443c35" />
+<ns0:rect x="466" y="256" width="30" height="3" fill="#b07948" />
+<ns0:rect x="466" y="288" width="30" height="3" fill="#b07948" />
+<ns0:rect x="492" y="254" width="4" height="54" fill="#24201c" />
+<ns0:rect x="470" y="264" width="4" height="18" fill="#8b8172" />
+
+
+<ns0:rect x="48" y="330" width="486" height="4" fill="#12100e" />
+<ns0:rect x="52" y="330" width="480" height="8" fill="#3a3129" />
+<ns0:rect x="52" y="330" width="480" height="2" fill="#b39c80" />
+<ns0:rect x="56" y="338" width="472" height="3" fill="#24201c" />
+<ns0:rect x="48" y="320" width="486" height="6" fill="#12100e" />
+<ns0:rect x="52" y="320" width="480" height="6" fill="#3a3129" />
+<ns0:rect x="52" y="320" width="480" height="2" fill="#b39c80" />
+<ns0:rect x="56" y="324" width="472" height="2" fill="#24201c" />
+<ns0:rect x="236" y="330" width="32" height="8" fill="#12100e" />
+<ns0:rect x="238" y="337" width="8" height="4" fill="#8f7b64" />
+<ns0:rect x="246" y="337" width="8" height="4" fill="#24201c" />
+<ns0:rect x="246" y="341" width="8" height="4" fill="#6e5e4d" />
+<ns0:rect x="254" y="341" width="8" height="4" fill="#24201c" />
+<ns0:rect x="254" y="345" width="8" height="4" fill="#52463a" />
+<ns0:rect x="238" y="335" width="24" height="2" fill="#d9c7a8" />
+
+
+<ns0:rect x="52" y="340" width="476" height="80" fill="#12100e" />
+<ns0:rect x="56" y="344" width="468" height="72" fill="#3a3129" />
+<ns0:rect x="56" y="344" width="468" height="2" fill="#6e5e4d" />
+
+
+<ns0:rect x="270" y="354" width="54" height="66" fill="#12100e" />
+<ns0:rect x="276" y="360" width="42" height="60" fill="#1b2b28" />
+<ns0:rect x="280" y="364" width="34" height="52" fill="#2c4a40" />
+<ns0:rect x="280" y="380" width="34" height="2" fill="#496b56" />
+<ns0:rect x="280" y="398" width="34" height="2" fill="#496b56" />
+<ns0:rect x="296" y="366" width="2" height="48" fill="#1b2b28" />
+<ns0:rect x="308" y="388" width="3" height="4" fill="#d4af37" />
+<ns0:rect x="274" y="356" width="46" height="2" fill="#8f7b64" />
+
+
+<ns0:rect x="82" y="352" width="32" height="24" fill="#24201c" />
+<ns0:rect x="86" y="356" width="24" height="16" fill="#d4af37" />
+<ns0:rect x="90" y="359" width="16" height="10" fill="#e8c85a" />
+<ns0:rect x="96" y="356" width="2" height="16" fill="#24201c" />
+<ns0:rect x="86" y="364" width="24" height="2" fill="#24201c" />
+<ns0:rect x="418" y="352" width="32" height="24" fill="#24201c" />
+<ns0:rect x="422" y="356" width="24" height="16" fill="#b07948" />
+<ns0:rect x="426" y="359" width="16" height="10" fill="#e07b3e" />
+<ns0:rect x="432" y="356" width="2" height="16" fill="#24201c" />
+
+
+<ns0:rect x="62" y="382" width="82" height="8" fill="#7a4830" />
+<ns0:rect x="62" y="380" width="82" height="3" fill="#b07948" />
+<ns0:rect x="68" y="390" width="7" height="22" fill="#4a2b1f" />
+<ns0:rect x="130" y="390" width="7" height="22" fill="#4a2b1f" />
+<ns0:rect x="76" y="398" width="16" height="14" fill="#3a3129" />
+<ns0:rect x="112" y="398" width="16" height="14" fill="#3a3129" />
+<ns0:polygon points="360,360 376,354 392,360 392,378 376,384 360,378" fill="#24201c" />
+<ns0:polygon points="364,362 376,358 388,362 388,376 376,380 364,376" fill="#d4af37" />
+<ns0:rect x="374" y="364" width="4" height="12" fill="#a94e2b" />
+<ns0:rect x="370" y="368" width="12" height="4" fill="#a94e2b" />
+<ns0:rect x="364" y="362" width="2" height="14" fill="#e8c85a" />
+<ns0:rect x="396" y="396" width="38" height="6" fill="#7a4830" />
+<ns0:rect x="400" y="402" width="5" height="12" fill="#4a2b1f" />
+<ns0:rect x="425" y="402" width="5" height="12" fill="#4a2b1f" />
+
+
+<ns0:polygon points="486,388 480,386 476,390 474,398 476,406 480,413 485,414 483,406 485,398" fill="#8b8172" />
+<ns0:polygon points="482,389 478,391 477,398 479,405 483,410 482,402 483,396" fill="#d9c7a8" />
+
+<ns0:rect x="483" y="400" width="3" height="13" fill="#8b8172" />
+<ns0:polygon points="481,412 486,412 488,416 481,416" fill="#8b8172" />
+<ns0:rect x="496" y="400" width="3" height="13" fill="#8b8172" />
+<ns0:polygon points="494,412 499,412 501,416 494,416" fill="#8b8172" />
+
+<ns0:polygon points="482,386 496,384 503,387 505,394 501,402 486,403 480,398 479,392" fill="#d6e2dc" />
+<ns0:polygon points="482,398 486,403 501,402 505,394 505,398 500,405 486,406 480,400" fill="#b39c80" />
+
+<ns0:polygon points="486,412 491,412 493,416 486,416" fill="#d9c7a8" />
+<ns0:rect x="501" y="401" width="3" height="12" fill="#d6e2dc" />
+<ns0:polygon points="499,412 504,412 506,416 499,416" fill="#d6e2dc" />
+
+<ns0:polygon points="498,384 504,382 508,386 508,392 502,394 497,391" fill="#d9c7a8" />
+<ns0:polygon points="497,385 499,376 502,384" fill="#8b8172" />
+<ns0:polygon points="503,384 506,377 507,386" fill="#b39c80" />
+<ns0:polygon points="499,381 500,378 501,382" fill="#d9c7a8" />
+
+<ns0:polygon points="507,387 512,389 512,392 507,393 504,391" fill="#d6e2dc" />
+<ns0:rect x="510" y="389" width="2" height="2" fill="#12100e" />
+<ns0:rect x="504" y="386" width="2" height="2" fill="#e07b3e" />
+<ns0:rect x="505" y="386" width="1" height="1" fill="#12100e" />
+
+
+<ns0:rect x="56" y="90" width="2" height="340" fill="#8f7b64" />
+<ns0:rect x="520" y="90" width="2" height="340" fill="#24201c" />
+<ns0:rect x="58" y="60" width="2" height="370" fill="#6e5e4d" />
+<ns0:rect x="518" y="60" width="2" height="370" fill="#3a3129" />
+<ns0:rect x="60" y="210" width="460" height="1" fill="#d6a86a" />
+<ns0:rect x="60" y="335" width="460" height="1" fill="#d6a86a" />
+<ns0:rect x="60" y="326" width="460" height="4" fill="#52463a" />
+<ns0:rect x="60" y="418" width="460" height="4" fill="#52463a" />
+<ns0:rect x="64" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="76" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="88" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="100" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="112" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="124" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="136" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="148" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="160" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="172" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="184" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="196" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="208" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="220" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="232" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="256" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="268" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="280" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="292" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="304" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="316" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="328" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="340" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="352" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="364" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="376" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="388" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="400" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="412" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="424" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="436" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="448" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="460" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="472" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="484" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="496" y="326" width="6" height="1" fill="#b39c80" />
+<ns0:rect x="508" y="326" width="6" height="1" fill="#b39c80" />
+
+
+<ns0:polygon points="532,142 562,124 566,128 534,148" fill="#3a3129" />
+<ns0:polygon points="528,116 574,116 568,124 528,124" fill="#8f7b64" />
+<ns0:rect x="528" y="115" width="46" height="2" fill="#d9c7a8" />
+<ns0:rect x="530" y="124" width="44" height="2" fill="#24201c" />
+<ns0:rect x="532" y="104" width="2" height="12" fill="#4a2b1f" />
+<ns0:rect x="548" y="104" width="2" height="12" fill="#4a2b1f" />
+<ns0:rect x="564" y="104" width="2" height="12" fill="#4a2b1f" />
+<ns0:rect x="530" y="103" width="38" height="2" fill="#b07948" />
+<ns0:rect x="540" y="118" width="2" height="2" fill="#d9c7a8" />
+<ns0:rect x="552" y="118" width="2" height="2" fill="#d9c7a8" />
+
+
+<ns0:rect x="46" y="420" width="488" height="12" fill="#12100e" />
+<ns0:rect x="46" y="420" width="488" height="2" fill="#8f7b64" />
+<ns0:rect x="52" y="432" width="476" height="4" fill="#24201c" />
+<ns0:rect x="64" y="424" width="2" height="8" fill="#52463a" />
+<ns0:rect x="124" y="424" width="2" height="8" fill="#52463a" />
+<ns0:rect x="184" y="424" width="2" height="8" fill="#52463a" />
+<ns0:rect x="244" y="424" width="2" height="8" fill="#52463a" />
+<ns0:rect x="304" y="424" width="2" height="8" fill="#52463a" />
+<ns0:rect x="364" y="424" width="2" height="8" fill="#52463a" />
+<ns0:rect x="424" y="424" width="2" height="8" fill="#52463a" />
+<ns0:rect x="484" y="424" width="2" height="8" fill="#52463a" />
+
+
+<ns0:rect x="94" y="432" width="32" height="12" fill="#24201c" />
+<ns0:rect x="94" y="432" width="32" height="2" fill="#b39c80" />
+<ns0:rect x="98" y="436" width="24" height="6" fill="#3a3129" />
+<ns0:rect x="99" y="436" width="3" height="3" fill="#d4af37" />
+<ns0:rect x="120" y="436" width="3" height="3" fill="#d4af37" />
+<ns0:rect x="234" y="432" width="32" height="12" fill="#24201c" />
+<ns0:rect x="234" y="432" width="32" height="2" fill="#b39c80" />
+<ns0:rect x="238" y="436" width="24" height="6" fill="#3a3129" />
+<ns0:rect x="239" y="436" width="3" height="3" fill="#d4af37" />
+<ns0:rect x="260" y="436" width="3" height="3" fill="#d4af37" />
+<ns0:rect x="374" y="432" width="32" height="12" fill="#24201c" />
+<ns0:rect x="374" y="432" width="32" height="2" fill="#b39c80" />
+<ns0:rect x="378" y="436" width="24" height="6" fill="#3a3129" />
+<ns0:rect x="379" y="436" width="3" height="3" fill="#d4af37" />
+<ns0:rect x="400" y="436" width="3" height="3" fill="#d4af37" />
+<ns0:rect x="494" y="432" width="32" height="12" fill="#24201c" />
+<ns0:rect x="494" y="432" width="32" height="2" fill="#b39c80" />
+<ns0:rect x="498" y="436" width="24" height="6" fill="#3a3129" />
+<ns0:rect x="499" y="436" width="3" height="3" fill="#d4af37" />
+<ns0:rect x="520" y="436" width="3" height="3" fill="#d4af37" />
+
+
+<ns0:polygon points="104,444 118,444 100,468 90,464" fill="#3a3129" />
+<ns0:polygon points="106,445 116,445 98,465 94,463" fill="#8f7b64" />
+<ns0:rect x="88" y="462" width="14" height="12" fill="#24201c" />
+<ns0:rect x="90" y="464" width="10" height="8" fill="#d4af37" />
+<ns0:rect x="92" y="466" width="6" height="4" fill="#12100e" />
+<ns0:polygon points="92,474 102,472 114,494 102,496" fill="#52463a" />
+<ns0:polygon points="95,474 101,474 110,492 104,492" fill="#b39c80" />
+<ns0:polygon points="98,492 116,492 120,498 96,498" fill="#24201c" />
+<ns0:rect x="100" y="492" width="14" height="2" fill="#8f7b64" />
+<ns0:polygon points="104,498 110,494 114,498" fill="#12100e" />
+
+
+<ns0:polygon points="242,444 256,444 272,462 262,470" fill="#3a3129" />
+<ns0:polygon points="244,445 254,445 268,463 265,465" fill="#8f7b64" />
+<ns0:rect x="260" y="460" width="14" height="12" fill="#24201c" />
+<ns0:rect x="262" y="462" width="10" height="8" fill="#d4af37" />
+<ns0:rect x="264" y="464" width="6" height="4" fill="#12100e" />
+<ns0:polygon points="266,470 274,472 256,494 246,490" fill="#52463a" />
+<ns0:polygon points="268,472 272,474 258,490 252,488" fill="#b39c80" />
+<ns0:polygon points="242,492 260,490 264,498 240,498" fill="#24201c" />
+<ns0:rect x="244" y="492" width="14" height="2" fill="#8f7b64" />
+<ns0:polygon points="242,498 248,494 252,498" fill="#12100e" />
+
+
+<ns0:polygon points="382,444 396,444 378,468 368,464" fill="#3a3129" />
+<ns0:polygon points="384,445 394,445 376,465 372,463" fill="#8f7b64" />
+<ns0:rect x="366" y="462" width="14" height="12" fill="#24201c" />
+<ns0:rect x="368" y="464" width="10" height="8" fill="#d4af37" />
+<ns0:rect x="370" y="466" width="6" height="4" fill="#12100e" />
+<ns0:polygon points="370,474 380,472 386,492 374,494" fill="#52463a" />
+<ns0:polygon points="373,474 378,474 383,490 378,490" fill="#b39c80" />
+<ns0:polygon points="368,492 386,492 390,498 366,498" fill="#24201c" />
+<ns0:rect x="370" y="492" width="14" height="2" fill="#8f7b64" />
+<ns0:polygon points="374,498 380,494 384,498" fill="#12100e" />
+
+
+<ns0:polygon points="502,444 516,444 530,462 520,470" fill="#3a3129" />
+<ns0:polygon points="504,445 514,445 526,463 523,465" fill="#8f7b64" />
+<ns0:rect x="518" y="460" width="14" height="12" fill="#24201c" />
+<ns0:rect x="520" y="462" width="10" height="8" fill="#d4af37" />
+<ns0:rect x="522" y="464" width="6" height="4" fill="#12100e" />
+<ns0:polygon points="524,470 532,472 514,494 504,490" fill="#52463a" />
+<ns0:polygon points="526,472 530,474 516,490 510,488" fill="#b39c80" />
+<ns0:polygon points="500,492 518,490 522,498 498,498" fill="#24201c" />
+<ns0:rect x="502" y="492" width="14" height="2" fill="#8f7b64" />
+<ns0:polygon points="500,498 506,494 510,498" fill="#12100e" />
+<polygon fill="#d6e2dc" points="530 410 535 395 545 395 545 410 538 415 530 410" /><polygon fill="#d9c7a8" points="532 385 530 380 534 380" /><polygon fill="#d9c7a8" points="538 412 542 412 542 418 538 418" /><rect fill="#12100e" x="544" y="414" width="2" height="2" /></ns0:svg>

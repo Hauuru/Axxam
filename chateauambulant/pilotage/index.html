@@ -1,43 +1,102 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Château Ambulant — Pilotage</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, sans-serif; margin: 0; background: #f5f2ec; color: #2b2b2b; }
-  header { background: #3e2f5b; color: #fff; padding: 1.2rem 1.5rem; }
-  header h1 { margin: 0 0 .3rem; font-size: 1.4rem; }
-  header p { margin: 0; opacity: .85; font-size: .85rem; }
-  main { max-width: 1000px; margin: 0 auto; padding: 1.5rem; }
-  h2 { font-size: 1.05rem; border-bottom: 2px solid #3e2f5b; padding-bottom: .3rem; margin-top: 2rem; }
-  .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .6rem; }
-  .carte { background: #fff; border: 1px solid #e0dcd2; border-radius: 8px; padding: .6rem .8rem; display: flex; flex-direction: column; gap: .15rem; }
-  .agent strong { color: #3e2f5b; }
-  .meta { font-size: .75rem; color: #666; }
-  .pastille { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: .4rem; }
-  .msg { background: #fff; border: 1px solid #e0dcd2; border-radius: 8px; padding: .5rem .8rem; margin-bottom: .5rem; }
-  .msg .contenu { margin-top: .25rem; font-size: .9rem; white-space: pre-wrap; }
-  .msg.user .contenu { color: #1a5276; }
-  footer { text-align: center; font-size: .75rem; color: #888; padding: 1.5rem; }
-</style>
+<head><script src="./snapshot.js"></script>
+<script>
+  if (window.SNAPSHOT_DATA) {
+    window.CHATEAU_API_BASE = '';
+    window.USE_STATIC_SNAPSHOT = true;
+  }
+</script>
+<script>
+  (function() {
+    const originalFetch = window.fetch;
+    window.fetch = async function(url, opts) {
+      if (window.USE_STATIC_SNAPSHOT && (url.includes('/api/') || url.includes('127.0.0.1'))) {
+        return new Response(JSON.stringify(window.SNAPSHOT_DATA), {
+          status: 200, headers: {'Content-Type': 'application/json'}
+        });
+      }
+      return originalFetch(url, opts);
+    };
+  })();
+</script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord du Château Ambulant</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<header>
-  <h1>Château Ambulant — Pilotage</h1>
-  <p>Instantané public généré par le VPS le 2026-12-17T21:44:58+00:00. Les conversations privées de Haku sont exclues de cet export.</p>
-</header>
-<main>
-  <h2>Services (11/11 UP)</h2>
-  <div class="grille"><div class="carte"><span class="pastille" style="background:#2e7d32"></span><strong>LiteLLM</strong><span class="meta">:4000 · UP · 23 ms</span></div><div class="carte"><span class="pastille" style="background:#2e7d32"></span><strong>Calcifere API</strong><span class="meta">:8901 · UP · 4 ms</span></div><div class="carte"><span class="pastille" style="background:#2e7d32"></span><strong>Sophie API</strong><span class="meta">:8902 · UP · 5 ms</span></div><div class="carte"><span class="pastille" style="background:#2e7d32"></span><strong>Marco API</strong><span class="meta">:8903 · UP · 3 ms</span></div><div class="carte"><span class="pastille" style="background:#2e7d32"></span><strong>Hinn API</strong><span class="meta">:8904 · UP · 6 ms</span></div><div class="carte"><span class="pastille" style="background:#2e7d32"></span><strong>Sen gateway</strong><span class="meta">:8765 · UP · 3 ms</span></div><div class="carte"><span class="pastille" style="background:#2e7d32"></span><strong>Sen gateway WS</strong><span class="meta">:8766 · UP</span></div><div class="carte"><span class="pastille" style="background:#2e7d32"></span><strong>Haku gateway</strong><span class="meta">:18791 · UP · 8 ms</span></div><div class="carte"><span class="pastille" style="background:#2e7d32"></span><strong>Totoro gateway</strong><span class="meta">:18797 · UP · 2 ms</span></div><div class="carte"><span class="pastille" style="background:#2e7d32"></span><strong>Totoro gateway WS</strong><span class="meta">:8785 · UP</span></div><div class="carte"><span class="pastille" style="background:#2e7d32"></span><strong>Tableau de bord</strong><span class="meta">:8790 · UP · 6 ms</span></div></div>
+    <header class="bandeau parchemin">
+        <div>
+            <h1>Tableau de bord du Château Ambulant</h1>
+            <p class="sous-titre">Surveillance en lecture seule — données rafraîchies en continu</p>
+            <nav class="onglets">
+                <a href="index.html" aria-current="page">Surveillance</a>
+                <a href="chateau.html">Vue du Château</a>
+            </nav>
+        </div>
+        <button id="bouton-mode" class="bouton-mode" type="button">Mode nuit</button>
+    </header>
 
-  <h2>Agents &amp; mouvement</h2>
-  <div class="grille"><div class="carte agent"><strong>Sen</strong><span class="meta">Gardienne conversationnelle</span><span class="meta">salle : accueil</span><span class="meta">état : au repos</span><span class="meta">tâche : —</span><span class="meta">dern. act. : </span></div><div class="carte agent"><strong>Calcifere</strong><span class="meta">Orchestrateur</span><span class="meta">salle : pilotage</span><span class="meta">état : au repos</span><span class="meta">tâche : —</span><span class="meta">dern. act. : </span></div><div class="carte agent"><strong>Sophie</strong><span class="meta">Strategie et memoire</span><span class="meta">salle : ateliers</span><span class="meta">état : au repos</span><span class="meta">tâche : —</span><span class="meta">dern. act. : </span></div><div class="carte agent"><strong>Marco</strong><span class="meta">Creation</span><span class="meta">salle : ateliers</span><span class="meta">état : au repos</span><span class="meta">tâche : —</span><span class="meta">dern. act. : </span></div><div class="carte agent"><strong>Hinn</strong><span class="meta">Execution systeme</span><span class="meta">salle : ateliers</span><span class="meta">état : au repos</span><span class="meta">tâche : —</span><span class="meta">dern. act. : </span></div><div class="carte agent"><strong>Totoro</strong><span class="meta">Jeux de societes</span><span class="meta">salle : ateliers</span><span class="meta">état : au repos</span><span class="meta">tâche : —</span><span class="meta">dern. act. : </span></div><div class="carte agent"><strong>Haku</strong><span class="meta">Liaison systeme</span><span class="meta">salle : liaison</span><span class="meta">état : au repos</span><span class="meta">tâche : —</span><span class="meta">dern. act. : </span></div><div class="carte agent"><strong>Shishigami</strong><span class="meta">Veille</span><span class="meta">salle : liaison</span><span class="meta">état : au repos</span><span class="meta">tâche : —</span><span class="meta">dern. act. : </span></div></div>
+    <main>
+        <section class="panneau parchemin" id="resume">
+            <h2>État général</h2>
+            <div class="grille-resume">
+                <div class="indicateur"><span class="valeur" id="valeur-services">-</span><span class="libelle">services actifs</span></div>
+                <div class="indicateur"><span class="valeur" id="valeur-evenements">-</span><span class="libelle">événements sur 24 h</span></div>
+                <div class="indicateur"><span class="valeur" id="valeur-erreurs">-</span><span class="libelle">erreurs sur 24 h</span></div>
+                <div class="indicateur"><span class="valeur" id="valeur-discord">-</span><span class="libelle">gateway Discord</span></div>
+                <div class="indicateur"><span class="valeur" id="valeur-maj">-</span><span class="libelle">dernière mise à jour</span></div>
+            </div>
+            <p class="avertissement" id="avertissement" hidden></p>
+        </section>
 
-  <h2>Conversations récentes</h2>
-  <div class="msg assistant"><span class="meta">2026-12-17T21:39:23+00:00</span> <strong>Calcifere</strong> <em>(assistant)</em><div class="contenu">FIN_TRANSMISION OK</div></div><div class="msg user"><span class="meta">2026-12-17T21:39:23+00:00</span> <strong>Calcifere</strong> <em>(utilisateur)</em><div class="contenu">Test de handoff post-migration. Reponds uniquement par FIN_TRANSMISION suivi d un mot.</div></div><div class="msg user"><span class="meta">2026-12-17T21:39:23+00:00</span> <strong>Calcifere</strong> <em>(utilisateur)</em><div class="contenu">Continue the active task from the working-memory checkpoint above.</div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:23+00:00</span> <strong>Calcifere</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:23+00:00</span> <strong>Calcifere</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:23+00:00</span> <strong>Calcifere</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:23+00:00</span> <strong>Calcifere</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:23+00:00</span> <strong>Calcifere</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:23+00:00</span> <strong>Calcifere</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Calcifere</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Calcifere</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Calcifere</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg user"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Calcifere</strong> <em>(utilisateur)</em><div class="contenu">User requests explanation of the météronome&#x27;s role within the larger system. The météronome that Sen knows is part of a greater ensemble. Please research and provide a precise explanation of its role within the overall a…</div></div><div class="msg user"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(utilisateur)</em><div class="contenu">Continue the active task from the working-memory checkpoint above.</div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu">Non, je ne peux pas installer de dépendances. Selon mes règles actuelles :  **Limitations techniques :** - L&#x27;outil `exec` est **réservé exclusivement** à l&#x27;appel de `sen_handoff_cli.sh` pour le routage vers Calcifère — *…</div></div><div class="msg user"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(utilisateur)</em><div class="contenu">Est ce que tu peux installer les dépendances nécessaire ?</div></div><div class="msg user"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(utilisateur)</em><div class="contenu">Continue the active task from the working-memory checkpoint above.</div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu">Le routage vers Calcifère rencontre des problèmes d&#x27;infrastructure :  **Problèmes techniques :** - Le script `sen_handoff_cli.sh` tente d&#x27;appeler `/home/hauuru/bin/call_agent.sh` qui n&#x27;existe pas - L&#x27;outil `jq` (nécessai…</div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg user"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(utilisateur)</em><div class="contenu">Demande à calcifer lui il pourra demander</div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu">Je comprends votre envie de vérifier la RAM pour confirmer votre environnement. Cependant, j&#x27;ai des limitations importantes à vous signaler :  **Restrictions d&#x27;outils actuelles :**  - L&#x27;outil `file` est **désactivé** dan…</div></div><div class="msg user"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(utilisateur)</em><div class="contenu">On va commencer par regarder combien j&#x27;ai de RAM disponible. Si on est dans le VPS on va avoir 12 Go si on est sur ma machine à 8 Go</div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu">Bonjour. Selon le contexte actuel, le système semble être actif depuis le workspace local `/home/hauuru/.nanobot-sen/workspace`.   Cependant, je n&#x27;ai pas d&#x27;information en temps réel sur une migration récente vers un VPS.…</div></div><div class="msg user"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(utilisateur)</em><div class="contenu">Je viens d&#x27;effectuer une migration. Le château est-il encore sur l&#x27;ordinateur où a-t-il migré sur mon serveur VPS</div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu">Le Château a besoin de toi. Dis-moi ce qui t&#x27;attire ici.</div></div><div class="msg user"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(utilisateur)</em><div class="contenu">Bonjour</div></div><div class="msg user"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(utilisateur)</em><div class="contenu">Continue the active task from the working-memory checkpoint above.</div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu">Le handoff vers Calcifère a été initié mais rencontre des problèmes techniques.  **Ce qui s&#x27;est passé :** - J&#x27;ai appelé le script `sen_handoff_cli.sh` pour transmettre votre demande à Calcifère - La session a démarré (ID…</div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg user"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(utilisateur)</em><div class="contenu">Demande à calcifer d&#x27;orchestrer la réponse à ma demande : le métronome que sen  connaît fait partie d&#x27;un plus grand ensemble. Et des recherches pour lui expliquer plus précisément quel est son rôle au sein de ce système</div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu">Je comprends votre curiosité sur le fonctionnement du système, mais j&#x27;ai des limitations importantes à vous signaler.  **Restrictions d&#x27;outils actuelles :**  - L&#x27;outil `file` est **désactivé** dans la configuration (`too…</div></div><div class="msg user"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(utilisateur)</em><div class="contenu">Le métronome n&#x27;est pas que la validation. Explore le système de fichier pour comprendre comment ça fonctionne et dis-moi ce qu&#x27;il se passe actuellement</div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu">Le **météronome** fonctionne — il est actif et prêt.  Pour l&#x27;instant, aucune mission n&#x27;est en attente de validation. Le système attend qu&#x27;une nouvelle tâche passe en statut `a_valider` via le trigger Telegram `atelier`. …</div></div><div class="msg user"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(utilisateur)</em><div class="contenu">Est-ce que le métronome continue de fonctionner ou il est à l&#x27;arrêt pour le moment ?</div></div><div class="msg user"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(utilisateur)</em><div class="contenu">Continue the active task from the working-memory checkpoint above.</div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu">Toutes les trois missions Phase2 sont maintenant validées ✅ :  1. **`phase2-27-analyse-processus-zombies`** — Validée avec succès 2. **`phase2-28-audit-conflits-ports-services`** — Validée avec succès   3. **`phase2-30-p…</div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:22+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:21+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:21+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:21+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div><div class="msg assistant"><span class="meta">2026-12-17T21:39:21+00:00</span> <strong>Sen</strong> <em>(assistant)</em><div class="contenu"></div></div>
-</main>
-<footer>Export statique — source : tableau de bord du VPS — 2026-12-17T22:45:02</footer>
+        <section class="panneau parchemin">
+            <h2>Services</h2>
+            <div class="grille-services" id="services"></div>
+        </section>
+
+        <section class="panneau parchemin">
+            <h2>Historique</h2>
+            <div class="grille-graphiques">
+                <div class="graphique">
+                    <h3>Disponibilité des services sur 24 heures</h3>
+                    <canvas id="graphique-disponibilite"></canvas>
+                </div>
+                <div class="graphique">
+                    <h3>Volume d'événements sur 24 heures</h3>
+                    <canvas id="graphique-evenements"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="panneau parchemin">
+            <h2>Événements récents</h2>
+            <div class="filtres">
+                <label for="filtre-source">Source</label>
+                <select id="filtre-source">
+                    <option value="">toutes</option>
+                    <option value="session">sessions</option>
+                    <option value="handoff">handoffs</option>
+                    <option value="log">logs</option>
+                    <option value="discord">Discord</option>
+                </select>
+                <label for="filtre-texte">Recherche</label>
+                <input id="filtre-texte" type="search" placeholder="texte, agent, port">
+                <span class="compteur" id="compteur-evenements"></span>
+            </div>
+            <div class="liste-evenements" id="evenements"></div>
+        </section>
+    </main>
+
+    <footer class="pied">
+        <span>Serveur local 127.0.0.1:8790</span>
+        <span>Historique SQLite : 7 jours</span>
+        <span id="etat-connexion">connexion en cours</span>
+    </footer>
+
+    <script src="vendor/chart.umd.min.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>

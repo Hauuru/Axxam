@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vue du Château — Château Ambulant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="chateau.css">
+</head>
+<body>
+    <header class="bandeau parchemin">
+        <div>
+            <h1>Vue du Château</h1>
+            <p class="sous-titre">Personnages et tâches pilotés par l'état réel des agents</p>
+            <nav class="onglets">
+                <a href="index.html">Surveillance</a>
+                <a href="chateau.html" aria-current="page">Vue du Château</a>
+            </nav>
+        </div>
+        <button id="bouton-mode" class="bouton-mode" type="button">Mode nuit</button>
+    </header>
+
+    <main>
+        <section class="panneau parchemin">
+            <h2>État de la scène</h2>
+            <div class="grille-resume">
+                <div class="indicateur"><span class="valeur" id="valeur-services">-</span><span class="libelle">services actifs</span></div>
+                <div class="indicateur"><span class="valeur" id="valeur-personnages">-</span><span class="libelle">personnages en tâche</span></div>
+                <div class="indicateur"><span class="valeur" id="valeur-taches">-</span><span class="libelle">tâches visibles</span></div>
+                <div class="indicateur"><span class="valeur" id="valeur-echanges">-</span><span class="libelle">échanges récents</span></div>
+                <div class="indicateur"><span class="valeur" id="valeur-erreurs">-</span><span class="libelle">erreurs sur 24 h</span></div>
+                <div class="indicateur"><span class="valeur" id="valeur-maj">-</span><span class="libelle">dernière mise à jour</span></div>
+            </div>
+        </section>
+
+        <section class="panneau parchemin">
+            <h2>Scène</h2>
+            <div class="defilement-scene" id="defilement-scene">
+                <div class="scene" id="scene">
+                    <canvas class="rendu-scene" id="rendu-scene" aria-hidden="true"></canvas>
+                    <div id="zones"></div>
+                    <div id="personnages"></div>
+                </div>
+            </div>
+            <p class="description-zones">
+                Niveau 0 : accueil. Niveau 1 : pilotage. Niveau 2 : ateliers séparés.
+                La forêt et le ciel sont des zones d'action accessibles depuis le niveau 2.
+                Les quatre pattes d'acier sont intégrées au décor.
+            </p>
+            <div class="legende">
+                <span><i class="pastille pastille--actif"></i>actif</span>
+                <span><i class="pastille pastille--action"></i>en action</span>
+                <span><i class="pastille pastille--tache"></i>en tâche</span>
+                <span><i class="pastille pastille--erreur"></i>erreur</span>
+                <span><i class="pastille pastille--repos"></i>au repos</span>
+                <span><i class="pastille pastille--hors"></i>hors service</span>
+            </div>
+        </section>
+
+        <section class="panneau parchemin">
+            <h2>Journal des tâches</h2>
+            <div class="journal-taches" id="journal-taches"></div>
+        </section>
+    </main>
+
+    <footer class="pied">
+        <span>Serveur local 127.0.0.1:8790</span>
+        <span>Origines : handoff, session, log, Discord</span>
+        <span id="etat-connexion">connexion en cours</span>
+    </footer>
+
+    <script src="chateau_rendu.js"></script>
+    <script src="chateau.js"></script>
+</body>
+</html>

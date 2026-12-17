@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pilotage — Château Ambulant</title>
+  <link rel="stylesheet" href="pilotage.css">
+</head>
+<body>
+  <header class="bandeau">
+    <div>
+      <h1>Pilotage du <span>Château Ambulant</span></h1>
+      <p class="sous-titre">Démarrage, surveillance et Métronome — un seul poste de contrôle</p>
+    </div>
+    <nav class="nav">
+      <a href="pilotage.html" aria-current="page">Pilotage</a>
+      <a href="index.html">Surveillance</a>
+      <a href="chateau.html">Vue du Château</a>
+    </nav>
+    <div id="zone-jeton"></div>
+  </header>
+
+  <main>
+    <div id="messages" class="banniere cache"></div>
+    <div id="erreur-etat" class="banniere cache"></div>
+
+    <section class="grille-cartes" id="cartes" aria-label="Indicateurs"></section>
+
+    <section class="section">
+      <div class="section-entete">
+        <div>
+          <h2>Niveaux d'arrêt</h2>
+          <p>Du plus doux au plus complet. Les actions sont tracées dans <span class="mono">~/chateau/controle.jsonl</span>.</p>
+        </div>
+      </div>
+      <div class="niveau n1">
+        <div>
+          <h3>1 · Pause de la boucle</h3>
+          <p>Le Métronome reste vivant mais ne lance plus de nouvelle mission.</p>
+        </div>
+        <button class="bouton attention" type="button"
+                data-action="arret.pause-boucle" data-danger="0">Mettre en pause</button>
+      </div>
+      <div class="niveau n2">
+        <div>
+          <h3>2 · Pause immédiate</h3>
+          <p>Interrompt la mission en cours (SIGTERM) et empêche tout nouveau lancement.</p>
+        </div>
+        <button class="bouton danger" type="button"
+                data-action="arret.pause-immediate" data-danger="2">Interrompre</button>
+      </div>
+      <div class="niveau n2">
+        <div>
+          <h3>3 · Arrêter les agents</h3>
+          <p>Pause, arrêt du Métronome, des quatre agents et de Sen. LiteLLM et le tableau de bord restent.</p>
+        </div>
+        <button class="bouton danger" type="button"
+                data-action="arret.agents" data-danger="2">Arrêter les agents</button>
+      </div>
+      <div class="niveau n3">
+        <div>
+          <h3>4 · Arrêter le Château</h3>
+          <p>Arrête le Métronome et tous les services du Château. Le tableau de bord est conservé.</p>
+        </div>
+        <button class="bouton danger" type="button"
+                data-action="arret.chateau" data-danger="3">Arrêter le Château</button>
+      </div>
+      <div class="niveau n3">
+        <div>
+          <h3>5 · Tout arrêter</h3>
+          <p>Arrête le Château puis le tableau de bord, en dernier, après la réponse.</p>
+        </div>
+        <button class="bouton danger" type="button"
+                data-action="arret.tout" data-danger="3">Tout arrêter</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-entete">
+        <div>
+          <h2>Services</h2>
+          <p>Registre <span class="mono">~/chateau/services.json</span> · adoption par port, PID ou session tmux.</p>
+        </div>
+        <label class="mono" for="filtre-groupe">Groupe
+          <select id="filtre-groupe">
+            <option value="">tous</option>
+            <option value="coeur">coeur</option>
+            <option value="agents">agents</option>
+            <option value="narration">narration</option>
+            <option value="hors-boucle">hors-boucle</option>
+            <option value="atelier">atelier</option>
+            <option value="dashboard">dashboard</option>
+          </select>
+        </label>
+      </div>
+      <div class="groupe-actions" id="actions-groupes"></div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>État</th>
+              <th>Service</th>
+              <th>Groupe</th>
+              <th>Ports</th>
+              <th>PID</th>
+              <th>Latence</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="corps-services"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="grille-2">
+      <section class="section">
+        <div class="section-entete">
+          <div>
+            <h2>Atelier</h2>
+            <p>Une mission à la fois · 480 s minimum · 4 par heure · 20 par jour · Europe/Paris.</p>
+          </div>
+          <div class="barre-actions" id="atelier-etat"></div>
+        </div>
+        <div class="barre-actions" id="atelier-actions"></div>
+      </section>
+
+      <section class="section">
+        <div class="section-entete">
+          <div>
+            <h2>Journal de l'Atelier</h2>
+            <p>Derniers événements du Métronome et des décisions.</p>
+          </div>
+        </div>
+        <div class="journal" id="journal-atelier"></div>
+      </section>
+    </div>
+
+    <section class="section">
+      <div class="section-entete">
+        <div>
+          <h2>Missions</h2>
+          <p>Phase 0 : audits, backlog, chronique et synthèse. Validation humaine avant production.</p>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Statut</th>
+              <th>Mission</th>
+              <th>Agent</th>
+              <th>Priorité</th>
+              <th>Fin / début</th>
+              <th>Décision</th>
+            </tr>
+          </thead>
+          <tbody id="corps-missions"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-entete">
+        <div>
+          <h2>Jobs de contrôle</h2>
+          <p>Chaque action est exécutée en tâche de fond et auditée.</p>
+        </div>
+      </div>
+      <div style="overflow-x:auto">
+        <table>
+          <thead>
+            <tr>
+              <th>Statut</th>
+              <th>Action</th>
+              <th>Demandé</th>
+              <th>Résultat / erreur</th>
+            </tr>
+          </thead>
+          <tbody id="corps-jobs"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="pied">
+      Château Ambulant · plan de contrôle local · aucune commande shell libre
+    </p>
+  </main>
+
+  <dialog id="confirmation">
+    <h2 id="confirmation-titre">Confirmer</h2>
+    <p id="confirmation-message"></p>
+    <div class="barre-actions">
+      <button class="bouton" type="button" id="confirmation-annuler">Annuler</button>
+      <button class="bouton principal" type="button" id="confirmation-valider">Confirmer</button>
+    </div>
+  </dialog>
+
+  <dialog id="journal-dialogue" style="max-width:900px;width:90vw">
+    <div class="section-entete">
+      <h2 id="journal-titre">Journal</h2>
+      <button class="bouton petit" type="button" id="journal-fermer">Fermer</button>
+    </div>
+    <pre class="journal" id="journal-service" style="max-height:60vh"></pre>
+  </dialog>
+
+  <script src="pilotage.js"></script>
+</body>
+</html>

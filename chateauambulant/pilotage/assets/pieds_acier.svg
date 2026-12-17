@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-label="Quatre pieds en acier du chateau ambulant">
+<defs><linearGradient id="acier" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b3238"/><stop offset="0.5" stop-color="#788085"/><stop offset="1" stop-color="#30383e"/></linearGradient></defs>
+<g class="jambe" data-x="200">
+<path d="M 200.0 846.0 L 186.0 886.0" fill="none" stroke="#1d2328" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M 200.0 846.0 L 186.0 886.0" fill="none" stroke="url(#acier)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 186.0 886.0 L 210.0 928.0" fill="none" stroke="#1d2328" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M 186.0 886.0 L 210.0 928.0" fill="none" stroke="url(#acier)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="186" cy="886" r="10" fill="#485159" stroke="#1d2328" stroke-width="3"/>
+<circle cx="186" cy="886" r="3.5" fill="#c9a227" stroke="#1d2328" stroke-width="1"/>
+<path d="M204 848 L198 906" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="210" cy="932" rx="24" ry="7" fill="#2b3238" stroke="#c9a227" stroke-width="2"/>
+<circle cx="188.0" cy="844.0" r="1.6" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="187.5" cy="843.5" r="0.5" fill="#f6e9bd" opacity="0.85"/><circle cx="200.0" cy="844.0" r="1.6" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="199.5" cy="843.5" r="0.5" fill="#f6e9bd" opacity="0.85"/><circle cx="212.0" cy="844.0" r="1.6" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="211.5" cy="843.5" r="0.5" fill="#f6e9bd" opacity="0.85"/>
+</g>
+<g class="jambe" data-x="380">
+<path d="M 380.0 846.0 L 366.0 886.0" fill="none" stroke="#1d2328" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M 380.0 846.0 L 366.0 886.0" fill="none" stroke="url(#acier)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 366.0 886.0 L 390.0 928.0" fill="none" stroke="#1d2328" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M 366.0 886.0 L 390.0 928.0" fill="none" stroke="url(#acier)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="366" cy="886" r="10" fill="#485159" stroke="#1d2328" stroke-width="3"/>
+<circle cx="366" cy="886" r="3.5" fill="#c9a227" stroke="#1d2328" stroke-width="1"/>
+<path d="M384 848 L378 906" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="390" cy="932" rx="24" ry="7" fill="#2b3238" stroke="#c9a227" stroke-width="2"/>
+<circle cx="368.0" cy="844.0" r="1.6" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="367.5" cy="843.5" r="0.5" fill="#f6e9bd" opacity="0.85"/><circle cx="380.0" cy="844.0" r="1.6" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="379.5" cy="843.5" r="0.5" fill="#f6e9bd" opacity="0.85"/><circle cx="392.0" cy="844.0" r="1.6" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="391.5" cy="843.5" r="0.5" fill="#f6e9bd" opacity="0.85"/>
+</g>
+<g class="jambe" data-x="620">
+<path d="M 620.0 846.0 L 606.0 886.0" fill="none" stroke="#1d2328" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M 620.0 846.0 L 606.0 886.0" fill="none" stroke="url(#acier)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 606.0 886.0 L 630.0 928.0" fill="none" stroke="#1d2328" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M 606.0 886.0 L 630.0 928.0" fill="none" stroke="url(#acier)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="606" cy="886" r="10" fill="#485159" stroke="#1d2328" stroke-width="3"/>
+<circle cx="606" cy="886" r="3.5" fill="#c9a227" stroke="#1d2328" stroke-width="1"/>
+<path d="M624 848 L618 906" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="630" cy="932" rx="24" ry="7" fill="#2b3238" stroke="#c9a227" stroke-width="2"/>
+<circle cx="608.0" cy="844.0" r="1.6" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="607.5" cy="843.5" r="0.5" fill="#f6e9bd" opacity="0.85"/><circle cx="620.0" cy="844.0" r="1.6" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="619.5" cy="843.5" r="0.5" fill="#f6e9bd" opacity="0.85"/><circle cx="632.0" cy="844.0" r="1.6" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="631.5" cy="843.5" r="0.5" fill="#f6e9bd" opacity="0.85"/>
+</g>
+<g class="jambe" data-x="800">
+<path d="M 800.0 846.0 L 786.0 886.0" fill="none" stroke="#1d2328" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><path d="M 800.0 846.0 L 786.0 886.0" fill="none" stroke="url(#acier)" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 786.0 886.0 L 810.0 928.0" fill="none" stroke="#1d2328" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M 786.0 886.0 L 810.0 928.0" fill="none" stroke="url(#acier)" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="786" cy="886" r="10" fill="#485159" stroke="#1d2328" stroke-width="3"/>
+<circle cx="786" cy="886" r="3.5" fill="#c9a227" stroke="#1d2328" stroke-width="1"/>
+<path d="M804 848 L798 906" stroke="#c9a227" stroke-width="5" stroke-linecap="round"/>
+<ellipse cx="810" cy="932" rx="24" ry="7" fill="#2b3238" stroke="#c9a227" stroke-width="2"/>
+<circle cx="788.0" cy="844.0" r="1.6" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="787.5" cy="843.5" r="0.5" fill="#f6e9bd" opacity="0.85"/><circle cx="800.0" cy="844.0" r="1.6" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="799.5" cy="843.5" r="0.5" fill="#f6e9bd" opacity="0.85"/><circle cx="812.0" cy="844.0" r="1.6" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="811.5" cy="843.5" r="0.5" fill="#f6e9bd" opacity="0.85"/>
+</g>
+<path d="M 192.0 890.0 L 372.0 890.0" fill="none" stroke="#1d2328" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M 192.0 890.0 L 372.0 890.0" fill="none" stroke="url(#acier)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="192.0" cy="890.0" r="3.0" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="191.0" cy="889.0" r="1.0" fill="#f6e9bd" opacity="0.85"/>
+<circle cx="372.0" cy="890.0" r="3.0" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="371.0" cy="889.0" r="1.0" fill="#f6e9bd" opacity="0.85"/>
+<path d="M 612.0 890.0 L 792.0 890.0" fill="none" stroke="#1d2328" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="M 612.0 890.0 L 792.0 890.0" fill="none" stroke="url(#acier)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="612.0" cy="890.0" r="3.0" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="611.0" cy="889.0" r="1.0" fill="#f6e9bd" opacity="0.85"/>
+<circle cx="792.0" cy="890.0" r="3.0" fill="#c9a227" stroke="#1d2328" stroke-width="0.8"/><circle cx="791.0" cy="889.0" r="1.0" fill="#f6e9bd" opacity="0.85"/>
+</svg>
