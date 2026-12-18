@@ -1,27 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><script src="./snapshot.js"></script>
-<script>
-  if (window.SNAPSHOT_DATA) {
-    window.CHATEAU_API_BASE = "";
-    window.USE_STATIC_SNAPSHOT = true;
-  }
-</script>
-<script>
-  (function() {
-    var originalFetch = window.fetch;
-    window.fetch = async function(url, opts) {
-      var u = String(url);
-      if (window.USE_STATIC_SNAPSHOT && (u.indexOf("/api/") !== -1 || u.indexOf("127.0.0.1") !== -1)) {
-        return new Response(JSON.stringify(window.SNAPSHOT_DATA), {
-          status: 200, headers: {"Content-Type": "application/json"}
-        });
-      }
-      return originalFetch(url, opts);
-    };
-  })();
-</script>
-<script>
+<head><script>
   // Lien de retour vers le portail Axxam (les pages pilotage sont des impasses).
   document.addEventListener("DOMContentLoaded", function() {
     if (document.querySelector(".retour-portail")) return;
