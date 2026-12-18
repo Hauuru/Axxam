@@ -22,8 +22,16 @@ function echapper(valeur) {
 
 function heure(horodatage) {
   if (!horodatage) return "-";
-  const partie = String(horodatage).split("T")[1] || "";
-  return partie.slice(0, 8) || "-";
+  const d = new Date(horodatage);
+  if (Number.isNaN(d.getTime())) return "-";
+  return d.toLocaleString("fr-FR", {
+    timeZone: "Europe/Paris",
+    day: "2-digit",
+    month: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
 }
 
 function badge(texte, classe) {

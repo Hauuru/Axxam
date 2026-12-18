@@ -65,7 +65,11 @@ function badgeMode(mode) {
 function formatDate(iso) {
   if (!iso) return "—";
   try {
-    return new Date(iso).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "medium" });
+    return new Date(iso).toLocaleString("fr-FR", {
+      timeZone: "Europe/Paris",
+      dateStyle: "short",
+      timeStyle: "medium",
+    });
   } catch {
     return iso;
   }

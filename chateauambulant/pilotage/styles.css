@@ -330,7 +330,7 @@ main {
 
 .evenement {
     display: grid;
-    grid-template-columns: 138px 78px 108px 1fr;
+    grid-template-columns: 170px 78px 108px 1fr;
     gap: 12px;
     align-items: start;
     padding: 8px 12px;
