@@ -105,6 +105,11 @@ function renduServices(snapshot) {
   }).join("");
 }
 
+function messageMasque(evenement) {
+  if (String(evenement.agent || "").toLowerCase() === "haku") return "[masqué]";
+  return evenement.message;
+}
+
 function renduEvenements(snapshot) {
   const evenements = (snapshot.events || []).slice().reverse();
   const source = element("filtre-source").value;
@@ -113,7 +118,7 @@ function renduEvenements(snapshot) {
   const visibles = evenements.filter((evenement) => {
     if (source && evenement.source !== source) return false;
     if (!recherche) return true;
-    const contenu = `${evenement.agent} ${evenement.kind} ${evenement.message}`.toLocaleLowerCase("fr");
+    const contenu = `${evenement.agent} ${evenement.kind} ${messageMasque(evenement)}`.toLocaleLowerCase("fr");
     return contenu.includes(recherche);
   });
 
@@ -135,7 +140,7 @@ function renduEvenements(snapshot) {
       <span class="horodatage">${echapper(heure(evenement.ts))}</span>
       <span class="source">${badge(evenement.source, classes[evenement.source] || "neutre")}</span>
       <span class="agent">${echapper(evenement.agent)}</span>
-      <span class="message">${echapper(evenement.message)}</span>
+      <span class="message">${echapper(messageMasque(evenement))}</span>
     </div>`).join("");
 }
 

@@ -182,6 +182,11 @@ function horodatageTache(tache) {
   return Date.parse(tache.ended_ts || tache.started_ts || tache.ts || "");
 }
 
+function previewMasque(tache) {
+  if (String((tache && tache.agent) || "").toLowerCase() === "haku") return "[masqué]";
+  return (tache && tache.preview) || "";
+}
+
 function messageRecent(nom, snapshot, maintenant = Date.now()) {
   for (const tache of snapshot.tasks || []) {
     if (tache.agent !== nom && tache.target !== nom) continue;
@@ -361,7 +366,7 @@ function renduPersonnages(snapshot) {
     const libelle = LIBELLES[agent.etat] || agent.etat;
     if (tache) {
       const cible = tache.target && tache.target !== agent.agent ? ` → ${tache.target}` : "";
-      noeud.title = `${agent.role} — ${libelle} — ${tache.agent}${cible} : ${String(tache.preview || "").slice(0, 80)}`;
+      noeud.title = `${agent.role} — ${libelle} — ${tache.agent}${cible} : ${String(previewMasque(tache)).slice(0, 80)}`;
     } else if (trace) {
       const cible = trace.target && trace.target !== agent.agent ? ` → ${trace.target}` : "";
       noeud.title = `${agent.role} — ${libelle} — échange récent : ${trace.agent}${cible}`;
@@ -373,7 +378,7 @@ function renduPersonnages(snapshot) {
 
     const bulle = noeud.querySelector(".bulle");
     const message = bullesVisibles.has(agent.agent) ? messages.get(agent.agent) : null;
-    const texte = message ? String(message.preview || "").replace(/\s+/g, " ").trim() : "";
+    const texte = message ? String(previewMasque(message)).replace(/\s+/g, " ").trim() : "";
     bulle.textContent = texte ? texte.slice(0, 90) : "";
     bulle.title = texte;
     bulle.classList.toggle("visible", Boolean(texte));
@@ -407,7 +412,7 @@ function renduJournal(snapshot) {
           <span class="badge ${classe}">${echapper(libelle)}</span>
           <span class="duree">${echapper(duree)}</span>
         </div>
-        <div class="extrait">${echapper(tache.preview)}</div>
+        <div class="extrait">${echapper(previewMasque(tache))}</div>
       </div>`;
   }).join("");
   if (presDuBas) conteneur.scrollTop = conteneur.scrollHeight;

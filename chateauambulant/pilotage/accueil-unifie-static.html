@@ -350,9 +350,10 @@
             const source = (document.getElementById('filtre-source') || {}).value || '';
             const recherche = ((document.getElementById('filtre-texte') || {}).value || '').trim().toLowerCase();
             const evenements = (snap.events || []).slice().reverse();
+            const msg = (ev) => (String(ev.agent || '').toLowerCase() === 'haku' ? '[masqué]' : (ev.message || ''));
             const visibles = evenements.filter(ev => {
               if (source && ev.source !== source) return false;
-              const contenu = ((ev.agent || '') + ' ' + (ev.kind || '') + ' ' + (ev.message || '')).toLowerCase();
+              const contenu = ((ev.agent || '') + ' ' + (ev.kind || '') + ' ' + msg(ev)).toLowerCase();
               if (recherche && !contenu.includes(recherche)) return false;
               return true;
             });
@@ -365,7 +366,7 @@
               visibles.slice(0, 30).forEach(ev => {
                 const div = document.createElement('div');
                 div.className = 'evenement';
-                div.innerHTML = '<span class="mono">' + (ev.source || '') + '</span> <span>' + (ev.agent || '') + ' · ' + (ev.kind || '') + ' · ' + String(ev.message || '').substring(0, 160);
+                div.innerHTML = '<span class="mono">' + (ev.source || '') + '</span> <span>' + (ev.agent || '') + ' · ' + (ev.kind || '') + ' · ' + String(msg(ev)).substring(0, 160);
                 zone.appendChild(div);
               });
             }
